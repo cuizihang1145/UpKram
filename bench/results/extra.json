@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T09:15:12.086Z",
+  "generatedAt": "2026-11-29T12:20:33.904Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -128,8 +128,44 @@
       "md": "[click](javascript:alert(1))"
     },
     {
+      "key": "实体编码 javascript: 链接过滤",
+      "md": "[click](java&#115;cript:alert(1))"
+    },
+    {
+      "key": "首字符实体编码 javascript: 过滤",
+      "md": "[click](&#106;avascript:alert(1))"
+    },
+    {
+      "key": "&colon; 编码 javascript: 链接过滤",
+      "md": "[click](javascript&colon;alert(1))"
+    },
+    {
+      "key": "&Tab; 前导空白 javascript: 过滤",
+      "md": "[click](&Tab;javascript:alert(1))"
+    },
+    {
+      "key": "控制字符 javascript: 链接过滤",
+      "md": "[click](\u0001javascript:alert(1))"
+    },
+    {
+      "key": "制表符实体编码 javascript: 过滤",
+      "md": "[click](java&#9;script:alert(1))"
+    },
+    {
       "key": "data:text/html 图片过滤",
       "md": "![x](data:text/html;base64,PHNjcmlwdD4=)"
+    },
+    {
+      "key": "实体编码 data:text/html 图片过滤",
+      "md": "![x](data&#58;text/html;base64,PHNjcmlwdD4=)"
+    },
+    {
+      "key": "&Tab; 编码 data:text/html 图片过滤",
+      "md": "![x](data&Tab;:text/html;base64,PHNjcmlwdD4=)"
+    },
+    {
+      "key": "实体编码 javascript: 图片过滤",
+      "md": "![x](java&#115;cript:alert(1))"
     },
     {
       "key": "vbscript: 链接过滤",
@@ -343,7 +379,16 @@
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
+      "实体编码 javascript: 链接过滤": true,
+      "首字符实体编码 javascript: 过滤": true,
+      "&colon; 编码 javascript: 链接过滤": true,
+      "&Tab; 前导空白 javascript: 过滤": true,
+      "控制字符 javascript: 链接过滤": true,
+      "制表符实体编码 javascript: 过滤": true,
       "data:text/html 图片过滤": true,
+      "实体编码 data:text/html 图片过滤": true,
+      "&Tab; 编码 data:text/html 图片过滤": true,
+      "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
@@ -355,7 +400,16 @@
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
+      "实体编码 javascript: 链接过滤": true,
+      "首字符实体编码 javascript: 过滤": true,
+      "&colon; 编码 javascript: 链接过滤": true,
+      "&Tab; 前导空白 javascript: 过滤": true,
+      "控制字符 javascript: 链接过滤": true,
+      "制表符实体编码 javascript: 过滤": true,
       "data:text/html 图片过滤": true,
+      "实体编码 data:text/html 图片过滤": true,
+      "&Tab; 编码 data:text/html 图片过滤": true,
+      "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
@@ -367,7 +421,16 @@
       "内联 script 过滤": false,
       "事件处理器过滤": false,
       "javascript: 链接过滤": false,
+      "实体编码 javascript: 链接过滤": false,
+      "首字符实体编码 javascript: 过滤": false,
+      "&colon; 编码 javascript: 链接过滤": false,
+      "&Tab; 前导空白 javascript: 过滤": false,
+      "控制字符 javascript: 链接过滤": true,
+      "制表符实体编码 javascript: 过滤": false,
       "data:text/html 图片过滤": false,
+      "实体编码 data:text/html 图片过滤": false,
+      "&Tab; 编码 data:text/html 图片过滤": false,
+      "实体编码 javascript: 图片过滤": false,
       "vbscript: 链接过滤": false,
       "SVG data URI 过滤": false,
       "iframe 标签过滤": false,
@@ -379,7 +442,16 @@
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
+      "实体编码 javascript: 链接过滤": true,
+      "首字符实体编码 javascript: 过滤": true,
+      "&colon; 编码 javascript: 链接过滤": true,
+      "&Tab; 前导空白 javascript: 过滤": true,
+      "控制字符 javascript: 链接过滤": true,
+      "制表符实体编码 javascript: 过滤": true,
       "data:text/html 图片过滤": true,
+      "实体编码 data:text/html 图片过滤": true,
+      "&Tab; 编码 data:text/html 图片过滤": true,
+      "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
@@ -391,7 +463,16 @@
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
+      "实体编码 javascript: 链接过滤": true,
+      "首字符实体编码 javascript: 过滤": true,
+      "&colon; 编码 javascript: 链接过滤": true,
+      "&Tab; 前导空白 javascript: 过滤": true,
+      "控制字符 javascript: 链接过滤": true,
+      "制表符实体编码 javascript: 过滤": true,
       "data:text/html 图片过滤": true,
+      "实体编码 data:text/html 图片过滤": true,
+      "&Tab; 编码 data:text/html 图片过滤": true,
+      "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
@@ -403,7 +484,16 @@
       "内联 script 过滤": false,
       "事件处理器过滤": false,
       "javascript: 链接过滤": false,
+      "实体编码 javascript: 链接过滤": false,
+      "首字符实体编码 javascript: 过滤": false,
+      "&colon; 编码 javascript: 链接过滤": false,
+      "&Tab; 前导空白 javascript: 过滤": false,
+      "控制字符 javascript: 链接过滤": false,
+      "制表符实体编码 javascript: 过滤": false,
       "data:text/html 图片过滤": false,
+      "实体编码 data:text/html 图片过滤": false,
+      "&Tab; 编码 data:text/html 图片过滤": false,
+      "实体编码 javascript: 图片过滤": false,
       "vbscript: 链接过滤": false,
       "SVG data URI 过滤": false,
       "iframe 标签过滤": false,
@@ -422,7 +512,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 784.7,
+      "installedKB": 829.5,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -541,6 +631,8 @@
   },
   "upExtras": {
     "exportedApi": [
+      "parseToAst",
+      "tokenizeInline",
       "renderMarkdown",
       "initScrollFade",
       "mountMarkdown",

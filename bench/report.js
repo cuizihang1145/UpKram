@@ -11,6 +11,7 @@ const spec = JSON.parse(fs.readFileSync(path.join(R, 'spec.json'), 'utf8'));
 const gfm = JSON.parse(fs.readFileSync(path.join(R, 'gfm.json'), 'utf8'));
 const extra = JSON.parse(fs.readFileSync(path.join(R, 'extra.json'), 'utf8'));
 const det = JSON.parse(fs.readFileSync(path.join(R, 'determinism.json'), 'utf8'));
+const diff = JSON.parse(fs.readFileSync(path.join(R, 'differential.json'), 'utf8'));
 
 const names = Object.keys(PARSERS);
 const label = (n) => PARSERS[n].label;
@@ -23,7 +24,7 @@ const bar = (v, c) => `<div class="track"><div class="fill" style="width:${Math.
 const count = (obj) => Object.values(obj).filter(Boolean).length;
 
 const safeConfig = extra.safeConfig;
-const dataStamps = [spec.generatedAt, gfm.generatedAt, extra.generatedAt]
+const dataStamps = [spec.generatedAt, gfm.generatedAt, extra.generatedAt, diff.generatedAt]
   .filter(Boolean).sort();
 const dataTime = dataStamps.length ? dataStamps[dataStamps.length - 1].replace('T', ' ').slice(0, 19) + ' UTC' : '未知';
 
@@ -278,7 +279,16 @@ ${overviewTable()}
 <li><code>validate()</code>：<code>:::meta</code> → <code>${esc(JSON.stringify(extra.upExtras.warningsMetaDirective))}</code>；未闭合容器 → <code>${esc(JSON.stringify(extra.upExtras.warningsUnclosed))}</code></li>
 <li><code>countWords('中文 hello world **bold**')</code> = <b>${extra.upExtras.wordCount}</b>；<code>markdownToPlainText()</code> → <code>${esc(extra.upExtras.plainText)}</code></li>
 </ul>
-<h3>4.4 版本</h3><p class="desc">${names.filter((n) => n !== 'UpKram').map((n) => esc(label(n)) + ' ' + esc(extra.versions[n])).join(' · ')}</p>
+<h3>4.4 差分模糊测试</h3>
+<div class="cards">
+<div class="card"><div class="k">通过样本</div><div class="v">${diff.pass} / ${diff.total}</div><div class="s">固定种子 ${esc(diff.seed)}，可复现</div></div>
+<div class="card"><div class="k">崩溃</div><div class="v">${diff.crashes}</div><div class="s">all / ni 双版相同输入</div></div>
+<div class="card"><div class="k">双版语义差异</div><div class="v">${diff.parityFails}</div><div class="s">relaxed DOM 判定</div></div>
+<div class="card"><div class="k">往返 / 确定性失败</div><div class="v">${diff.roundtripFails + diff.determinismFails}</div><div class="s">有损非收敛 ${diff.lossyNonConvergent} 例单独统计</div></div>
+<div class="card"><div class="k">AST / Token 双版差异</div><div class="v">${diff.astParityFails + diff.tokenParityFails}</div><div class="s">API 崩溃 ${diff.apiCrashes}</div></div>
+</div>
+<div class="note">样本覆盖未闭合符号、深层嵌套、增强语法混合、长文与畸形定界符五类；同时逐例比对两版 <code>parseToAst()</code> 与 <code>tokenizeInline()</code> 的 JSON 输出。<code>markdownToPlainText()</code> 的有损转换在病态输入下可能持续剥离字面标点，这类非收敛单独计数，不计为解析错误。</div>
+<h3>4.5 版本</h3><p class="desc">${names.filter((n) => n !== 'UpKram').map((n) => esc(label(n)) + ' ' + esc(extra.versions[n])).join(' · ')}</p>
 </section>
 
 <section id="method"><h2>五、方法说明与边界</h2>
@@ -287,7 +297,7 @@ ${overviewTable()}
 <li><b>配置：</b>规范测试用适配器传参贴近标准语义，安全测试用各库安全配置，能力探针另测；三类配置互不混用。</li>
 <li><b>确定性：</b>同一输入间隔 60ms 渲染两次，比较输出是否完全一致。</li>
 <li><b>边界：</b>本报告不含浏览器交互性能、SSR hydration、插件生态质量与许可证合规性评估；GFM 规范页面含少量与 CommonMark 重复的示例。</li>
-<li><b>复现：</b>原始数据位于 <code>bench/results/spec.json</code>、<code>gfm.json</code>、<code>extra.json</code>、<code>determinism.json</code>；脚本位于 <code>bench/</code>。</li>
+<li><b>复现：</b>原始数据位于 <code>bench/results/spec.json</code>、<code>gfm.json</code>、<code>extra.json</code>、<code>determinism.json</code>、<code>differential.json</code>；脚本位于 <code>bench/</code>。</li>
 </ul>
 </section>
 

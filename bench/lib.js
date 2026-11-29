@@ -196,7 +196,7 @@ function collectCode(n, out) {
   if (isLine) out.push('\n'); // preserve line boundaries between code-line spans
 }
 function canonicalRelaxed(html) {
-  const frag = parse5.parseFragment(String(html == null ? '' : html));
+  const frag = parse5.parseFragment(String(html == null ? '' : html).replace(/\s+$/, '').replace(/>\s+</g, '><'));
   const parts = [];
   function walk(n) {
     if (n.nodeName === '#text') {

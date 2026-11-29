@@ -1,23 +1,23 @@
 {
   "spec": "CommonMark 0.30",
   "exampleCount": 652,
-  "generatedAt": "2026-11-29T09:15:06.522Z",
+  "generatedAt": "2026-11-29T12:20:28.192Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "version": "main@ee3fca3",
       "total": 652,
-      "exact": 276,
-      "dom": 455,
+      "exact": 270,
+      "dom": 453,
       "text": 520,
       "relaxed": 652,
       "crashes": 0,
-      "exactRate": 0.4233128834355828,
-      "domRate": 0.6978527607361963,
+      "exactRate": 0.41411042944785276,
+      "domRate": 0.6947852760736196,
       "relaxedRate": 1,
       "textRate": 0.7975460122699386,
-      "avgSim": 0.8010456949994401,
-      "totalMs": 116.90829999999994,
+      "avgSim": 0.7988728933634481,
+      "totalMs": 161.74399999999997,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -41,13 +41,13 @@
         },
         "Entity and numeric character references": {
           "total": 17,
-          "dom": 10,
-          "exact": 6,
+          "dom": 9,
+          "exact": 7,
           "text": 13,
           "relaxed": 17,
-          "rate": 0.5882352941176471,
+          "rate": 0.5294117647058824,
           "relaxedRate": 1,
-          "avgSim": 0.7360610911031079
+          "avgSim": 0.6919434440442844
         },
         "Precedence": {
           "total": 1,
@@ -201,13 +201,13 @@
         },
         "Links": {
           "total": 90,
-          "dom": 78,
-          "exact": 18,
+          "dom": 77,
+          "exact": 16,
           "text": 86,
           "relaxed": 90,
-          "rate": 0.8666666666666667,
+          "rate": 0.8555555555555555,
           "relaxedRate": 1,
-          "avgSim": 0.9449685110211425
+          "avgSim": 0.9375611036137351
         },
         "Images": {
           "total": 22,
@@ -232,7 +232,7 @@
         "Raw HTML": {
           "total": 21,
           "dom": 13,
-          "exact": 13,
+          "exact": 10,
           "text": 14,
           "relaxed": 21,
           "rate": 0.6190476190476191,
@@ -242,7 +242,7 @@
         "Hard line breaks": {
           "total": 15,
           "dom": 13,
-          "exact": 5,
+          "exact": 3,
           "text": 15,
           "relaxed": 15,
           "rate": 0.8666666666666667,
@@ -279,14 +279,14 @@
       "exact": 586,
       "dom": 637,
       "text": 650,
-      "relaxed": 637,
+      "relaxed": 650,
       "crashes": 0,
       "exactRate": 0.8987730061349694,
       "domRate": 0.9769938650306749,
-      "relaxedRate": 0.9769938650306749,
+      "relaxedRate": 0.9969325153374233,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9932661408121526,
-      "totalMs": 69.70580000000001,
+      "totalMs": 75.17339999999987,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -383,9 +383,9 @@
           "dom": 43,
           "exact": 44,
           "text": 44,
-          "relaxed": 43,
+          "relaxed": 44,
           "rate": 0.9772727272727273,
-          "relaxedRate": 0.9772727272727273,
+          "relaxedRate": 1,
           "avgSim": 0.9943181818181818
         },
         "Link reference definitions": {
@@ -453,9 +453,9 @@
           "dom": 21,
           "exact": 22,
           "text": 22,
-          "relaxed": 21,
+          "relaxed": 22,
           "rate": 0.9545454545454546,
-          "relaxedRate": 0.9545454545454546,
+          "relaxedRate": 1,
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
@@ -463,9 +463,9 @@
           "dom": 129,
           "exact": 131,
           "text": 131,
-          "relaxed": 129,
+          "relaxed": 131,
           "rate": 0.9847328244274809,
-          "relaxedRate": 0.9847328244274809,
+          "relaxedRate": 1,
           "avgSim": 0.9956379498364231
         },
         "Links": {
@@ -473,9 +473,9 @@
           "dom": 89,
           "exact": 87,
           "text": 90,
-          "relaxed": 89,
+          "relaxed": 90,
           "rate": 0.9888888888888889,
-          "relaxedRate": 0.9888888888888889,
+          "relaxedRate": 1,
           "avgSim": 0.9972222222222222
         },
         "Images": {
@@ -503,9 +503,9 @@
           "dom": 13,
           "exact": 19,
           "text": 19,
-          "relaxed": 13,
+          "relaxed": 19,
           "rate": 0.6190476190476191,
-          "relaxedRate": 0.6190476190476191,
+          "relaxedRate": 0.9047619047619048,
           "avgSim": 0.8873015873015873
         },
         "Hard line breaks": {
@@ -513,9 +513,9 @@
           "dom": 13,
           "exact": 8,
           "text": 15,
-          "relaxed": 13,
+          "relaxed": 15,
           "rate": 0.8666666666666667,
-          "relaxedRate": 0.8666666666666667,
+          "relaxedRate": 1,
           "avgSim": 0.9555555555555555
         },
         "Soft line breaks": {
@@ -541,78 +541,6 @@
       },
       "failures": [
         {
-          "n": 187,
-          "section": "HTML blocks",
-          "error": null,
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n",
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>"
-        },
-        {
-          "n": 344,
-          "section": "Code spans",
-          "error": null,
-          "actual": "<p><a href=\"`\">`</p>\n",
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>"
-        },
-        {
-          "n": 475,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>**<a href=\"**\"></p>\n",
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>"
-        },
-        {
-          "n": 476,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>__<a href=\"__\"></p>\n",
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>"
-        },
-        {
-          "n": 493,
-          "section": "Links",
-          "error": null,
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n",
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>"
-        },
-        {
-          "n": 612,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a><bab><c2c></p>\n",
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>"
-        },
-        {
-          "n": 613,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a/><b2/></p>\n",
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>"
-        },
-        {
-          "n": 614,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n",
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>"
-        },
-        {
-          "n": 615,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n",
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>"
-        },
-        {
           "n": 625,
           "section": "Raw HTML",
           "error": null,
@@ -627,38 +555,6 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
           "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
           "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
-        },
-        {
-          "n": 630,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n",
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>"
-        },
-        {
-          "n": 631,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"\\*\"></p>\n",
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>"
-        },
-        {
-          "n": 642,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n",
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>"
-        },
-        {
-          "n": 643,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n",
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>"
         }
       ]
     },
@@ -669,14 +565,14 @@
       "exact": 497,
       "dom": 630,
       "text": 649,
-      "relaxed": 630,
+      "relaxed": 643,
       "crashes": 0,
       "exactRate": 0.7622699386503068,
       "domRate": 0.9662576687116564,
-      "relaxedRate": 0.9662576687116564,
+      "relaxedRate": 0.9861963190184049,
       "textRate": 0.995398773006135,
       "avgSim": 0.9889278410750801,
-      "totalMs": 104.9593000000001,
+      "totalMs": 125.61269999999992,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -773,9 +669,9 @@
           "dom": 43,
           "exact": 32,
           "text": 44,
-          "relaxed": 43,
+          "relaxed": 44,
           "rate": 0.9772727272727273,
-          "relaxedRate": 0.9772727272727273,
+          "relaxedRate": 1,
           "avgSim": 0.9943181818181818
         },
         "Link reference definitions": {
@@ -843,9 +739,9 @@
           "dom": 21,
           "exact": 22,
           "text": 22,
-          "relaxed": 21,
+          "relaxed": 22,
           "rate": 0.9545454545454546,
-          "relaxedRate": 0.9545454545454546,
+          "relaxedRate": 1,
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
@@ -853,9 +749,9 @@
           "dom": 129,
           "exact": 131,
           "text": 131,
-          "relaxed": 129,
+          "relaxed": 131,
           "rate": 0.9847328244274809,
-          "relaxedRate": 0.9847328244274809,
+          "relaxedRate": 1,
           "avgSim": 0.9956379498364231
         },
         "Links": {
@@ -863,9 +759,9 @@
           "dom": 88,
           "exact": 84,
           "text": 90,
-          "relaxed": 88,
+          "relaxed": 89,
           "rate": 0.9777777777777777,
-          "relaxedRate": 0.9777777777777777,
+          "relaxedRate": 0.9888888888888889,
           "avgSim": 0.995
         },
         "Images": {
@@ -893,9 +789,9 @@
           "dom": 13,
           "exact": 17,
           "text": 19,
-          "relaxed": 13,
+          "relaxed": 19,
           "rate": 0.6190476190476191,
-          "relaxedRate": 0.6190476190476191,
+          "relaxedRate": 0.9047619047619048,
           "avgSim": 0.8873015873015873
         },
         "Hard line breaks": {
@@ -903,9 +799,9 @@
           "dom": 13,
           "exact": 7,
           "text": 15,
-          "relaxed": 13,
+          "relaxed": 15,
           "rate": 0.8666666666666667,
-          "relaxedRate": 0.8666666666666667,
+          "relaxedRate": 1,
           "avgSim": 0.9555555555555555
         },
         "Soft line breaks": {
@@ -945,46 +841,6 @@
           "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n",
           "md": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"",
           "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>"
-        },
-        {
-          "n": 187,
-          "section": "HTML blocks",
-          "error": null,
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n",
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>"
-        },
-        {
-          "n": 344,
-          "section": "Code spans",
-          "error": null,
-          "actual": "<p><a href=\"`\">`</p>\n",
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>"
-        },
-        {
-          "n": 475,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>**<a href=\"**\"></p>\n",
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>"
-        },
-        {
-          "n": 476,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>__<a href=\"__\"></p>\n",
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>"
-        },
-        {
-          "n": 493,
-          "section": "Links",
-          "error": null,
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n",
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>"
         },
         {
           "n": 502,
@@ -1027,38 +883,6 @@
           "expected": "<p>foo@bar.example.com</p>"
         },
         {
-          "n": 612,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a><bab><c2c></p>\n",
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>"
-        },
-        {
-          "n": 613,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a/><b2/></p>\n",
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>"
-        },
-        {
-          "n": 614,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n",
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>"
-        },
-        {
-          "n": 615,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n",
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>"
-        },
-        {
           "n": 625,
           "section": "Raw HTML",
           "error": null,
@@ -1073,38 +897,6 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
           "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
           "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
-        },
-        {
-          "n": 630,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n",
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>"
-        },
-        {
-          "n": 631,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"\\*\"></p>\n",
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>"
-        },
-        {
-          "n": 642,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n",
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>"
-        },
-        {
-          "n": 643,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n",
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>"
         }
       ]
     },
@@ -1115,14 +907,14 @@
       "exact": 650,
       "dom": 637,
       "text": 650,
-      "relaxed": 637,
+      "relaxed": 650,
       "crashes": 0,
       "exactRate": 0.9969325153374233,
       "domRate": 0.9769938650306749,
-      "relaxedRate": 0.9769938650306749,
+      "relaxedRate": 0.9969325153374233,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9932661408121526,
-      "totalMs": 54.84499999999997,
+      "totalMs": 57.449799999999954,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1219,9 +1011,9 @@
           "dom": 43,
           "exact": 44,
           "text": 44,
-          "relaxed": 43,
+          "relaxed": 44,
           "rate": 0.9772727272727273,
-          "relaxedRate": 0.9772727272727273,
+          "relaxedRate": 1,
           "avgSim": 0.9943181818181818
         },
         "Link reference definitions": {
@@ -1289,9 +1081,9 @@
           "dom": 21,
           "exact": 22,
           "text": 22,
-          "relaxed": 21,
+          "relaxed": 22,
           "rate": 0.9545454545454546,
-          "relaxedRate": 0.9545454545454546,
+          "relaxedRate": 1,
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
@@ -1299,9 +1091,9 @@
           "dom": 129,
           "exact": 131,
           "text": 131,
-          "relaxed": 129,
+          "relaxed": 131,
           "rate": 0.9847328244274809,
-          "relaxedRate": 0.9847328244274809,
+          "relaxedRate": 1,
           "avgSim": 0.9956379498364231
         },
         "Links": {
@@ -1309,9 +1101,9 @@
           "dom": 89,
           "exact": 90,
           "text": 90,
-          "relaxed": 89,
+          "relaxed": 90,
           "rate": 0.9888888888888889,
-          "relaxedRate": 0.9888888888888889,
+          "relaxedRate": 1,
           "avgSim": 0.9972222222222222
         },
         "Images": {
@@ -1339,9 +1131,9 @@
           "dom": 13,
           "exact": 19,
           "text": 19,
-          "relaxed": 13,
+          "relaxed": 19,
           "rate": 0.6190476190476191,
-          "relaxedRate": 0.6190476190476191,
+          "relaxedRate": 0.9047619047619048,
           "avgSim": 0.8873015873015873
         },
         "Hard line breaks": {
@@ -1349,9 +1141,9 @@
           "dom": 13,
           "exact": 15,
           "text": 15,
-          "relaxed": 13,
+          "relaxed": 15,
           "rate": 0.8666666666666667,
-          "relaxedRate": 0.8666666666666667,
+          "relaxedRate": 1,
           "avgSim": 0.9555555555555555
         },
         "Soft line breaks": {
@@ -1377,78 +1169,6 @@
       },
       "failures": [
         {
-          "n": 187,
-          "section": "HTML blocks",
-          "error": null,
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n",
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>"
-        },
-        {
-          "n": 344,
-          "section": "Code spans",
-          "error": null,
-          "actual": "<p><a href=\"`\">`</p>\n",
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>"
-        },
-        {
-          "n": 475,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>**<a href=\"**\"></p>\n",
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>"
-        },
-        {
-          "n": 476,
-          "section": "Emphasis and strong emphasis",
-          "error": null,
-          "actual": "<p>__<a href=\"__\"></p>\n",
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>"
-        },
-        {
-          "n": 493,
-          "section": "Links",
-          "error": null,
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n",
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>"
-        },
-        {
-          "n": 612,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a><bab><c2c></p>\n",
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>"
-        },
-        {
-          "n": 613,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a/><b2/></p>\n",
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>"
-        },
-        {
-          "n": 614,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n",
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>"
-        },
-        {
-          "n": 615,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n",
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>"
-        },
-        {
           "n": 625,
           "section": "Raw HTML",
           "error": null,
@@ -1463,38 +1183,6 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
           "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
           "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
-        },
-        {
-          "n": 630,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n",
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>"
-        },
-        {
-          "n": 631,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <a href=\"\\*\"></p>\n",
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>"
-        },
-        {
-          "n": 642,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n",
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>"
-        },
-        {
-          "n": 643,
-          "section": "Hard line breaks",
-          "error": null,
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n",
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>"
         }
       ]
     },
@@ -1512,7 +1200,7 @@
       "relaxedRate": 0.99079754601227,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9976044405492255,
-      "totalMs": 206.24600000000004,
+      "totalMs": 224.0276999999997,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1823,14 +1511,14 @@
       "exact": 213,
       "dom": 342,
       "text": 456,
-      "relaxed": 389,
+      "relaxed": 388,
       "crashes": 0,
       "exactRate": 0.3266871165644172,
       "domRate": 0.5245398773006135,
-      "relaxedRate": 0.5966257668711656,
+      "relaxedRate": 0.5950920245398773,
       "textRate": 0.6993865030674846,
       "avgSim": 0.7469405843062505,
-      "totalMs": 143.43830000000014,
+      "totalMs": 157.1102000000001,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -2047,9 +1735,9 @@
           "dom": 13,
           "exact": 11,
           "text": 13,
-          "relaxed": 13,
+          "relaxed": 12,
           "rate": 0.6190476190476191,
-          "relaxedRate": 0.6190476190476191,
+          "relaxedRate": 0.5714285714285714,
           "avgSim": 0.8235071806500377
         },
         "Hard line breaks": {
@@ -3028,7 +2716,7 @@
       "n": 39,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8428,7 +8116,7 @@
       "n": 489,
       "section": "Links",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,

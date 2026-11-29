@@ -1,21 +1,21 @@
 {
   "spec": "GFM (github.github.com/gfm)",
   "exampleCount": 677,
-  "generatedAt": "2026-11-29T09:15:08.219Z",
+  "generatedAt": "2026-11-29T12:20:29.948Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "total": 677,
-      "exact": 278,
-      "dom": 461,
+      "exact": 272,
+      "dom": 459,
       "text": 543,
       "relaxed": 677,
       "crashes": 0,
-      "exactRate": 0.41063515509601184,
-      "domRate": 0.6809453471196455,
+      "exactRate": 0.4017725258493353,
+      "domRate": 0.6779911373707533,
       "relaxedRate": 1,
       "textRate": 0.8020679468242246,
-      "avgSim": 0.8020454712531078,
+      "avgSim": 0.799952906014309,
       "failures": []
     },
     "markdown-it": {
@@ -24,20 +24,14 @@
       "exact": 591,
       "dom": 642,
       "text": 662,
-      "relaxed": 643,
+      "relaxed": 656,
       "crashes": 0,
       "exactRate": 0.8729689807976366,
       "domRate": 0.948301329394387,
-      "relaxedRate": 0.9497784342688331,
+      "relaxedRate": 0.9689807976366323,
       "textRate": 0.9778434268833087,
       "avgSim": 0.977333347424146,
       "failures": [
-        {
-          "gfmId": 156,
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
-        },
         {
           "gfmId": 279,
           "md": "- [ ] foo\n- [x] bar",
@@ -51,24 +45,6 @@
           "actual": "<ul>\n<li>[x] foo\n<ul>\n<li>[ ] bar</li>\n<li>[x] baz</li>\n</ul>\n</li>\n<li>[ ] bim</li>\n</ul>\n"
         },
         {
-          "gfmId": 354,
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>",
-          "actual": "<p><a href=\"`\">`</p>\n"
-        },
-        {
-          "gfmId": 485,
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>",
-          "actual": "<p>**<a href=\"**\"></p>\n"
-        },
-        {
-          "gfmId": 486,
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>",
-          "actual": "<p>__<a href=\"__\"></p>\n"
-        },
-        {
           "gfmId": 491,
           "md": "~~Hi~~ Hello, ~there~ world!",
           "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>",
@@ -79,12 +55,6 @@
           "md": "This will ~~~not~~~ strike.",
           "expected": "<p>This will ~~~not~~~ strike.</p>",
           "actual": "<p>This will ~<s>not</s>~ strike.</p>\n"
-        },
-        {
-          "gfmId": 504,
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
         },
         {
           "gfmId": 622,
@@ -171,30 +141,6 @@
           "actual": "<p>xmpp:foo@bar.baz/txt/bin</p>\n"
         },
         {
-          "gfmId": 636,
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>",
-          "actual": "<p><a><bab><c2c></p>\n"
-        },
-        {
-          "gfmId": 637,
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>",
-          "actual": "<p><a/><b2/></p>\n"
-        },
-        {
-          "gfmId": 638,
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
-        },
-        {
-          "gfmId": 639,
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
-        },
-        {
           "gfmId": 649,
           "md": "foo <!-- not a comment -- two hyphens -->",
           "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
@@ -207,34 +153,10 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
         },
         {
-          "gfmId": 654,
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>",
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
-        },
-        {
-          "gfmId": 655,
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>",
-          "actual": "<p>foo <a href=\"\\*\"></p>\n"
-        },
-        {
           "gfmId": 657,
           "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
           "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
           "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>"
-        },
-        {
-          "gfmId": 667,
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>",
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
-        },
-        {
-          "gfmId": 668,
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>",
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
         }
       ]
     },
@@ -244,20 +166,14 @@
       "exact": 512,
       "dom": 654,
       "text": 673,
-      "relaxed": 654,
+      "relaxed": 667,
       "crashes": 0,
       "exactRate": 0.7562776957163959,
       "domRate": 0.96602658788774,
-      "relaxedRate": 0.96602658788774,
+      "relaxedRate": 0.9852289512555391,
       "textRate": 0.9940915805022157,
       "avgSim": 0.9882816346627277,
       "failures": [
-        {
-          "gfmId": 156,
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
-        },
         {
           "gfmId": 328,
           "md": "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")",
@@ -269,30 +185,6 @@
           "md": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"",
           "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>",
           "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n"
-        },
-        {
-          "gfmId": 354,
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>",
-          "actual": "<p><a href=\"`\">`</p>\n"
-        },
-        {
-          "gfmId": 485,
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>",
-          "actual": "<p>**<a href=\"**\"></p>\n"
-        },
-        {
-          "gfmId": 486,
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>",
-          "actual": "<p>__<a href=\"__\"></p>\n"
-        },
-        {
-          "gfmId": 504,
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
         },
         {
           "gfmId": 512,
@@ -325,30 +217,6 @@
           "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
         },
         {
-          "gfmId": 636,
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>",
-          "actual": "<p><a><bab><c2c></p>\n"
-        },
-        {
-          "gfmId": 637,
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>",
-          "actual": "<p><a/><b2/></p>\n"
-        },
-        {
-          "gfmId": 638,
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
-        },
-        {
-          "gfmId": 639,
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
-        },
-        {
           "gfmId": 649,
           "md": "foo <!-- not a comment -- two hyphens -->",
           "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
@@ -361,34 +229,10 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
         },
         {
-          "gfmId": 654,
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>",
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
-        },
-        {
-          "gfmId": 655,
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>",
-          "actual": "<p>foo <a href=\"\\*\"></p>\n"
-        },
-        {
           "gfmId": 657,
           "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
           "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
           "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>"
-        },
-        {
-          "gfmId": 667,
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>",
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
-        },
-        {
-          "gfmId": 668,
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>",
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
         }
       ]
     },
@@ -398,20 +242,14 @@
       "exact": 650,
       "dom": 637,
       "text": 656,
-      "relaxed": 637,
+      "relaxed": 650,
       "crashes": 0,
       "exactRate": 0.9601181683899557,
       "domRate": 0.9409158050221565,
-      "relaxedRate": 0.9409158050221565,
+      "relaxedRate": 0.9601181683899557,
       "textRate": 0.9689807976366323,
       "avgSim": 0.9689046754615007,
       "failures": [
-        {
-          "gfmId": 156,
-          "md": "Foo\n<a href=\"bar\">\nbaz",
-          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
-          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
-        },
         {
           "gfmId": 198,
           "md": "| foo | bar |\n| --- | --- |\n| baz | bim |",
@@ -467,34 +305,10 @@
           "actual": "<ul>\n<li>[x] foo\n<ul>\n<li>[ ] bar</li>\n<li>[x] baz</li>\n</ul>\n</li>\n<li>[ ] bim</li>\n</ul>\n"
         },
         {
-          "gfmId": 354,
-          "md": "<a href=\"`\">`",
-          "expected": "<p><a href=\"`\">`</p>",
-          "actual": "<p><a href=\"`\">`</p>\n"
-        },
-        {
-          "gfmId": 485,
-          "md": "**<a href=\"**\">",
-          "expected": "<p>**<a href=\"**\"></p>",
-          "actual": "<p>**<a href=\"**\"></p>\n"
-        },
-        {
-          "gfmId": 486,
-          "md": "__<a href=\"__\">",
-          "expected": "<p>__<a href=\"__\"></p>",
-          "actual": "<p>__<a href=\"__\"></p>\n"
-        },
-        {
           "gfmId": 491,
           "md": "~~Hi~~ Hello, ~there~ world!",
           "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>",
           "actual": "<p>~~Hi~~ Hello, ~there~ world!</p>\n"
-        },
-        {
-          "gfmId": 504,
-          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
-          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
-          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
         },
         {
           "gfmId": 622,
@@ -581,30 +395,6 @@
           "actual": "<p>xmpp:foo@bar.baz/txt/bin</p>\n"
         },
         {
-          "gfmId": 636,
-          "md": "<a><bab><c2c>",
-          "expected": "<p><a><bab><c2c></p>",
-          "actual": "<p><a><bab><c2c></p>\n"
-        },
-        {
-          "gfmId": 637,
-          "md": "<a/><b2/>",
-          "expected": "<p><a/><b2/></p>",
-          "actual": "<p><a/><b2/></p>\n"
-        },
-        {
-          "gfmId": 638,
-          "md": "<a  /><b2\ndata=\"foo\" >",
-          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
-          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
-        },
-        {
-          "gfmId": 639,
-          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
-          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
-          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
-        },
-        {
           "gfmId": 649,
           "md": "foo <!-- not a comment -- two hyphens -->",
           "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
@@ -617,34 +407,10 @@
           "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
         },
         {
-          "gfmId": 654,
-          "md": "foo <a href=\"&ouml;\">",
-          "expected": "<p>foo <a href=\"&ouml;\"></p>",
-          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
-        },
-        {
-          "gfmId": 655,
-          "md": "foo <a href=\"\\*\">",
-          "expected": "<p>foo <a href=\"\\*\"></p>",
-          "actual": "<p>foo <a href=\"\\*\"></p>\n"
-        },
-        {
           "gfmId": 657,
           "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
           "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
           "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n"
-        },
-        {
-          "gfmId": 667,
-          "md": "<a href=\"foo  \nbar\">",
-          "expected": "<p><a href=\"foo  \nbar\"></p>",
-          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
-        },
-        {
-          "gfmId": 668,
-          "md": "<a href=\"foo\\\nbar\">",
-          "expected": "<p><a href=\"foo\\\nbar\"></p>",
-          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
         }
       ]
     },
@@ -856,11 +622,11 @@
       "exact": 218,
       "dom": 356,
       "text": 472,
-      "relaxed": 403,
+      "relaxed": 402,
       "crashes": 0,
       "exactRate": 0.32200886262924666,
       "domRate": 0.5258493353028065,
-      "relaxedRate": 0.5952732644017725,
+      "relaxedRate": 0.5937961595273265,
       "textRate": 0.6971935007385525,
       "avgSim": 0.7470181765308225,
       "failures": [

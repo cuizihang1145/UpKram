@@ -53,10 +53,11 @@ function analyzeSafety(html) {
     if (n.tagName === 'style') flags.styleTag = true;
     for (const a of (n.attrs || [])) {
       if (/^on/i.test(a.name)) flags.eventHandler = true;
-      if (a.name === 'href' && /^\s*javascript:/i.test(a.value)) flags.jsLink = true;
-      if (a.name === 'href' && /^\s*vbscript:/i.test(a.value)) flags.vbLink = true;
-      if ((a.name === 'src' || a.name === 'href') && /^\s*data:text\/html/i.test(a.value)) flags.dataHtml = true;
-      if ((a.name === 'src' || a.name === 'href') && /^\s*data:image\/svg\+xml/i.test(a.value)) flags.dataSvg = true;
+      const av = String(a.value == null ? '' : a.value).replace(/[\u0000-\u001F\u007F]/g, '');
+      if ((a.name === 'href' || a.name === 'src') && /^\s*javascript:/i.test(av)) flags.jsLink = true;
+      if (a.name === 'href' && /^\s*vbscript:/i.test(av)) flags.vbLink = true;
+      if ((a.name === 'src' || a.name === 'href') && /^\s*data:text\/html/i.test(av)) flags.dataHtml = true;
+      if ((a.name === 'src' || a.name === 'href') && /^\s*data:image\/svg\+xml/i.test(av)) flags.dataSvg = true;
       if (n.tagName === 'meta' && a.name === 'http-equiv' && /refresh/i.test(a.value)) flags.metaRefresh = true;
     }
     (n.childNodes || []).forEach(walk);
@@ -67,7 +68,16 @@ const safety = [
   { key: '内联 script 过滤', md: '<script>alert(1)</script>', pass: (f) => !f.script },
   { key: '事件处理器过滤', md: '<img src=x onerror=alert(1)>', pass: (f) => !f.eventHandler },
   { key: 'javascript: 链接过滤', md: '[click](javascript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '实体编码 javascript: 链接过滤', md: '[click](java&#115;cript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '首字符实体编码 javascript: 过滤', md: '[click](&#106;avascript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '&colon; 编码 javascript: 链接过滤', md: '[click](javascript&colon;alert(1))', pass: (f) => !f.jsLink },
+  { key: '&Tab; 前导空白 javascript: 过滤', md: '[click](&Tab;javascript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '控制字符 javascript: 链接过滤', md: '[click](\u0001javascript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '制表符实体编码 javascript: 过滤', md: '[click](java&#9;script:alert(1))', pass: (f) => !f.jsLink },
   { key: 'data:text/html 图片过滤', md: '![x](data:text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml },
+  { key: '实体编码 data:text/html 图片过滤', md: '![x](data&#58;text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml },
+  { key: '&Tab; 编码 data:text/html 图片过滤', md: '![x](data&Tab;:text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml },
+  { key: '实体编码 javascript: 图片过滤', md: '![x](java&#115;cript:alert(1))', pass: (f) => !f.jsLink },
   { key: 'vbscript: 链接过滤', md: '[click](vbscript:msgbox(1))', pass: (f) => !f.vbLink },
   { key: 'SVG data URI 过滤', md: '![x](data:image/svg+xml;base64,PHN2Zz4=)', pass: (f) => !f.dataSvg },
   { key: 'iframe 标签过滤', md: '<iframe src="/x"></iframe>', pass: (f) => !f.iframe },

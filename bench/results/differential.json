@@ -1,0 +1,23 @@
+{
+  "generatedAt": "2026-11-29T12:20:35.725Z",
+  "seed": "0x5eed1234",
+  "total": 393,
+  "kinds": [
+    "unclosed",
+    "nested",
+    "mixed",
+    "long",
+    "adversarial",
+    "edge"
+  ],
+  "crashes": 0,
+  "parityFails": 0,
+  "roundtripFails": 0,
+  "determinismFails": 0,
+  "lossyNonConvergent": 20,
+  "astParityFails": 0,
+  "tokenParityFails": 0,
+  "apiCrashes": 0,
+  "pass": 393,
+  "failures": []
+}

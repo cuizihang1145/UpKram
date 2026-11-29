@@ -49,6 +49,7 @@ UpKram 不是最小实现，也不是 CommonMark 的逐条复刻。它把三类�
 - **文章级配置**：`:::cfg` 可以在文档内部改配置，`locked` 可以禁止文章改宿主关心的键。
 - **10 种界面语言**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，每种 103 条词条，支持复数规则与逐条覆盖。
 - **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告。
+- **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，便于静态分析与自定义工具链。
 - **默认安全边界清晰**：`html:false` 转义原始 HTML，链接协议白名单，图片协议白名单；但**默认 `html:true` 不消毒**，处理用户内容必须显式关闭。
 
 ---
@@ -236,6 +237,8 @@ const html = renderMarkdown(md, {
 | ------------------------------------------------ | :-------------: | :------------: |
 | `renderMarkdown`                                 |        ✓        |        ✓       |
 | `renderMarkdownWithMeta`                         |        ✓        |        ✓       |
+| `parseToAst`                                     |        ✓        |        ✓       |
+| `tokenizeInline`                                 |        ✓        |        ✓       |
 | `validate`                                       |        ✓        |        ✓       |
 | `countWords`                                     |        ✓        |        ✓       |
 | `markdownToPlainText`                            |        ✓        |        ✓       |
@@ -248,7 +251,7 @@ const html = renderMarkdown(md, {
 
 浏览器全局：
 
-- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`validate`、`markdownToPlainText`、`countWords`、`initScrollFade`。
+- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`markdownToPlainText`、`countWords`、`initScrollFade`。
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
 - 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
@@ -311,6 +314,28 @@ author: 作者
 ```
 
 实现细节：渲染前把模块级变量 `__lastMeta` 置空，渲染后在 `try/finally` 里取出并恢复旧值。因此它**可以嵌套调用**，但并发渲染同一进程时不要依赖这个变量（Node 单线程同步渲染下安全）。
+
+### `parseToAst(markdown, userConfig?)`
+
+返回与 `renderMarkdown()` 同一条解析链产出的只读 AST，根节点是 `{ type: 'root', children: [...] }`。
+
+```js
+const ast = parseToAst('# Hi\n\n**bold** [x](/u)');
+// ast.children[0] => { type: 'heading', depth: 1, id: 'hi', children: [{ type: 'text', value: 'Hi' }] }
+```
+
+节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内指令等 UpKram 扩展语法也会出现在树里。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
+
+### `tokenizeInline(text, userConfig?, options?)`
+
+只做行内解析，输入是**行内级原文**（不含块级结构），返回递归冻结的节点数组。第三个参数目前支持 `{ noAbbr: true }`，用于跳过缩写替换。
+
+```js
+tokenizeInline('a **b** [c](/d)')
+// => [{ type: 'text', value: 'a ' }, { type: 'strong', children: [...] }, ...]
+```
+
+两个 API 在两版中导出一致，配置语义与 `renderMarkdown()` 相同（键名大小写不敏感）。AST 反映的是 UpKram 当前实现，包含扩展节点；它不是 CommonMark 官方 AST 规范，也没有承诺跨版本字段稳定，适合分析、lint 与自定义渲染，不建议当作长期序列化格式。
 
 ### `validate(markdown, userConfig?)`
 
@@ -2804,7 +2829,7 @@ function renderNode(node, ctx) {
 | CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 增强感知语义 DOM |
 | GFM             | 677 例 | 677 / 677（100.0%） | 增强感知语义 DOM |
 
-「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 42.3%（CommonMark）/ 41.1%（GFM），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。
+「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 41.4%（CommonMark）/ 40.2%（GFM），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 393/393 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
 
 规范测试按标准语义在测试适配器传参，**源码既有配置默认值一律未改**：
 
