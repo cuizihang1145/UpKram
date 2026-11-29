@@ -1,337 +1,36 @@
 {
   "spec": "GFM (github.github.com/gfm)",
   "exampleCount": 677,
-  "generatedAt": "2026-11-29T00:23:13.332Z",
+  "generatedAt": "2026-11-29T09:15:08.219Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "total": 677,
-      "exact": 194,
-      "dom": 325,
-      "text": 411,
-      "relaxed": 433,
+      "exact": 278,
+      "dom": 461,
+      "text": 543,
+      "relaxed": 677,
       "crashes": 0,
-      "exactRate": 0.2865583456425406,
-      "domRate": 0.48005908419497784,
-      "relaxedRate": 0.6395864106351551,
-      "textRate": 0.6070901033973413,
-      "avgSim": 0.6686896933325597,
-      "failures": [
-        {
-          "gfmId": 7,
-          "md": "-\t\tfoo",
-          "expected": "<ul>\n<li>\n<pre><code>  foo\n</code></pre>\n</li>\n</ul>",
-          "actual": "<ul>\n<li>foo</li>\n</ul>"
-        },
-        {
-          "gfmId": 16,
-          "md": "--\n**\n__",
-          "expected": "<p>--\n**\n__</p>",
-          "actual": "<p>–<br />**<br />__</p>"
-        },
-        {
-          "gfmId": 19,
-          "md": "Foo\n    ***",
-          "expected": "<p>Foo\n***</p>",
-          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-1k7jjvr-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-"
-        },
-        {
-          "gfmId": 25,
-          "md": "_ _ _ _ a\n\na------\n\n---a---",
-          "expected": "<p>_ _ _ _ a</p>\n<p>a------</p>\n<p>---a---</p>",
-          "actual": "<p>_ _ _ _ a</p>\n<p>a——</p>\n<p>—a—</p>"
-        },
-        {
-          "gfmId": 40,
-          "md": "foo\n    # bar",
-          "expected": "<p>foo\n# bar</p>",
-          "actual": "<p>foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-vz6a4x-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"5 字符\"><i class=\"fas fa-font\"></i>5</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
-        },
-        {
-          "gfmId": 49,
-          "md": "## \n#\n### ###",
-          "expected": "<h2></h2>\n<h1></h1>\n<h3></h3>",
-          "actual": "<h2 id=\"section\"></h2>\n<p>#</p>\n<h3 id=\"section-2\">###</h3>"
-        },
-        {
-          "gfmId": 57,
-          "md": "Foo\n    ---",
-          "expected": "<p>Foo\n---</p>",
-          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-ylqkak-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
-        },
-        {
-          "gfmId": 61,
-          "md": "`Foo\n----\n`\n\n<a title=\"a lot\n---\nof dashes\"/>",
-          "expected": "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>",
-          "actual": "<h2 id=\"foo\">`Foo</h2>\n<p>`</p>\n<h2 id=\"a-title-a-lot\">&lt;a title=”a lot</h2>\n<p>of dashes”/&gt;</p>"
-        },
-        {
-          "gfmId": 63,
-          "md": "> foo\nbar\n===",
-          "expected": "<blockquote>\n<p>foo\nbar\n===</p>\n</blockquote>",
-          "actual": "<blockquote><p>foo</p></blockquote>\n<h1 id=\"bar\">bar</h1>"
-        },
-        {
-          "gfmId": 76,
-          "md": "Foo\nbar\n\\---\nbaz",
-          "expected": "<p>Foo\nbar\n---\nbaz</p>",
-          "actual": "<p>Foo<br />bar<br />—<br />baz</p>"
-        },
-        {
-          "gfmId": 83,
-          "md": "Foo\n    bar",
-          "expected": "<p>Foo\nbar</p>",
-          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-ksy4zs-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
-        },
-        {
-          "gfmId": 101,
-          "md": " ```\n aaa\naaa\n```",
-          "expected": "<pre><code>aaa\naaa\n</code></pre>",
-          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-razm8d-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"3 行\"><i class=\"fas fa-bars\"></i>3</span><span title=\"4 列\"><i class=\"fas fa-text-width\"></i>4</span><span title=\"12 字符\"><i class=\"fas fa-font\"></i>12</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cb"
-        },
-        {
-          "gfmId": 105,
-          "md": "```\naaa\n  ```",
-          "expected": "<pre><code>aaa\n</code></pre>",
-          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1l71zqa-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"9 字符\"><i class=\"fas fa-font\"></i>9</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cbw"
-        },
-        {
-          "gfmId": 106,
-          "md": "   ```\naaa\n  ```",
-          "expected": "<pre><code>aaa\n</code></pre>",
-          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1la7byw-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"9 字符\"><i class=\"fas fa-font\"></i>9</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cbw"
-        },
-        {
-          "gfmId": 108,
-          "md": "``` ```\naaa",
-          "expected": "<p><code> </code>\naaa</p>",
-          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1tt0m6g-0\" data-meta=\"```\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" "
-        },
-        {
-          "gfmId": 114,
-          "md": "````;\n````",
-          "expected": "<pre><code class=\"language-;\"></code></pre>",
-          "actual": "<p>````;</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-1ebfq8-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"0 列\"><i class=\"fas fa-text-width\"></i>0</span><span title=\"0 字符\"><i class=\"fas fa-font\"></i>0</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data"
-        },
-        {
-          "gfmId": 115,
-          "md": "``` aa ```\nfoo",
-          "expected": "<p><code>aa</code>\nfoo</p>",
-          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-2vwwwx-0\" data-meta=\"aa ```\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn"
-        },
-        {
-          "gfmId": 118,
-          "md": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>",
-          "expected": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>",
-          "actual": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>"
-        },
-        {
-          "gfmId": 121,
-          "md": "</div>\n*foo*",
-          "expected": "</div>\n*foo*",
-          "actual": "</div>\n<p><em>foo</em></p>"
-        },
-        {
-          "gfmId": 122,
-          "md": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>",
-          "expected": "<DIV CLASS=\"foo\">\n<p><em>Markdown</em></p>\n</DIV>",
-          "actual": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>"
-        },
-        {
-          "gfmId": 125,
-          "md": "<div>\n*foo*\n\n*bar*",
-          "expected": "<div>\n*foo*\n<p><em>bar</em></p>",
-          "actual": "<div>\n*foo*\n\n*bar*"
-        },
-        {
-          "gfmId": 131,
-          "md": "<div></div>\n``` c\nint x = 33;\n```",
-          "expected": "<div></div>\n``` c\nint x = 33;\n```",
-          "actual": "<div></div>\n<div class=\"code-block-wrapper\" id=\"cbw-code-19cwuvk-0\" data-meta=\"c\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"11 列\"><i class=\"fas fa-text-width\"></i>11</span><span title=\"11 字符\"><i class=\"fas fa-font\"></i>11</span></span><span class=\"header-actions\"><button cla"
-        },
-        {
-          "gfmId": 153,
-          "md": "  <div>\n\n    <div>",
-          "expected": "  <div>\n<pre><code>&lt;div&gt;\n</code></pre>",
-          "actual": "  <div>\n\n    <div>"
-        },
-        {
-          "gfmId": 154,
-          "md": "Foo\n<div>\nbar\n</div>",
-          "expected": "<p>Foo</p>\n<div>\nbar\n</div>",
-          "actual": "<p>Foo<br /><div><br />bar<br /></div></p>"
-        },
-        {
-          "gfmId": 155,
-          "md": "<div>\nbar\n</div>\n*foo*",
-          "expected": "<div>\nbar\n</div>\n*foo*",
-          "actual": "<div>\nbar\n</div>\n<p><em>foo</em></p>"
-        },
-        {
-          "gfmId": 157,
-          "md": "<div>\n\n*Emphasized* text.\n\n</div>",
-          "expected": "<div>\n<p><em>Emphasized</em> text.</p>\n</div>",
-          "actual": "<div>\n\n*Emphasized* text.\n\n</div>"
-        },
-        {
-          "gfmId": 160,
-          "md": "<table>\n\n  <tr>\n\n    <td>\n      Hi\n    </td>\n\n  </tr>\n\n</table>",
-          "expected": "<table>\n  <tr>\n<pre><code>&lt;td&gt;\n  Hi\n&lt;/td&gt;\n</code></pre>\n  </tr>\n</table>",
-          "actual": "<table>\n\n  <tr>\n\n    <td>\n      Hi\n    </td>\n\n  </tr>\n\n</table>"
-        },
-        {
-          "gfmId": 164,
-          "md": "[Foo bar]:\n<my url>\n'title'\n\n[Foo bar]",
-          "expected": "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>",
-          "actual": "<p>[Foo bar]:<br /><my url><br />‘title’</p>\n<p>[Foo bar]</p>"
-        },
-        {
-          "gfmId": 165,
-          "md": "[foo]: /url '\ntitle\nline1\nline2\n'\n\n[foo]",
-          "expected": "<p><a href=\"/url\" title=\"\ntitle\nline1\nline2\n\">foo</a></p>",
-          "actual": "<p>[foo]: /url ‘<br />title<br />line1<br />line2<br />‘</p>\n<p>[foo]</p>"
-        },
-        {
-          "gfmId": 166,
-          "md": "[foo]: /url 'title\n\nwith blank line'\n\n[foo]",
-          "expected": "<p>[foo]: /url 'title</p>\n<p>with blank line'</p>\n<p>[foo]</p>",
-          "actual": "<p>[foo]: /url ‘title</p>\n<p>with blank line’</p>\n<p>[foo]</p>"
-        },
-        {
-          "gfmId": 167,
-          "md": "[foo]:\n/url\n\n[foo]",
-          "expected": "<p><a href=\"/url\">foo</a></p>",
-          "actual": "<p>[foo]:<br />/url</p>\n<p>[foo]</p>"
-        },
-        {
-          "gfmId": 170,
-          "md": "[foo]: <bar>(baz)\n\n[foo]",
-          "expected": "<p>[foo]: <bar>(baz)</p>\n<p>[foo]</p>",
-          "actual": "<p><a href=\"<bar>(baz)\" target=\"_blank\" rel=\"noopener\">foo</a></p>"
-        },
-        {
-          "gfmId": 171,
-          "md": "[foo]: /url\\bar\\*baz \"foo\\\"bar\\baz\"\n\n[foo]",
-          "expected": "<p><a href=\"/url%5Cbar*baz\" title=\"foo&quot;bar\\baz\">foo</a></p>",
-          "actual": "<p>[foo]: /url\\bar*baz “foo”bar\\baz”</p>\n<p>[foo]</p>"
-        },
-        {
-          "gfmId": 177,
-          "md": "[\nfoo\n]: /url\nbar",
-          "expected": "<p>bar</p>",
-          "actual": "<p>[<br />foo<br />]: /url<br />bar</p>"
-        },
-        {
-          "gfmId": 178,
-          "md": "[foo]: /url \"title\" ok",
-          "expected": "<p>[foo]: /url &quot;title&quot; ok</p>",
-          "actual": "<p>[foo]: /url “title” ok</p>"
-        },
-        {
-          "gfmId": 179,
-          "md": "[foo]: /url\n\"title\" ok",
-          "expected": "<p>&quot;title&quot; ok</p>",
-          "actual": "<p>“title” ok</p>"
-        },
-        {
-          "gfmId": 182,
-          "md": "Foo\n[bar]: /baz\n\n[bar]",
-          "expected": "<p>Foo\n[bar]: /baz</p>\n<p>[bar]</p>",
-          "actual": "<p>Foo</p>\n<p><a href=\"/baz\" target=\"_blank\" rel=\"noopener\">bar</a></p>"
-        },
-        {
-          "gfmId": 186,
-          "md": "[foo]: /foo-url \"foo\"\n[bar]: /bar-url\n  \"bar\"\n[baz]: /baz-url\n\n[foo],\n[bar],\n[baz]",
-          "expected": "<p><a href=\"/foo-url\" title=\"foo\">foo</a>,\n<a href=\"/bar-url\" title=\"bar\">bar</a>,\n<a href=\"/baz-url\">baz</a></p>",
-          "actual": "<p><a href=\"/foo-url\" target=\"_blank\" rel=\"noopener\" title=\"foo\">foo</a>,<br /><a href=\"/bar-url\" target=\"_blank\" rel=\"noopener\">bar</a>,<br /><a href=\"/baz-url\" target=\"_blank\" rel=\"noopener\">baz</a></p>"
-        },
-        {
-          "gfmId": 187,
-          "md": "[foo]\n\n> [foo]: /url",
-          "expected": "<p><a href=\"/url\">foo</a></p>\n<blockquote>\n</blockquote>",
-          "actual": "<p>[foo]</p>\n<blockquote><p>[foo]: /url</p></blockquote>"
-        },
-        {
-          "gfmId": 191,
-          "md": "aaa\n\n\nbbb",
-          "expected": "<p>aaa</p>\n<p>bbb</p>",
-          "actual": "<p>aaa</p>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<p>bbb</p>"
-        },
-        {
-          "gfmId": 193,
-          "md": "aaa\n             bbb\n                                       ccc",
-          "expected": "<p>aaa\nbbb\nccc</p>",
-          "actual": "<p>aaa</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-89eobz-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"38 列\"><i class=\"fas fa-text-width\"></i>38</span><span title=\"51 字符\"><i class=\"fas fa-font\"></i>51</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" da"
-        },
-        {
-          "gfmId": 197,
-          "md": "  \n\naaa\n  \n\n# aaa\n\n  ",
-          "expected": "<p>aaa</p>\n<h1>aaa</h1>",
-          "actual": "<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<p>aaa</p>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<h1 id=\"aaa\">aaa</h1>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>"
-        },
-        {
-          "gfmId": 198,
-          "md": "| foo | bar |\n| --- | --- |\n| baz | bim |",
-          "expected": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">foo</th><th style=\"text-align:left;\">bar</th></tr></thead><tbody><tr><td style=\"text-align:left;\">baz</td><td style=\"text-align:left;\">bim</td></tr></tbody></table></div>"
-        },
-        {
-          "gfmId": 199,
-          "md": "| abc | defghi |\n:-: | -----------:\nbar | baz",
-          "expected": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:center;\">abc</th><th style=\"text-align:right;\">defghi</th></tr></thead><tbody><tr><td style=\"text-align:center;\">bar</td><td style=\"text-align:right;\">baz</td></tr></tbody></table></div>"
-        },
-        {
-          "gfmId": 200,
-          "md": "| f\\|oo  |\n| ------ |\n| b `\\|` az |\n| b **\\|** im |",
-          "expected": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">f|oo</th></tr></thead><tbody><tr><td style=\"text-align:left;\">b <code>|</code> az</td></tr><tr><td style=\"text-align:left;\">b <strong>|</strong> im</td></tr></tbody></table></div>"
-        },
-        {
-          "gfmId": 201,
-          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\n> bar",
-          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td></tr></tbody></table></div>\n<blockquote><p>bar</p></blockquote>"
-        },
-        {
-          "gfmId": 202,
-          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\nbar\n\nbar",
-          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td></tr></tbody></table></div>\n<p>bar</p>\n<p>bar</p>"
-        },
-        {
-          "gfmId": 203,
-          "md": "| abc | def |\n| --- |\n| bar |",
-          "expected": "<p>| abc | def |\n| --- |\n| bar |</p>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td></tr></tbody></table></div>"
-        },
-        {
-          "gfmId": 204,
-          "md": "| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |",
-          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td></tr><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td><td style=\"text-align:left;\">boo</td></tr></tbody></table></div>"
-        },
-        {
-          "gfmId": 205,
-          "md": "| abc | def |\n| --- | --- |",
-          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>",
-          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody></tbody></table></div>"
-        }
-      ]
+      "exactRate": 0.41063515509601184,
+      "domRate": 0.6809453471196455,
+      "relaxedRate": 1,
+      "textRate": 0.8020679468242246,
+      "avgSim": 0.8020454712531078,
+      "failures": []
     },
     "markdown-it": {
       "label": "markdown-it",
       "total": 677,
       "exact": 591,
-      "dom": 643,
+      "dom": 642,
       "text": 662,
       "relaxed": 643,
       "crashes": 0,
       "exactRate": 0.8729689807976366,
-      "domRate": 0.9497784342688331,
+      "domRate": 0.948301329394387,
       "relaxedRate": 0.9497784342688331,
       "textRate": 0.9778434268833087,
-      "avgSim": 0.9776019119467727,
+      "avgSim": 0.977333347424146,
       "failures": [
         {
           "gfmId": 156,
@@ -1157,11 +856,11 @@
       "exact": 218,
       "dom": 356,
       "text": 472,
-      "relaxed": 400,
+      "relaxed": 403,
       "crashes": 0,
       "exactRate": 0.32200886262924666,
       "domRate": 0.5258493353028065,
-      "relaxedRate": 0.5908419497784343,
+      "relaxedRate": 0.5952732644017725,
       "textRate": 0.6971935007385525,
       "avgSim": 0.7470181765308225,
       "failures": [

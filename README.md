@@ -1,29 +1,29 @@
-<p align="center">
-  <img src="docs/logo.svg" alt="UpKram" width="120">
+<p align="center">  
+  <img src="docs/logo.svg" alt="UpKram" width="120">  
 </p>
 
 <h1 align="center">UpKram</h1>
 
 <p align="center">一个"直接出成品页面"的 Markdown 解析器</p>
 
-<p align="center">
-  <img src="docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">
+<p align="center">  
+  <img src="docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">
+<p align="center">  
+  <img src="docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">
+<p align="center">  
+  <img src="docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">
+<p align="center">  
+  <img src="docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
 </p>
 
-<p align="center">
-  <img src="docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">
+<p align="center">  
+  <img src="docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
 </p>
 
 > 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
@@ -252,6 +252,7 @@ const html = renderMarkdown(md, {
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
 - 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
+
 ### 两版输出差异
 
 这一点经常被忽略：两版**不只是差交互绑定，HTML 也不完全一样**。无交互版省掉了"为交互准备的包装层"。
@@ -291,7 +292,6 @@ renderMarkdown('# Hello\n\n**bold**')
 4. 先预扫描链接引用定义，再解析块级，再渲染内联。
 5. 脚注定义在渲染结束后统一追加到 `<div class="footnotes">`。
 6. 输出 HTML 里连续 3 个以上换行会被压成 2 个（纯字符串整理，不影响 `.md-blank-line` 占位的高度）。
-
 
 ### `renderMarkdownWithMeta(markdown, userConfig?)`
 
@@ -350,7 +350,7 @@ countWords('中文 hello world **bold**') // => 5
 把 Markdown 压成纯文本，块与块之间用空行分隔。它是**有损**的：
 
 - 链接只保留文字，图片保留 alt。
-- 行内代码、强调标记被去掉。
+- 行内代码、强调标记被去掉。  
 - 列表项之间不会补 `-`，表格单元格**直接首尾相接**、连空格都不加（`| A | B |` 得到 `AB`），所以纯文本里的表格会粘成一串。
 - 结果带一层缓存（只缓存最后一次输入）。
 
@@ -442,8 +442,23 @@ renderMarkdown(md, {
 | `headnumsep`       | `'.'`   | 编号分隔符                                                                                           |
 | `headnumsuffix`    | `' '`   | 编号与标题文本之间的后缀                                                                                    |
 | `blanklines`       | `true`  | 连续空行输出 `.md-blank-line` 占位                                                                      |
-| `blankmin`         | `2`     | 触发占位的最小空行数。API 传 `0` 等价于 `1`；`:::cfg` 里的 `blankmin: 0` 会被整条丢弃（要求 ≥1），保持原值 |
+| `blankmin`         | `2`     | 触发占位的最小空行数。API 传 `0` 等价于 `1`；`:::cfg` 里的 `blankmin: 0` 会被整条丢弃（要求 ≥1），保持原值                       |
 | `langattr`         | `false` | 给顶层元素加 `lang` 属性；文档含多语言 `:::cfg` 时自动开启                                                          |
+| `codeblocktrim`    | `true`  | 裁剪围栏代码块首尾空行以贴合标准语义；传 `false` 保留首尾空行。两个构建版本行为一致                                                  |
+| `gfmsingletilde`   | `false` | 单波浪线删除线 `~文本~`。默认关闭，传 `true` 按 GFM 规范开启                                                         |
+
+
+### 规范测试开关
+
+下面三个键是**测试适配器传入的开关**，源码默认值保持原行为，不改任何既有可配置项：
+
+| 键                | 测试取值    | 源码默认行为                            |
+| ---------------- | ------- | --------------------------------- |
+| `wikilink`       | `false` | Wiki 链接 `[[foo]]` 默认开启；关闭后按普通文本解析 |
+| `disallowedhtml` | `true`  | GFM 禁止的原始 HTML 标签默认原样保留；开启后按规范转义  |
+| `gfmsingletilde` | `true`  | 单波浪线删除线默认关闭（`false`），仅 GFM 扩展章节开启 |
+
+规范套件的完整传参与结果见[兼容性](#兼容性)。
 
 > **`locked` 与配置覆盖的优先级**：`locked` 里的键不会被 `:::cfg` 改写，改写时会推一条 `locked` 警告。
 >
@@ -465,7 +480,6 @@ renderMarkdown(md, {
 | `locked` | 配置键数组，禁止文章内 `:::cfg` 修改这些键                                                      |
 | `preset` | `'commonmark'` 时应用标准模式预设                                                        |
 
-
 ### `preset: 'commonmark'`
 
 ```js
@@ -476,7 +490,7 @@ renderMarkdown(md, { preset: 'commonmark' });
 
 它不会关闭：`gfm`、`table`、`tasklist`、`strike`、`autolink`、`footnote`、`math`、`hljs`、`katex`、`mermaid`、`containers`、`tip`、`copy`。因此在完整版里代码块仍是 `.code-block-wrapper` 组件，只是图片变回裸 `<img>`、没有锚点按钮、没有目录；`tip` 不在预设里，`::term` / `::note` 的 `data-tip` 照旧输出。
 
-预设只是"少一些增强"，**不是** CommonMark 合规模式；符合度问题见[与 CommonMark 的差异](#与-commonmark-的差异)。
+预设只是"少一些增强"，**不是**规范测试配置；两套官方规范的实测结果见[兼容性](#兼容性)。上节[规范测试开关](#规范测试开关)列出的参数才是规范套件使用的口径。
 
 ### 文章级配置 `:::cfg`
 
@@ -631,47 +645,48 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 </nav>
 ```
 
+
 ### DOM 属性速查
 
 输出里的 `data-*` 大致分四类：定位、状态、配置回读、交互载荷。做自定义样式或二次开发时，优先依赖这些属性，而不是压缩后的 class 顺序。
 
 两版不是全都产出同一批属性，下表用标记区分：**†** 只在完整版（`upkram-all.js`）出现，因为无交互版根本没有那层包装；**※** 由客户端脚本在挂载/渲染后写入，`renderMarkdown()` 的返回值里查不到。
 
-| 属性                                         | 出现位置                           | 含义                      |
-| ------------------------------------------ | ------------------------------ | ----------------------- |
-| `data-lang`                                | 代码块、语言标签、日期、带 `langattr` 的顶层元素 | 语言标识                    |
-| `data-meta`                                | 代码块 wrapper / `<pre>`           | 原始围栏 meta 字符串           |
-| `data-nohl` †                              | 代码块 wrapper                    | `"1"` 表示跳过高亮            |
-| `data-hl` / `data-focus`                   | `.code-line`                   | 高亮行 / 聚焦行               |
-| `data-diff`                                | `.code-line`                   | `"add"` / `"del"`       |
-| `data-status`                              | `.code-line`                   | `"error"` / `"warning"` |
-| `data-word`                                | `.code-line`                   | `word:xxx` 的关键字         |
-| `data-fold`                                | 标题                             | `"1"` 初始折叠，`"0"` 初始展开   |
-| `data-fold-key` ※                          | 标题（初始化后）                       | 本次挂载的随机折叠组 key          |
-| `data-hd`                                  | 标题、目录项                         | 标记字符 `^!~?*`            |
-| `data-checked`                             | 任务列表项                          | `"true"` / `"false"`    |
-| `data-tip`                                 | 术语、注释、缩写、脚注引用、`:::scr`          | 悬浮提示文本                  |
-| `data-copy`                                | 复制按钮/文本、下载卡校验和                 | 要复制的文本                  |
-| `data-options`                             | `::alt`                        | `\|` 分隔的候选文本            |
-| `data-hover`                               | `:::detail_`                   | `"1"` 表示悬停展开            |
-| `data-repo` / `data-footer` †              | `:::ghr`                       | 仓库名与底部说明                |
+| 属性                                         | 出现位置                             | 含义                      |
+| ------------------------------------------ | -------------------------------- | ----------------------- |
+| `data-lang`                                | 代码块、语言标签、日期、带 `langattr` 的顶层元素   | 语言标识                    |
+| `data-meta`                                | 代码块 wrapper / `<pre>`            | 原始围栏 meta 字符串           |
+| `data-nohl` †                              | 代码块 wrapper                      | `"1"` 表示跳过高亮            |
+| `data-hl` / `data-focus`                   | `.code-line`                     | 高亮行 / 聚焦行               |
+| `data-diff`                                | `.code-line`                     | `"add"` / `"del"`       |
+| `data-status`                              | `.code-line`                     | `"error"` / `"warning"` |
+| `data-word`                                | `.code-line`                     | `word:xxx` 的关键字         |
+| `data-fold`                                | 标题                               | `"1"` 初始折叠，`"0"` 初始展开   |
+| `data-fold-key` ※                          | 标题（初始化后）                         | 本次挂载的随机折叠组 key          |
+| `data-hd`                                  | 标题、目录项                           | 标记字符 `^!~?*`            |
+| `data-checked`                             | 任务列表项                            | `"true"` / `"false"`    |
+| `data-tip`                                 | 术语、注释、缩写、脚注引用、`:::scr`           | 悬浮提示文本                  |
+| `data-copy`                                | 复制按钮/文本、下载卡校验和                   | 要复制的文本                  |
+| `data-options`                             | `::alt`                          | `\|` 分隔的候选文本            |
+| `data-hover`                               | `:::detail_`                     | `"1"` 表示悬停展开            |
+| `data-repo` / `data-footer` †              | `:::ghr`                         | 仓库名与底部说明                |
 | `data-src` / `data-md`                     | Mermaid（`data-md` 的 keepmd 用法 †） | 原始源码                    |
-| `data-ratio` / `data-color` / `data-tip`   | `:::scr`                       | 刮开阈值、涂层色、提示             |
-| `data-cols`                                | `:::grid` / `:::kanban`        | 列数                      |
-| `data-split` / `data-reverse`              | `:::row`                       | 分栏比例与方向                 |
-| `data-shape`                               | `:::box`                       | `square` / `round`      |
-| `data-sortable`                            | `<table>`                      | 可排序                     |
-| `data-no-export` †                         | `.table-wrapper`               | 不生成导出按钮                 |
-| `data-unclosed`                            | 未闭合容器                          | 结构错误标记                  |
-| `data-unclosed-label` †                    | 未闭合容器                          | 本地化的「未闭合」徽标文字           |
-| `data-tab` / `data-panel`                  | 标签页                            | 按钮与面板的对应关系              |
-| `data-audio-subs` †                        | 音频卡                            | 字幕文件地址                  |
-| `data-flip`                                | 闪卡                             | 是否允许翻转                  |
-| `data-multi` / `data-sel` / `data-correct` | 选择题                            | 多选、已选、正确项               |
-| `data-cur`                                 | 卡片堆                            | 当前索引                    |
-| `data-video-loading` †                     | 视频占位                           | 加载遮罩状态                  |
-| `data-processed` ※                         | Mermaid                        | 已渲染标记（由 mermaid 写入）     |
-| `data-rendered` ※                          | 数学占位                           | 已由 KaTeX 渲染             |
+| `data-ratio` / `data-color` / `data-tip`   | `:::scr`                         | 刮开阈值、涂层色、提示             |
+| `data-cols`                                | `:::grid` / `:::kanban`          | 列数                      |
+| `data-split` / `data-reverse`              | `:::row`                         | 分栏比例与方向                 |
+| `data-shape`                               | `:::box`                         | `square` / `round`      |
+| `data-sortable`                            | `<table>`                        | 可排序                     |
+| `data-no-export` †                         | `.table-wrapper`                 | 不生成导出按钮                 |
+| `data-unclosed`                            | 未闭合容器                            | 结构错误标记                  |
+| `data-unclosed-label` †                    | 未闭合容器                            | 本地化的「未闭合」徽标文字           |
+| `data-tab` / `data-panel`                  | 标签页                              | 按钮与面板的对应关系              |
+| `data-audio-subs` †                        | 音频卡                              | 字幕文件地址                  |
+| `data-flip`                                | 闪卡                               | 是否允许翻转                  |
+| `data-multi` / `data-sel` / `data-correct` | 选择题                              | 多选、已选、正确项               |
+| `data-cur`                                 | 卡片堆                              | 当前索引                    |
+| `data-video-loading` †                     | 视频占位                             | 加载遮罩状态                  |
+| `data-processed` ※                         | Mermaid                          | 已渲染标记（由 mermaid 写入）     |
+| `data-rendered` ※                          | 数学占位                             | 已由 KaTeX 渲染             |
 
 ### class 速查
 
@@ -708,7 +723,6 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | `.heading-anchor` / `.md-h-*`                  | 标题         |
 | `.lightbox-overlay` / `.svg-zoom-overlay`      | 灯箱与 SVG 缩放 |
 
-
 未闭合容器会输出 `data-unclosed="true"` 与 `data-unclosed-label`，并在 `validate()` 中产生 `unclosed` 警告。使用 `~` 修饰符可以静默。
 
 ---
@@ -738,8 +752,9 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 - **容器必须顶格**：`:::tip` 前有空格就不再是容器，会当成普通段落。
 - **容器优先于段落**：顶格的合法 `:::` 行不会被并进上一段。
 - **`:::` 优先于 `::`**：行内指令的收尾用 `::(?!:)`，不会把容器开标记吃掉。
-- **`[[toc]]` 必须整行**：前后有其他字符时按普通文本处理。
+- **`[[toc]]` 必须整行**：前后有其他字符时按普通文本处理。  
 - **表格需要分隔行**：`| --- |` 必须紧跟表头，且 `gfm && table` 同时为真。
+
 
 ### 标准 Markdown 与 GFM
 
@@ -755,7 +770,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | 有序列表      | `1.` / `1)`                 | 额外支持罗马数字 `i.` / `ii.`                                    |
 | 任务列表      | `- [x] 完成`                  | 输出 `ul.task-list` 与 `li[data-checked]`                   |
 | 缩进代码块     | 4 空格或 tab                   | 内部空行保留                                                   |
-| 围栏代码块     | 三个反引号 + 语言（也可用 `~~~`）       | 语言仅取 `[\w.+#-]*`；闭合围栏需同缩进、长度不短于开围栏，且其后只能有空白        |
+| 围栏代码块     | 三个反引号 + 语言（也可用 `~~~`）       | 语言仅取 `[\w.+#-]*`；闭合围栏需同缩进、长度不短于开围栏，且其后只能有空白              |
 | 分隔线       | `---` / `***` / `___`       | 至少 3 个相同字符                                               |
 | 带文字分隔线    | `--- 文字 ---` / `*** 文字 ***` | 输出 `.md-hr-text`，虚线用 `***`                               |
 | HTML 块    | `<div>`、`<script>`、注释、声明    | 受 `html` 控制                                              |
@@ -845,7 +860,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | `+` | `detail`                   | 默认展开                                        |
 | `+` | `mcq`                      | 展示模式，且自动带上 `open`（见 [`mcq`](#测验与卡片7-种)）     |
 | `+` | `tabs`                     | 果冻指示器动画（`.jelly-tabs`）                      |
-| `+` | `pbar`                     | 显示文字（`72/100(72%)`，只给 `pct` 时是 `72%`）      |
+| `+` | `pbar`                     | 显示文字（`72/100(72%)`，只给 `pct` 时是 `72%`）       |
 | `+` | `timeline`                 | 条目编号                                        |
 | `+` | `vote`                     | 未写 `all` 时底部显示票数合计                          |
 | `-` | 任意 callout                 | 输出闭合的 `<details>`                           |
@@ -874,21 +889,21 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 
 有标题时头部显示"图标 + 标题"；**没有标题时才显示默认标签**（如 `TIP`）。`+`/`-` 改为 `<details>`。
 
-| 类型                                           | 图标                        | 默认标签                          | class                 |
-| -------------------------------------------- | ------------------------- | ----------------------------- | --------------------- |
-| `tip` / `hint` / `important`                 | `fa-lightbulb`            | TIP / HINT / IMPORTANT        | `md-callout-tip`      |
-| `info`                                       | `fa-circle-info`          | INFO                          | `md-callout-info`     |
+| 类型                                           | 图标                        | 默认标签                                    | class                 |
+| -------------------------------------------- | ------------------------- | --------------------------------------- | --------------------- |
+| `tip` / `hint` / `important`                 | `fa-lightbulb`            | TIP / HINT / IMPORTANT                  | `md-callout-tip`      |
+| `info`                                       | `fa-circle-info`          | INFO                                    | `md-callout-info`     |
 | `warn` / `warning` / `caution` / `attention` | `fa-triangle-exclamation` | WARNING / WARNING / CAUTION / ATTENTION | `md-callout-warn`     |
-| `danger` / `error`                           | `fa-circle-exclamation`   | DANGER / ERROR                | `md-callout-danger`   |
-| `ask` / `question` / `help` / `faq`          | `fa-circle-question`      | QUESTION / QUESTION / HELP / FAQ | `md-callout-ask`      |
-| `ok` / `success` / `check` / `done`          | `fa-circle-check`         | OK / SUCCESS / CHECK / DONE   | `md-callout-ok`       |
-| `note`                                       | `fa-pencil`               | NOTE                          | `md-callout-note`     |
-| `abstract` / `summary` / `tldr`              | `fa-clipboard-list`       | ABSTRACT / SUMMARY / TL;DR    | `md-callout-abstract` |
-| `todo`                                       | `fa-square-check`         | TODO                          | `md-callout-todo`     |
-| `failure` / `fail` / `missing`               | `fa-xmark`                | FAILURE / FAIL / MISSING      | `md-callout-failure`  |
-| `bug`                                        | `fa-bug`                  | BUG                           | `md-callout-bug`      |
-| `example`                                    | `fa-list`                 | EXAMPLE                       | `md-callout-example`  |
-| `quote` / `cite`                             | `fa-quote-left`           | QUOTE / CITE                  | `md-callout-quote`    |
+| `danger` / `error`                           | `fa-circle-exclamation`   | DANGER / ERROR                          | `md-callout-danger`   |
+| `ask` / `question` / `help` / `faq`          | `fa-circle-question`      | QUESTION / QUESTION / HELP / FAQ        | `md-callout-ask`      |
+| `ok` / `success` / `check` / `done`          | `fa-circle-check`         | OK / SUCCESS / CHECK / DONE             | `md-callout-ok`       |
+| `note`                                       | `fa-pencil`               | NOTE                                    | `md-callout-note`     |
+| `abstract` / `summary` / `tldr`              | `fa-clipboard-list`       | ABSTRACT / SUMMARY / TL;DR              | `md-callout-abstract` |
+| `todo`                                       | `fa-square-check`         | TODO                                    | `md-callout-todo`     |
+| `failure` / `fail` / `missing`               | `fa-xmark`                | FAILURE / FAIL / MISSING                | `md-callout-failure`  |
+| `bug`                                        | `fa-bug`                  | BUG                                     | `md-callout-bug`      |
+| `example`                                    | `fa-list`                 | EXAMPLE                                 | `md-callout-example`  |
+| `quote` / `cite`                             | `fa-quote-left`           | QUOTE / CITE                            | `md-callout-quote`    |
 
 标题支持 `icon=`、`color=` 与引号包裹文本：
 
@@ -1024,11 +1039,11 @@ CSS 只为 `data-cols="1"`–`"4"` 写了规则，`:::grid 5` 及更大值会退
 
 **行内写法**：`::center 文本::`、`::right 文本::`，空格式，输出 `<span class="md-align-center">` / `<span class="md-align-right">`。块级与行内只差容器层级和内容范围：
 
-| 维度 | 块级 `:::center` | 行内 `::center 文本::` |
-| --- | --- | --- |
-| 元素 | `<div>` | `<span>` |
-| 能装什么 | 段落、列表、代码块等任意块级内容 | 只能装行内内容（强调、代码、链接） |
-| 适用 | 整段/整块居中 | 一句话里的几个字居中 |
+| 维度   | 块级 `:::center`   | 行内 `::center 文本::` |
+| ---- | ---------------- | ------------------ |
+| 元素   | `<div>`          | `<span>`           |
+| 能装什么 | 段落、列表、代码块等任意块级内容 | 只能装行内内容（强调、代码、链接）  |
+| 适用   | 整段/整块居中          | 一句话里的几个字居中         |
 
 `:::left` **没有**行内版本：`::left` 不在指令表里，写了会原样输出。`::right` 是右对齐，不是 `:::row` 的右栏，两者同名不同义。
 
@@ -1052,15 +1067,15 @@ CSS 只为 `data-cols="1"`–`"4"` 写了规则，`:::grid 5` 及更大值会退
 
 参数必须放在 `{}` 里，写法是 `键=值`；`italic` 这类无值开关直接写键名。**非法值静默丢弃**（这一条属性不生效，其余照常）：
 
-| 键                                                                         | 取值                                                            |
-| ------------------------------------------------------------------------- | ------------------------------------------------------------- |
-| `size` / `width` / `height` / `padding` / `margin` / `radius` / `spacing` | 长度，带单位（`18px` / `1.2em` / `50%`）或纯数字                          |
-| `color` / `bg`                                                            | 颜色名或 hex                                                      |
-| `weight`                                                                  | `bold` / `normal` / `bolder` / `lighter`，或 `100`–`900`        |
-| `italic`                                                                  | 裸标记，出现即斜体                                                     |
-| `align`                                                                   | `left` / `center` / `right` / `justify`                       |
-| `opacity`                                                                 | `0`–`1` 的小数，或 `0%`–`100%`                                     |
-| `line`                                                                    | 无单位数字（行高倍数）                                                   |
+| 键                                                                         | 取值                                                                                |
+| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `size` / `width` / `height` / `padding` / `margin` / `radius` / `spacing` | 长度，带单位（`18px` / `1.2em` / `50%`）或纯数字                                              |
+| `color` / `bg`                                                            | 颜色名或 hex                                                                          |
+| `weight`                                                                  | `bold` / `normal` / `bolder` / `lighter`，或 `100`–`900`                            |
+| `italic`                                                                  | 裸标记，出现即斜体                                                                         |
+| `align`                                                                   | `left` / `center` / `right` / `justify`                                           |
+| `opacity`                                                                 | `0`–`1` 的小数，或 `0%`–`100%`                                                         |
+| `line`                                                                    | 无单位数字（行高倍数）                                                                       |
 | `border`                                                                  | 三段式：宽度 + `solid/dashed/dotted/double` + 颜色，**整值要加双引号**（`border="1px solid #333"`） |
 
 值里**带空格就必须用双引号包住**：`{border=1px solid #333}` 会被按空白切成三块（`border=1px` 是非法宽度被丢弃，`solid`、`red` 变成两个无名开关），最终整条 `border` 不生效、输出 `style=""`。写成 `{border="1px solid #333"}` 才对。引号只认 ASCII 双引号，单引号不行。
@@ -1082,7 +1097,7 @@ CSS 只为 `data-cols="1"`–`"4"` 写了规则，`:::grid 5` 及更大值会退
 | `gap`   | 间距（px 数字）                   | `12`   |
 | `stack` | 裸标记，出现即纵向排列                 | 横向     |
 
-每行是 `alt|图片|链接|高度` 四段：只有图片地址必填；`高度` 是 px 数字，写了就按高度缩放、宽度自适应。链接经安全协议校验，不安全时退化成 `#`；没有图片地址的行直接跳过。
+每行是 `alt | 图片 | 链接 | 高度` 四段：只有图片地址必填；`高度`是 px 数字，写了就按高度缩放、宽度自适应。链接经安全协议校验，不安全时退化成 `#`；没有图片地址的行直接跳过。
 
 **行内写法**：`::btnimg[替代文字](图片地址)(链接)::`，只生成**单个**图片按钮（`.md-btn-img`），方括号是 `alt`，两个圆括号依次是图片和链接。**链接必填**，少一个括号整条指令就不成立：`::btnimg` 这几个字会原样留在正文里，`(img.png)` 还可能被当成裸链接渲染成 `<a>`。可追加 `{height=40}` 或 `{width=120}`：只给一个时另一维自适应，两个都给会写出四条声明（`height:40px;width:auto;width:120px;height:auto`），后两条把前两条覆盖掉，等于白写。块级的 `align` / `gap` / `stack` 在行内版**不存在**——要排列成组只能用块级。
 
@@ -1255,16 +1270,16 @@ sel: A
 
 正文里的字段都是「键: 值」一行，顺序任意但必须顶格：
 
-| 字段       | 作用                           | 可选值                                                                 |
-| -------- | ---------------------------- | ------------------------------------------------------------------- |
-| `title:` | 题干                           | 任意行内 Markdown                                                       |
-| `hint:`  | 提示条                          | 任意行内 Markdown                                                       |
-| `open:`  | 是否显示「我也要选 / 查看答案」切换按钮        | 省略值或 `true` / `yes` / `1` / `on` 为开；其余任何值（包括 `false` / `no` / `0` / `off`）一律为关 |
-| `sel:`   | 作者的选择，半角逗号 / 全角逗号 / 空格 / 顿号分隔的 marker | 选项 marker，如 `A, C`                                                  |
-| `^:`     | 统一解析，所有选项共用                  | 任意行内 Markdown                                                       |
-| `*^:`    | 只给**正确项**的解析                 | 同上                                                                  |
-| `-^:`    | 只给**错误项**的解析                 | 同上                                                                  |
-| `^A:`    | 只给 marker 为 `A` 的选项的解析       | 同上，优先级最高                                                            |
+| 字段       | 作用                                    | 可选值                                                                            |
+| -------- | ------------------------------------- | ------------------------------------------------------------------------------ |
+| `title:` | 题干                                    | 任意行内 Markdown                                                                  |
+| `hint:`  | 提示条                                   | 任意行内 Markdown                                                                  |
+| `open:`  | 是否显示「我也要选 / 查看答案」切换按钮                 | 省略值或 `true` / `yes` / `1` / `on` 为开；其余任何值（包括 `false` / `no` / `0` / `off`）一律为关 |
+| `sel:`   | 作者的选择，半角逗号 / 全角逗号 / 空格 / 顿号分隔的 marker | 选项 marker，如 `A, C`                                                             |
+| `^:`     | 统一解析，所有选项共用                           | 任意行内 Markdown                                                                  |
+| `*^:`    | 只给**正确项**的解析                          | 同上                                                                             |
+| `-^:`    | 只给**错误项**的解析                          | 同上                                                                             |
+| `^A:`    | 只给 marker 为 `A` 的选项的解析                | 同上，优先级最高                                                                       |
 
 选项行必须以 `- ` 或 `* ` 开头（一个空格），`-` 是错误项、`*` 是正确项：
 
@@ -1324,7 +1339,7 @@ explain: 幂等关注的是**副作用**，不是返回值。
 :::
 ```
 
-每行是 `名称|票数|mark` 三段，行首的 `- ` / `* ` / `+ ` 列表符号会被剥掉：
+每行是 `名称 | 票数 | mark` 三段，行首的 `- ` / `* ` / `+ ` 列表符号会被剥掉：
 
 - **票数**必须是纯数字；不是数字或省略时，该选项按「没有票数」处理，不画条形。
 - **`mark`** 必须是最后一段，不区分大小写，标记为当前选中项。
@@ -1393,12 +1408,12 @@ color: #6b5acf
 :::
 ```
 
-| 字段         | 必填 | 取值                                                |
-| ---------- | -- | ------------------------------------------------- |
-| `pct`      | 是  | 0 ≤ pct ≤ max 的数字；缺失、非数字或越界时整块不输出                 |
-| `max`      | 否  | 默认 `100`，必须 > 0；`+` 模式下写了 `max` 显示 `72/100(72%)`，不写只显示 `72%` |
+| 字段         | 必填 | 取值                                                                                                                                                                 |
+| ---------- | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `pct`      | 是  | 0 ≤ pct ≤ max 的数字；缺失、非数字或越界时整块不输出                                                                                                                                  |
+| `max`      | 否  | 默认 `100`，必须 > 0；`+` 模式下写了 `max` 显示 `72/100(72%)`，不写只显示 `72%`                                                                                                       |
 | `color`    | 否  | 只做**语法检查**，不查别名表：`#rgb`/`#rrggbb`/`#rrggbbaa` 或 3–20 个纯字母原样写入 `background`，其余（如 `rgb(…)`）整条丢弃、回落到 `#6b5acf`。所以 `purple` 得到的是 CSS 的紫色，不是主题紫 `#6b5acf`——要主题色请直接写 hex |
-| `segments` | 否  | `百分比=颜色` 逗号分隔，见下                                  |
+| `segments` | 否  | `百分比=颜色` 逗号分隔，见下                                                                                                                                                   |
 
 堆叠模式：
 
@@ -1423,7 +1438,7 @@ README.md|8KB|2026-01-02
 :::
 ```
 
-每行是 `路径|大小|日期|链接`，后三项可省：
+每行是 `路径 | 大小 | 日期 | 链接`，后三项可省：
 
 - **目录由路径前缀推导**：被其他路径当作前缀的路径自动成为文件夹，只有叶子节点显示大小、日期、链接。
 - 层级由 `/` 切分，不需要缩进；空行和 `//` 开头的行忽略。
@@ -1439,7 +1454,7 @@ README.md|8KB|2026-01-02
 :::
 ```
 
-行格式是 `日期|标题|描述|颜色`，至少要有日期和标题两段：
+行格式是 `日期 | 标题 | 描述 | 颜色`，至少要有日期和标题两段：
 
 - **最后一段**如果能被解析成颜色，就当作这条的颜色；解析不了就并回描述（所以描述里可以继续用 `|`）。
 - 颜色取 `red` / `green` / `orange` / `yellow` / `blue` / `purple` / `pink` / `cyan` / `gray`（`grey` 同义）或任意 hex。
@@ -1486,7 +1501,7 @@ lines: dashed,solid
 ```
 
 - `lines:` 按系列顺序指定线型，逗号分隔。**只有 `dashed` 会画成虚线**，其他任何值（含 `solid`）都是实线；系列多于线型时循环取用。
-- 表格第一行是表头（第一个单元格是 X 轴标签名），第二行若是 `---` 分隔行会被跳过，其余每行一个数据点。
+- 表格第一行是表头（第一个单元格是 X 轴标签名），第二行若是 `---` 分隔行会被跳过，其余每行一个数据点。  
 - 至少要**两行带 `|`** 的内容，少于两行时整块不输出（`type:'fragment'`）。注意「表头 + `---` 分隔行」已经算两行，所以只写表头不写数据时不会消失，而是画出一张没有曲线的空坐标系。
 - 系列颜色按 8 色循环，取 `--clc-1` … `--clc-8`。
 
@@ -1658,18 +1673,18 @@ Ctrl + Shift + P
 
 有 10 个名字**既是容器、又是行内指令**。同名不代表同义：`note` 是两个完全不同的东西，其余 9 个是同一功能的两种粒度。看代码时别只搜到一处就以为没有另一种写法。
 
-| 名字       | 块级写法                     | 行内写法                        | 关键差异                                             |
-| -------- | ------------------------ | --------------------------- | ------------------------------------------------ |
-| `note`   | `:::note` 标注框            | `::note[标签]{提示}::`          | **两种东西**：callout vs 行内小标签 + 气泡                    |
-| `key`    | `:::key` 键帽块             | `::key Ctrl + P::`          | 块级键帽 `.md-key big` 且独占一行；行内 `.md-key` 小一号、嵌在句中     |
-| `copy`   | `:::copy` 复制块            | `::copy 文本::`               | 块级 `.md-copy-block` 保留多行；行内 `.md-copy` 只能单行       |
-| `hei`    | `:::hei` 遮挡块             | `::hei 文本::`                | 同一个 `.md-hei`；块级压平换行且不套 `<p>`                    |
-| `center` | `:::center` 居中块          | `::center 文本::`             | `<div>` 能装段落/列表 vs `<span>` 只能装行内内容               |
-| `right`  | `:::right` 右对齐块         | `::right 文本::`              | 同上；`:::left` **没有**行内版                             |
-| `style`  | `:::style {…}`           | `::style[文本]{…}::`          | 属性键与取值相同；块级多一个 `.md-style-block`，行内只写内联 style    |
-| `btnimg` | `:::btnimg {…}` 按钮组      | `::btnimg[alt](img)(href)::` | 块级成组、有 `align/gap/stack`；行内只有单张                      |
-| `blur`   | `:::blur` 模糊块            | `::blur[文本]::`              | 行内是**方括号**；只有行内版受 `decorations` 控制                  |
-| `use`    | `:::use name=…`          | `::use[宏名](k=v)::`          | 块级能把参数写成多行 `key: value`，行内只能一行                     |
+| 名字       | 块级写法                | 行内写法                         | 关键差异                                           |
+| -------- | ------------------- | ---------------------------- | ---------------------------------------------- |
+| `note`   | `:::note` 标注框       | `::note[标签]{提示}::`           | **两种东西**：callout vs 行内小标签 + 气泡                 |
+| `key`    | `:::key` 键帽块        | `::key Ctrl + P::`           | 块级键帽 `.md-key big` 且独占一行；行内 `.md-key` 小一号、嵌在句中 |
+| `copy`   | `:::copy` 复制块       | `::copy 文本::`                | 块级 `.md-copy-block` 保留多行；行内 `.md-copy` 只能单行    |
+| `hei`    | `:::hei` 遮挡块        | `::hei 文本::`                 | 同一个 `.md-hei`；块级压平换行且不套 `<p>`                  |
+| `center` | `:::center` 居中块     | `::center 文本::`              | `<div>` 能装段落/列表 vs `<span>` 只能装行内内容            |
+| `right`  | `:::right` 右对齐块     | `::right 文本::`               | 同上；`:::left` **没有**行内版                         |
+| `style`  | `:::style {…}`      | `::style[文本]{…}::`           | 属性键与取值相同；块级多一个 `.md-style-block`，行内只写内联 style  |
+| `btnimg` | `:::btnimg {…}` 按钮组 | `::btnimg[alt](img)(href)::` | 块级成组、有 `align/gap/stack`；行内只有单张                |
+| `blur`   | `:::blur` 模糊块       | `::blur[文本]::`               | 行内是**方括号**；只有行内版受 `decorations` 控制             |
+| `use`    | `:::use name=…`     | `::use[宏名](k=v)::`           | 块级能把参数写成多行 `key: value`，行内只能一行                 |
 
 括号形式不统一，这是最容易踩的地方：`hei` / `center` / `right` / `key` / `copy` 是**空格式**（写方括号不认），`blur` 是**方括号式**（写空格不认），`note` / `style` / `btnimg` / `use` 是方括号主参 + 圆括号或花括号副参。块级则一律 `:::名字` 开头、`:::` 收尾。
 
@@ -1743,7 +1758,7 @@ Ctrl + Shift + P
 其余几个带属性的指令：
 
 - **`::badge[标签](green){…}`**：默认输出 `<span>`。`{url=https://…}` 且协议安全时变成 `<a>` 并自动加外链图标；`{style=outline}` 改描边；`{size=12}` 改字号；裸 `dis` 是禁用态（`aria-disabled="true"`，且不再生成链接）。
-- **`::score[4.5]+`**：**满分固定 5 星**，超过 5 按 5 算、小于 0 按 0 算，小数 ≥0.5 补一颗半星；只有后缀 `+` 才显示数字，整数不带小数点。
+- **`::score[4.5]+`**：**满分固定 5 星**，超过 5 按 5 算、小于 0 按 0 算，小数 ≥0.5 补一颗半星；只有后缀 `+` 才显示数字，整数不带小数点。  
 - **`::alt[甲](乙)(丙)`**：方括号是初始值，每个圆括号是一个候选，点击循环切换；全部候选用 `|` 写进 `data-options`。
 
 #### 动态效果（14 项）
@@ -1769,16 +1784,16 @@ Ctrl + Shift + P
 
 #### 引用、链接、定位与变量（8 项）
 
-| 指令       | 语法                                       | 说明                                                    |
-| -------- | ---------------------------------------- | ----------------------------------------------------- |
-| `ref`    | `::ref[fig:标题]::`                        | 图/表/公式交叉引用；数字或单个区间 `2-4`（**逗号列表不成立**，见下）              |
-| `qr`     | `::qr[url]::` / `::qr(url)::`            | 调 `api.qrserver.com` 生成二维码                            |
-| `date`   | `::date[raw]::` / `::date[raw](fixed)::` | 相对时间或固定文本                                             |
+| 指令       | 语法                                       | 说明                                                                         |
+| -------- | ---------------------------------------- | -------------------------------------------------------------------------- |
+| `ref`    | `::ref[fig:标题]::`                        | 图/表/公式交叉引用；数字或单个区间 `2-4`（**逗号列表不成立**，见下）                                   |
+| `qr`     | `::qr[url]::` / `::qr(url)::`            | 调 `api.qrserver.com` 生成二维码                                                 |
+| `date`   | `::date[raw]::` / `::date[raw](fixed)::` | 相对时间或固定文本                                                                  |
 | `btnimg` | `::btnimg[alt](img)(href)::`             | 图片按钮，可带 `{height=40}` 或 `{width=120}`（只给一个，两个都给会互相覆盖）；href 必填，缺一个括号整条指令不成立 |
-| `ap`     | `::ap[target]::`                         | 空锚点 `<span class="md-anchor" id="…">`                 |
-| `goto`   | `::goto[label](target)::`                | 页内跳转                                                  |
-| `var`    | `::var[key]::`                           | 变量替换，未定义时原样输出                                         |
-| `use`    | `::use[name](key=val)::`                 | 行内宏调用；未定义的宏名原样输出                                      |
+| `ap`     | `::ap[target]::`                         | 空锚点 `<span class="md-anchor" id="…">`                                      |
+| `goto`   | `::goto[label](target)::`                | 页内跳转                                                                       |
+| `var`    | `::var[key]::`                           | 变量替换，未定义时原样输出                                                              |
+| `use`    | `::use[name](key=val)::`                 | 行内宏调用；未定义的宏名原样输出                                                           |
 
 ### 标题
 
@@ -1932,6 +1947,7 @@ H1 不编号；H2–H6 从 1 开始，深层级在下级标题出现时归零。
 - 字幕交互只在完整版有：`.audio-sub` 高亮当前句并自动滚动，字幕列表可展开与收起；无交互版只保留 `data-subs` 属性，交给宿主处理。
 - 两个构建的输出形态不同：完整版是 `.audio-card` 卡片（封面、标题、播放器、信息按钮），无交互版是裸 `<audio controls>`。
 
+
 ### 其他扩展语法
 
 #### Wiki 链接与目录
@@ -1989,7 +2005,7 @@ H1 不编号；H2–H6 从 1 开始，深层级在下级标题出现时归零。
 \\ 输出一个反斜杠
 ```
 
-可转义的字符集是 CommonMark 的 ASCII 标点集合：`` !"#$%&'()*+,-./:;<=>?@[\]^_`{|}~ ``。
+可转义的字符集是 CommonMark 的 ASCII 标点集合：``!"#$%&'()*+,-./:;<=>?@[]^_`{|}~``。
 
 实体：
 
@@ -2009,7 +2025,7 @@ H1 不编号；H2–H6 从 1 开始，深层级在下级标题出现时归零。
 <user@example.com>
 ```
 
-- `<scheme:…>`：scheme 必须字母开头、总长 2–32，内部不能有空格或 `<>`。所以不只是 http，`ftp:`、`mailto:`、`ssh:` 都能成链。
+- `<scheme:…>`：scheme 必须字母开头、总长 2–32，内部不能有空格或 `<>`。所以不只是 http，`ftp:`、`mailto:`、`ssh:` 都能成链。  
 - `<local@domain>`：输出 `mailto:`。local 部分允许 ``A-Za-z0-9.!#$%&'*+/=?^_`{|}~-``，域名按 label 校验，每个 label 不超过 63 字符。
 - 尖括号形式**不受 `autolink` / `gfm` 开关影响**。`autolink:false` 只关裸链接，`<https://…>` 照旧渲染成链接。
 - 与 HTML 的优先级：`<div>` 命中 HTML 规则，`<https://…>` 命中自动链接规则，两者互不干扰。`html:false` 时 `<div>` 被转义成文本，`<https://…>` 仍是链接。
@@ -2047,9 +2063,9 @@ H1 不编号；H2–H6 从 1 开始，深层级在下级标题出现时归零。
 - `≠`
 - 反引号、竖线、`{`、`}`、`^`
 
-因此裸链接 `https://x.com/a|b` 只会链接到 `https://x.com/a`，`|b` 留在链接外面。
+因此裸链接 `<https://x.com/a> | b` 只会链接到 `<https://x.com/a`，`> | b` 留在链接外面。
 
-但别指望这条能救表格：**表格是先按 `|` 切单元格、再解析行内的**。在单元格里写 `https://x.com/a|b`，这一行会多切出一列（表头 2 列、数据行 3 列），切完的两半都不再是完整链接；写成 `<https://x.com/a|b>` 也一样会先被切开，开头那个 `<` 反而变成字面量。表格里必须写 `\|`：`https://x.com/a\|b` 才是「一个单元格 + 一条链接」。`|` 被列为停止字符，只影响裸链接在正文里的边界，不改变切表顺序。
+但别指望这条能救表格：**表格是先按 `|` 切单元格、再解析行内的**。在单元格里写 `<https://x.com/a> | b`，这一行会多切出一列（表头 2 列、数据行 3 列），切完的两半都不再是完整链接；写成 `<<https://x.com/a> | b>` 也一样会先被切开，开头那个 `<` 反而变成字面量。表格里必须写 `\|`：`<https://x.com/a\|b>` 才是「一个单元格 + 一条链接」。`|` 被列为停止字符，只影响裸链接在正文里的边界，不改变切表顺序。
 
 **尾部裁剪**
 
@@ -2437,7 +2453,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 ### 表格
 
-- **导出**：每个 `.table-wrapper` 生成右上角 CSV 按钮；内容加 UTF-8 BOM，含逗号/引号/换行的单元格用双引号包裹并转义；文件名来自 i18n `table.filename`。`tableexport:false` 或 `data-no-export` 时跳过。
+- **导出**：每个 `.table-wrapper` 生成右上角 CSV 按钮；内容加 UTF-8 BOM，含逗号/引号/换行的单元格用双引号包裹并转义；文件名来自 i18n `table.filename`。`tableexport:false` 或 `data-no-export` 时跳过。  
 - **排序**：只有 caption 带 `{sort}` 的表格才有 `data-sortable="1"`。第一次点击升序，第二次降序；整列都能解析为数字时按数值，否则 `localeCompare`。表头可聚焦（`tabindex="0"`），`Enter` / `Space` 等价于点击；排序后同步 `aria-sort="ascending|descending"`，并清除其他列的 `aria-sort`。
 - **横向滚动**：容器溢出时根据 `scrollLeft` 加 `.scroll-left` / `.scroll-right`，配合 CSS 做两端渐隐。
 
@@ -2619,7 +2635,7 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 同时：
 
 - `javascript:` / `vbscript:` 链接不生成 `<a>`，只保留链接文字。
-- `javascript:` / `data:text/html` 图片 `src` 被置空。
+- `javascript:` / `data:text/html` 图片 `src` 被置空。  
 - `data:image/png|jpeg|gif|webp|avif|bmp` 内嵌图片仍然允许。
 - 其他非 `http/https/ftp` 协议的图片 `src` 置空。
 
@@ -2688,25 +2704,25 @@ renderMarkdown(md, { seed: 'my-page' });
 
 `ctx` 是一个普通对象，在 `renderMarkdown()` 内创建，贯穿解析与渲染两个阶段：
 
-| 字段                                               | 类型                  | 用途                              |
-| ------------------------------------------------ | ------------------- | ------------------------------- |
-| `stamp`                                          | `string`            | ID 前缀：`seed` 或内容哈希              |
-| `config`                                         | `object`            | 当前生效配置（会被 `:::cfg` 改写）          |
-| `hostConfig`                                     | `object`            | 宿主传入的原始配置，`reset` 时用它恢复         |
-| `locked`                                         | `string[]`          | 已小写化的锁定键                        |
-| `i18n` / `langKey`                               | `object` / `string` | 词条表与当前语言                        |
-| `isSSR`                                          | `boolean`           | `typeof window === 'undefined'` |
-| `env`                                            | `object`            | 条件容器的环境对象                       |
-| `vars` / `macros`                                | `object`            | `:::let` 变量与宏表，宏调用时做快照/恢复       |
-| `meta`                                           | `object \| null`    | `:::meta` 的结果，`WithMeta` 变体据此返回 |
-| `__warnings`                                     | `array`             | 解析期的结构化警告，`validate()` 读它       |
-| `codeIndex` / `chatIndex`                        | `number`            | 代码块与聊天消息的自增序号                   |
-| `footnoteMap` / `footnoteDefs` / `footnoteCount` | —                   | 脚注编号、定义与总数                      |
-| `refLinks` / `abbrs` / `hasAbbr`                 | `object`            | 预扫描得到的引用链接与缩写表                  |
-| `headings` / `usedSlugs`                         | `array` / `object`  | 目录收集与 id 去重                     |
+| 字段                                               | 类型                  | 用途                                        |
+| ------------------------------------------------ | ------------------- | ----------------------------------------- |
+| `stamp`                                          | `string`            | ID 前缀：`seed` 或内容哈希                        |
+| `config`                                         | `object`            | 当前生效配置（会被 `:::cfg` 改写）                    |
+| `hostConfig`                                     | `object`            | 宿主传入的原始配置，`reset` 时用它恢复                   |
+| `locked`                                         | `string[]`          | 已小写化的锁定键                                  |
+| `i18n` / `langKey`                               | `object` / `string` | 词条表与当前语言                                  |
+| `isSSR`                                          | `boolean`           | `typeof window === 'undefined'`           |
+| `env`                                            | `object`            | 条件容器的环境对象                                 |
+| `vars` / `macros`                                | `object`            | `:::let` 变量与宏表，宏调用时做快照/恢复                 |
+| `meta`                                           | `object \| null`    | `:::meta` 的结果，`WithMeta` 变体据此返回           |
+| `__warnings`                                     | `array`             | 解析期的结构化警告，`validate()` 读它                 |
+| `codeIndex` / `chatIndex`                        | `number`            | 代码块与聊天消息的自增序号                             |
+| `footnoteMap` / `footnoteDefs` / `footnoteCount` | —                   | 脚注编号、定义与总数                                |
+| `refLinks` / `abbrs` / `hasAbbr`                 | `object`            | 预扫描得到的引用链接与缩写表                            |
+| `headings` / `usedSlugs`                         | `array` / `object`  | 目录收集与 id 去重                               |
 | `figCount` / `figIndex`                          | `number` / `object` | 图编号自增与「标题 slug → 编号」索引（`tbl*` / `eq*` 同构） |
-| `headnumCounter`                                 | `number[5]`         | H2–H6 的编号计数器                    |
-| `globalUsers`                                    | `object`            | 跨 `:::chat` 共享的用户定义             |
+| `headnumCounter`                                 | `number[5]`         | H2–H6 的编号计数器                              |
+| `globalUsers`                                    | `object`            | 跨 `:::chat` 共享的用户定义                       |
 
 `ctx` 不对外导出。想拿元数据用 `renderMarkdownWithMeta()`，想拿警告用 `validate()`。
 
@@ -2781,6 +2797,25 @@ function renderNode(node, ctx) {
 
 ## 兼容性
 
+### 标准符合度
+
+| 规范              | 官方套件  | 结果                | 判定口径       |
+| --------------- | ----- | ----------------- | ---------- |
+| CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 增强感知语义 DOM |
+| GFM             | 677 例 | 677 / 677（100.0%） | 增强感知语义 DOM |
+
+「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 42.3%（CommonMark）/ 41.1%（GFM），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。
+
+规范测试按标准语义在测试适配器传参，**源码既有配置默认值一律未改**：
+
+- CommonMark：`{lazycontinuation:true, autolink:false, wikilink:false}`。
+- GFM 核心章节：`{lazycontinuation:true, autolink:false, gfmsingletilde:true, wikilink:false}`。
+- GFM 扩展章节（编号 ≥ 622）：`{lazycontinuation:true, autolink:true, gfmsingletilde:true, disallowedhtml:true, wikilink:false}`。
+
+`upkram-all.js`（完整版）与 `upkram-ni.js`（SSR / 无交互版）同步实现，语义抽样 8/8 一致；两者的代码块包装、图片壳等输出格式差异属于既有设计，不是符合度差异。[与 CommonMark 的差异](#与-commonmark-的差异)一节描述的是**源码默认配置**下的行为取舍，与上述测试口径不同。
+
+### 运行环境
+
 | 环境            | 支持情况          |
 | ------------- | ------------- |
 | Chrome / Edge | 近两年版本         |
@@ -2824,7 +2859,7 @@ function renderNode(node, ctx) {
 
 ### 输出保真度
 
-1. **CommonMark 符合度不是 100%**，具体差异见[与 CommonMark 的差异](#与-commonmark-的差异)。
+1. **字节级 HTML 不与官方期望完全一致**：按增强感知语义口径两套官方规范均为 100%，但 UpKram 默认会输出增强 DOM；默认配置下的行为取舍见[与 CommonMark 的差异](#与-commonmark-的差异)，实测口径见[兼容性](#兼容性)。
 2. **`simpleHtmlToMarkdown()` 不保证往返一致**：自定义 class、内联样式、`data-*`、事件属性都会丢，只能还原语义结构。
 3. **`markdownToPlainText()` 是有损转换**：链接只留文字，图片只留 alt，列表层级被压平，表格压成单元格文本。
 

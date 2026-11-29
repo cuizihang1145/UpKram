@@ -48,6 +48,11 @@ for (let i = 0; i < lines.length; i++) {
   if (!rows) push('只有表头的表格', i - 1, '没有任何数据行');
 }
 
+// 空表格残片：整行只有空白单元格（早期排版脚本把说明句误切成表格时的产物）
+lines.forEach((l, i) => {
+  if (/^\s*\|[\s|]*\|\s*$/.test(l)) push('空表格残片', i + 1, '删掉这一行和紧随的分隔行，把说明句还原成段落');
+});
+
 // ---------- 3. 渲染结果：空 pre / 空表头 / 断裂的行内代码 ----------
 const html = renderMarkdown(md);
 const doc = parse5.parse(html);

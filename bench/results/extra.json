@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T01:28:39.452Z",
+  "generatedAt": "2026-11-29T09:15:12.086Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -52,6 +52,66 @@
     {
       "key": "表情符号 :smile:",
       "md": ":smile:"
+    },
+    {
+      "key": "引用块",
+      "md": "> 引用文本"
+    },
+    {
+      "key": "有序列表",
+      "md": "1. 第一\n2. 第二"
+    },
+    {
+      "key": "嵌套列表",
+      "md": "- 父\n  - 子"
+    },
+    {
+      "key": "行内代码",
+      "md": "这是 `code` 文本"
+    },
+    {
+      "key": "主题分隔线",
+      "md": "---"
+    },
+    {
+      "key": "图片 alt",
+      "md": "![说明](a.png)"
+    },
+    {
+      "key": "引用定义链接",
+      "md": "[点这里][ref]\n\n[ref]: /url"
+    },
+    {
+      "key": "尖括号自动链接",
+      "md": "<https://example.com>"
+    },
+    {
+      "key": "硬换行",
+      "md": "第一行  \n第二行"
+    },
+    {
+      "key": "Wiki 链接",
+      "md": "[[页面]]"
+    },
+    {
+      "key": "定义列表",
+      "md": "术语\n: 定义内容"
+    },
+    {
+      "key": "表格对齐",
+      "md": "| a | b |\n|:---|---:|\n| 1 | 2 |"
+    },
+    {
+      "key": "折叠标题",
+      "md": "# 标题 {fold}"
+    },
+    {
+      "key": "Mermaid 图",
+      "md": "```mermaid\ngraph TD; A-->B;\n```"
+    },
+    {
+      "key": "图表容器",
+      "md": ":::chartline\nx|1\ny|2\n:::"
     }
   ],
   "safety": [
@@ -68,8 +128,32 @@
       "md": "[click](javascript:alert(1))"
     },
     {
-      "key": "data: 图片过滤",
+      "key": "data:text/html 图片过滤",
       "md": "![x](data:text/html;base64,PHNjcmlwdD4=)"
+    },
+    {
+      "key": "vbscript: 链接过滤",
+      "md": "[click](vbscript:msgbox(1))"
+    },
+    {
+      "key": "SVG data URI 过滤",
+      "md": "![x](data:image/svg+xml;base64,PHN2Zz4=)"
+    },
+    {
+      "key": "iframe 标签过滤",
+      "md": "<iframe src=\"/x\"></iframe>"
+    },
+    {
+      "key": "object/embed 标签过滤",
+      "md": "<object data=\"/x\"></object>"
+    },
+    {
+      "key": "style 标签过滤",
+      "md": "<style>body{color:red}</style>"
+    },
+    {
+      "key": "meta refresh 过滤",
+      "md": "<meta http-equiv=\"refresh\" content=\"0;url=/x\">"
     }
   ],
   "featureMatrix": {
@@ -86,7 +170,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": true,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": true,
+      "定义列表": true,
+      "表格对齐": true,
+      "折叠标题": true,
+      "Mermaid 图": true,
+      "图表容器": true
     },
     "markdown-it": {
       "GFM 表格": true,
@@ -101,7 +200,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": false,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": false,
+      "定义列表": false,
+      "表格对齐": true,
+      "折叠标题": false,
+      "Mermaid 图": false,
+      "图表容器": false
     },
     "marked": {
       "GFM 表格": true,
@@ -116,7 +230,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": false,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": false,
+      "定义列表": false,
+      "表格对齐": true,
+      "折叠标题": false,
+      "Mermaid 图": false,
+      "图表容器": false
     },
     "commonmark": {
       "GFM 表格": false,
@@ -131,7 +260,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": false,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": false,
+      "定义列表": false,
+      "表格对齐": false,
+      "折叠标题": false,
+      "Mermaid 图": false,
+      "图表容器": false
     },
     "micromark": {
       "GFM 表格": false,
@@ -146,7 +290,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": false,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": false,
+      "定义列表": false,
+      "表格对齐": false,
+      "折叠标题": false,
+      "Mermaid 图": false,
+      "图表容器": false
     },
     "showdown": {
       "GFM 表格": true,
@@ -161,7 +320,22 @@
       "代码块语言类": true,
       "原始 HTML 保留": true,
       "标题锚点 id": true,
-      "表情符号 :smile:": true
+      "表情符号 :smile:": true,
+      "引用块": true,
+      "有序列表": true,
+      "嵌套列表": true,
+      "行内代码": true,
+      "主题分隔线": true,
+      "图片 alt": true,
+      "引用定义链接": true,
+      "尖括号自动链接": true,
+      "硬换行": true,
+      "Wiki 链接": false,
+      "定义列表": false,
+      "表格对齐": true,
+      "折叠标题": false,
+      "Mermaid 图": true,
+      "图表容器": false
     }
   },
   "safetyMatrix": {
@@ -169,41 +343,77 @@
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
-      "data: 图片过滤": true
+      "data:text/html 图片过滤": true,
+      "vbscript: 链接过滤": true,
+      "SVG data URI 过滤": true,
+      "iframe 标签过滤": true,
+      "object/embed 标签过滤": true,
+      "style 标签过滤": true,
+      "meta refresh 过滤": true
     },
     "markdown-it": {
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
-      "data: 图片过滤": true
+      "data:text/html 图片过滤": true,
+      "vbscript: 链接过滤": true,
+      "SVG data URI 过滤": true,
+      "iframe 标签过滤": true,
+      "object/embed 标签过滤": true,
+      "style 标签过滤": true,
+      "meta refresh 过滤": true
     },
     "marked": {
       "内联 script 过滤": false,
       "事件处理器过滤": false,
       "javascript: 链接过滤": false,
-      "data: 图片过滤": false
+      "data:text/html 图片过滤": false,
+      "vbscript: 链接过滤": false,
+      "SVG data URI 过滤": false,
+      "iframe 标签过滤": false,
+      "object/embed 标签过滤": false,
+      "style 标签过滤": false,
+      "meta refresh 过滤": false
     },
     "commonmark": {
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
-      "data: 图片过滤": true
+      "data:text/html 图片过滤": true,
+      "vbscript: 链接过滤": true,
+      "SVG data URI 过滤": true,
+      "iframe 标签过滤": true,
+      "object/embed 标签过滤": true,
+      "style 标签过滤": true,
+      "meta refresh 过滤": true
     },
     "micromark": {
       "内联 script 过滤": true,
       "事件处理器过滤": true,
       "javascript: 链接过滤": true,
-      "data: 图片过滤": true
+      "data:text/html 图片过滤": true,
+      "vbscript: 链接过滤": true,
+      "SVG data URI 过滤": true,
+      "iframe 标签过滤": true,
+      "object/embed 标签过滤": true,
+      "style 标签过滤": true,
+      "meta refresh 过滤": true
     },
     "showdown": {
       "内联 script 过滤": false,
       "事件处理器过滤": false,
       "javascript: 链接过滤": false,
-      "data: 图片过滤": false
+      "data:text/html 图片过滤": false,
+      "vbscript: 链接过滤": false,
+      "SVG data URI 过滤": false,
+      "iframe 标签过滤": false,
+      "object/embed 标签过滤": false,
+      "style 标签过滤": false,
+      "meta refresh 过滤": false
     }
   },
   "safeConfig": {
-    "UpKram": "{html:false}（关闭原始 HTML），仍存在 data:text/html 图片漏洞",
+    "UpKram": "{html:false}（原始 HTML 转义 + 图片协议过滤）",
     "markdown-it": "html:false（关闭原始 HTML）",
     "marked": "默认配置；marked 已移除内建 sanitize，需外部消毒器",
     "commonmark": "HtmlRenderer({safe:true})，过滤危险标签与协议",
@@ -212,7 +422,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 747.1,
+      "installedKB": 784.7,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -247,7 +457,11 @@
       "plainText": true,
       "meta": true,
       "plugins": false,
-      "browserWidgets": true
+      "browserWidgets": true,
+      "htmlToMarkdown": true,
+      "i18n": true,
+      "preset": true,
+      "ssrBuild": true
     },
     "markdown-it": {
       "render": true,
@@ -258,7 +472,11 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
-      "browserWidgets": false
+      "browserWidgets": false,
+      "htmlToMarkdown": false,
+      "i18n": false,
+      "preset": false,
+      "ssrBuild": false
     },
     "marked": {
       "render": true,
@@ -269,7 +487,11 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
-      "browserWidgets": false
+      "browserWidgets": false,
+      "htmlToMarkdown": false,
+      "i18n": false,
+      "preset": false,
+      "ssrBuild": false
     },
     "commonmark": {
       "render": true,
@@ -280,7 +502,11 @@
       "plainText": false,
       "meta": false,
       "plugins": false,
-      "browserWidgets": false
+      "browserWidgets": false,
+      "htmlToMarkdown": false,
+      "i18n": false,
+      "preset": false,
+      "ssrBuild": false
     },
     "micromark": {
       "render": true,
@@ -291,7 +517,11 @@
       "plainText": false,
       "meta": false,
       "plugins": false,
-      "browserWidgets": false
+      "browserWidgets": false,
+      "htmlToMarkdown": false,
+      "i18n": false,
+      "preset": false,
+      "ssrBuild": false
     },
     "showdown": {
       "render": true,
@@ -302,7 +532,11 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
-      "browserWidgets": false
+      "browserWidgets": false,
+      "htmlToMarkdown": false,
+      "i18n": false,
+      "preset": false,
+      "ssrBuild": false
     }
   },
   "upExtras": {

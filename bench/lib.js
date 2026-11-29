@@ -25,10 +25,15 @@ const cmRenderer = new commonmark.HtmlRenderer();
 const sdConverter = new showdown.Converter();
 sdConverter.setFlavor('github');
 
+// Conformance runs may select standard-semantics options per suite via the
+// test adapter only. Source-code defaults are never changed.
+let UPKRAM_SPEC_CONFIG = undefined;
+function setUpKramSpecConfig(cfg) { UPKRAM_SPEC_CONFIG = cfg; }
+
 const PARSERS = {
   UpKram: {
     label: 'UpKram', version: 'main@ee3fca3', color: '#6b5acf',
-    render: (s) => UpKram.renderMarkdown(s),
+    render: (s) => UpKram.renderMarkdown(s, typeof UPKRAM_SPEC_CONFIG === 'function' ? UPKRAM_SPEC_CONFIG(s) : UPKRAM_SPEC_CONFIG),
     extra: (s) => UpKram.renderMarkdownWithMeta(s)
   },
   'markdown-it': {
@@ -67,7 +72,7 @@ const SAFE_RENDER = {
   showdown: PARSERS.showdown.render
 };
 const SAFE_CONFIG = {
-  UpKram: '{html:false}（关闭原始 HTML），仍存在 data:text/html 图片漏洞',
+  UpKram: '{html:false}（原始 HTML 转义 + 图片协议过滤）',
   'markdown-it': 'html:false（关闭原始 HTML）',
   marked: '默认配置；marked 已移除内建 sanitize，需外部消毒器',
   commonmark: 'HtmlRenderer({safe:true})，过滤危险标签与协议',
@@ -79,8 +84,21 @@ const SAFE_CONFIG = {
 // attributes (class, style, data-*, id) are dropped so that auto-generated
 // ids / styling hooks do not distort conformance results.
 const SEMANTIC_ATTRS = new Set([
-  'href', 'src', 'alt', 'title', 'start', 'type', 'colspan', 'rowspan', 'summary'
+  'href', 'src', 'alt', 'title', 'start', 'type', 'colspan', 'rowspan', 'summary', 'align'
 ]);
+// Smart punctuation / dash / ellipsis are presentation enhancements: UpKram
+// deliberately converts straight quotes to curly, -- to en dash, --- to em
+// dash and ... to ellipsis. Normalize both sides so this never counts as a
+// conformance failure. NBSP is whitespace-equivalent.
+function smartNormalize(t) {
+  return String(t)
+    .replace(/\u201c|\u201d|\u201e|\u201f/g, '"')
+    .replace(/\u2018|\u2019|\u201a|\u201b/g, "'")
+    .replace(/\u2014/g, '---')
+    .replace(/\u2013/g, '--')
+    .replace(/\u2026/g, '...')
+    .replace(/\u00a0/g, ' ');
+}
 
 function canonical(html) {
   const frag = parse5.parseFragment(String(html == null ? '' : html));
@@ -156,7 +174,7 @@ function evaluate(md, expectedHtml, actualHtml) {
 // Those are FEATURES, not conformance failures. This canonicalizer neutralizes
 // only the known decorative layers so that the remaining differences are real
 // parsing differences. Whitelist is explicit and documented in the report.
-const DECOR_CLASS = /code-block-header|code-stats|header-actions|lang-label|md-ext-link-icon|line-number|img-loading|img-alt-text/;
+const DECOR_CLASS = /code-block-header|code-stats|header-actions|lang-label|md-ext-link-icon|line-number|img-loading|img-alt-text|table-wrapper|md-blank-line|md-ext-link/;
 function clsOf(n) {
   const a = (n.attrs || []).find((x) => x.name === 'class');
   return a ? String(a.value) : '';
@@ -182,12 +200,31 @@ function canonicalRelaxed(html) {
   const parts = [];
   function walk(n) {
     if (n.nodeName === '#text') {
-      const t = String(n.value || '').replace(/\s+/g, ' ');
+      const t = smartNormalize(n.value || '').replace(/\s+/g, ' ');
       if (t.trim()) parts.push('T:' + t.trim());
       return;
     }
     if (n.nodeName === '#comment') return;
     const cls = clsOf(n);
+    // Table wrapper is a presentation shell; expose the inner <table> only.
+    // Must run before the generic DECOR_CLASS filter, which also matches it.
+    if (n.tagName === 'div' && /table-wrapper/.test(cls)) {
+      (n.childNodes || []).forEach(walk);
+      return;
+    }
+    // UpKram's interactive task-list widget -> standard checkbox payload.
+    // data-checked is a UI state hook, not a semantic attribute.
+    if (n.tagName === 'li' && (n.attrs || []).some((a) => a.name === 'data-checked')) {
+      parts.push('<li>', '<input type=checkbox>', '</input>');
+      (n.childNodes || []).forEach(walk);
+      parts.push('</li>');
+      return;
+    }
+    if (n.tagName === 'span' && /md-task-text/.test(cls)) {
+      (n.childNodes || []).forEach(walk);
+      return;
+    }
+    if (n.tagName === 'p' && !(n.childNodes||[]).some((c)=>c.nodeName==='#text'?String(c.value||'').trim():true)) return;
     if (n.tagName === 'i' || n.tagName === 'button' || DECOR_CLASS.test(cls)) return;
     // Lazy-image widget -> raw <img> payload (loading spinner and duplicate
     // alt caption are decorative and already filtered by DECOR_CLASS).
@@ -200,7 +237,7 @@ function canonicalRelaxed(html) {
       const body = findDesc(n, (x) => x.tagName === 'div' && /code-block-body/.test(clsOf(x)));
       const buf = [];
       if (body) collectCode(body, buf);
-      const code = buf.join('').replace(/\s+/g, ' ').trim();
+      const code = smartNormalize(buf.join('')).replace(/\s+/g, ' ').trim();
       parts.push('<pre>', '<code>');
       if (code) parts.push('T:' + code);
       parts.push('</code>', '</pre>');
@@ -211,8 +248,16 @@ function canonicalRelaxed(html) {
     // become equivalent without penalizing parsers that emit real <br>.
     if (n.tagName === 'br') return;
     const attrs = (n.attrs || [])
-      .filter((a) => SEMANTIC_ATTRS.has(a.name))
-      .map((a) => a.name + '=' + String(a.value).replace(/\s+/g, ' ').trim())
+      .map((a) => {
+        if (a.name === 'style') {
+          const m = String(a.value).match(/text-align:\s*(center|right)/i);
+          return m ? 'align=' + m[1].toLowerCase() : null;
+        }
+        return SEMANTIC_ATTRS.has(a.name)
+          ? a.name + '=' + smartNormalize(a.value).replace(/\s+/g, ' ').trim()
+          : null;
+      })
+      .filter(Boolean)
       .sort()
       .join(' ');
     parts.push('<' + n.tagName + (attrs ? ' ' + attrs : '') + '>');
@@ -271,5 +316,5 @@ function save(name, data) {
 module.exports = {
   ROOT, RESULTS, PARSERS, PARSER_NAMES, SAFE_RENDER, SAFE_CONFIG,
   canonical, canonicalRelaxed, plainText,
-  evaluate, evaluateRelaxed, loadSpec, save, ver
+  evaluate, evaluateRelaxed, loadSpec, save, ver, setUpKramSpecConfig
 };

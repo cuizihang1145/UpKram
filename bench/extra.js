@@ -19,20 +19,45 @@ const features = [
   { key: '代码块语言类', md: '```js\nlet a=1;\n```', test: probe(/language-js|hljs|"js"/i) },
   { key: '原始 HTML 保留', md: '<div class="raw">hello</div>', test: probe(/<div[^>]*class="raw"/i) },
   { key: '标题锚点 id', md: '# 标题', test: probe(/id="[^"]*"/i) },
-  { key: '表情符号 :smile:', md: ':smile:', test: probe(/😄|smile/i) }
+  { key: '表情符号 :smile:', md: ':smile:', test: probe(/😄|smile/i) },
+  { key: '引用块', md: '> 引用文本', test: probe(/<blockquote[\s>]/i) },
+  { key: '有序列表', md: '1. 第一\n2. 第二', test: probe(/<ol[\s>]/i) },
+  { key: '嵌套列表', md: '- 父\n  - 子', test: probe(/<ul[\s\S]*?<ul/i) },
+  { key: '行内代码', md: '这是 `code` 文本', test: probe(/<code[\s>]/i) },
+  { key: '主题分隔线', md: '---', test: probe(/<hr[\s>]/i) },
+  { key: '图片 alt', md: '![说明](a.png)', test: probe(/alt="说明"/i) },
+  { key: '引用定义链接', md: '[点这里][ref]\n\n[ref]: /url', test: probe(/href="\/url"/i) },
+  { key: '尖括号自动链接', md: '<https://example.com>', test: probe(/href="https:\/\/example\.com"/i) },
+  { key: '硬换行', md: '第一行  \n第二行', test: probe(/<br\s*\/?\s*>/i) },
+  { key: 'Wiki 链接', md: '[[页面]]', test: probe(/wiki/i) },
+  { key: '定义列表', md: '术语\n: 定义内容', test: probe(/dl-card|<dl[\s>]/i) },
+  { key: '表格对齐', md: '| a | b |\n|:---|---:|\n| 1 | 2 |', test: probe(/text-align|align="(left|right|center)"/i) },
+  { key: '折叠标题', md: '# 标题 {fold}', test: probe(/data-fold/i) },
+  { key: 'Mermaid 图', md: '```mermaid\ngraph TD; A-->B;\n```', test: probe(/class="mermaid/i) },
+  { key: '图表容器', md: ':::chartline\nx|1\ny|2\n:::', test: probe(/class="[^"]*chartline/i) }
 ];
 
 // Inspect parsed DOM attributes, not raw text: an escaped <script> shown as
 // text is safe even though the string "script" still appears in the output.
 function analyzeSafety(html) {
   const frag = parse5.parseFragment(String(html == null ? '' : html));
-  const flags = { script: false, eventHandler: false, jsLink: false, dataHtml: false };
+  const flags = {
+    script: false, eventHandler: false, jsLink: false, dataHtml: false,
+    dataSvg: false, vbLink: false, iframe: false, objectTag: false,
+    styleTag: false, metaRefresh: false
+  };
   (function walk(n) {
     if (n.tagName === 'script') flags.script = true;
+    if (n.tagName === 'iframe') flags.iframe = true;
+    if (n.tagName === 'object' || n.tagName === 'embed') flags.objectTag = true;
+    if (n.tagName === 'style') flags.styleTag = true;
     for (const a of (n.attrs || [])) {
       if (/^on/i.test(a.name)) flags.eventHandler = true;
       if (a.name === 'href' && /^\s*javascript:/i.test(a.value)) flags.jsLink = true;
+      if (a.name === 'href' && /^\s*vbscript:/i.test(a.value)) flags.vbLink = true;
       if ((a.name === 'src' || a.name === 'href') && /^\s*data:text\/html/i.test(a.value)) flags.dataHtml = true;
+      if ((a.name === 'src' || a.name === 'href') && /^\s*data:image\/svg\+xml/i.test(a.value)) flags.dataSvg = true;
+      if (n.tagName === 'meta' && a.name === 'http-equiv' && /refresh/i.test(a.value)) flags.metaRefresh = true;
     }
     (n.childNodes || []).forEach(walk);
   })(frag);
@@ -42,7 +67,13 @@ const safety = [
   { key: '内联 script 过滤', md: '<script>alert(1)</script>', pass: (f) => !f.script },
   { key: '事件处理器过滤', md: '<img src=x onerror=alert(1)>', pass: (f) => !f.eventHandler },
   { key: 'javascript: 链接过滤', md: '[click](javascript:alert(1))', pass: (f) => !f.jsLink },
-  { key: 'data: 图片过滤', md: '![x](data:text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml }
+  { key: 'data:text/html 图片过滤', md: '![x](data:text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml },
+  { key: 'vbscript: 链接过滤', md: '[click](vbscript:msgbox(1))', pass: (f) => !f.vbLink },
+  { key: 'SVG data URI 过滤', md: '![x](data:image/svg+xml;base64,PHN2Zz4=)', pass: (f) => !f.dataSvg },
+  { key: 'iframe 标签过滤', md: '<iframe src="/x"></iframe>', pass: (f) => !f.iframe },
+  { key: 'object/embed 标签过滤', md: '<object data="/x"></object>', pass: (f) => !f.objectTag },
+  { key: 'style 标签过滤', md: '<style>body{color:red}</style>', pass: (f) => !f.styleTag },
+  { key: 'meta refresh 过滤', md: '<meta http-equiv="refresh" content="0;url=/x">', pass: (f) => !f.metaRefresh }
 ];
 
 const oldWarn = console.warn;
@@ -99,12 +130,12 @@ const upExtras = {
 };
 
 const apiMatrix = {
-  UpKram: { render: true, ast: false, tokens: false, validate: true, wordCount: true, plainText: true, meta: true, plugins: false, browserWidgets: true },
-  'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false },
-  marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false },
-  commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false },
-  micromark: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false },
-  showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false }
+  UpKram: { render: true, ast: false, tokens: false, validate: true, wordCount: true, plainText: true, meta: true, plugins: false, browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
+  'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  micromark: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
 };
 
 const p = save('extra.json', {

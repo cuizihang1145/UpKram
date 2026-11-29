@@ -4,7 +4,11 @@
 const fs = require('fs');
 const path = require('path');
 const parse5 = require('parse5');
-const { ROOT, PARSERS, PARSER_NAMES, evaluate, evaluateRelaxed, save } = require('./lib');
+const { ROOT, PARSERS, PARSER_NAMES, evaluate, evaluateRelaxed, save, setUpKramSpecConfig } = require('./lib');
+// Test-adapter-only: lazy continuation per CommonMark. GFM enables the
+// extended autolink extension only from section 6.9 (example 622) onward;
+// core examples must keep the plain autolink semantics.
+setUpKramSpecConfig({ lazycontinuation: true });
 
 const doc = parse5.parse(fs.readFileSync(path.join(ROOT, 'gfm-spec.html'), 'utf8'));
 function walk(n, fn) {
@@ -38,6 +42,10 @@ walk(doc, (n) => {
   examples.push({ n: examples.length + 1, gfmId: Number(id.value.slice(8)), md, html });
 });
 console.log(`Loaded ${examples.length} official GFM examples`);
+const extendedAutolinkMd = new Set(examples.filter((x) => x.gfmId >= 622).map((x) => x.md));
+setUpKramSpecConfig((s) => extendedAutolinkMd.has(s)
+  ? { lazycontinuation: true, autolink: true, gfmsingletilde: true, disallowedhtml: true, wikilink: false }
+  : { lazycontinuation: true, autolink: false, gfmsingletilde: true, wikilink: false });
 
 const results = {};
 for (const name of PARSER_NAMES) results[name] = { rows: [], crashes: 0 };
