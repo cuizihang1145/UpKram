@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:24:39.003Z",
+  "generatedAt": "2026-11-29T13:27:52.344Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -170,6 +170,66 @@
     {
       "key": "vbscript: 链接过滤",
       "md": "[click](vbscript:msgbox(1))"
+    },
+    {
+      "key": "尖括号自动链接 javascript: 过滤",
+      "md": "<javascript:alert(1)>"
+    },
+    {
+      "key": "尖括号自动链接大小写混淆 javascript: 过滤",
+      "md": "<JaVaScRiPt:alert(1)>"
+    },
+    {
+      "key": "尖括号自动链接 vbscript: 过滤",
+      "md": "<vbscript:msgbox(1)>"
+    },
+    {
+      "key": "尖括号自动链接大小写混淆 vbscript: 过滤",
+      "md": "<VbScRiPt:msgbox(1)>"
+    },
+    {
+      "key": "尖括号自动链接 data:text/html 过滤",
+      "md": "<data:text/html;base64,PHNjcmlwdD4=>"
+    },
+    {
+      "key": "尖括号自动链接大小写混淆 data: 过滤",
+      "md": "<DaTa:text/html;base64,PHNjcmlwdD4=>"
+    },
+    {
+      "key": "尖括号自动链接 file: 过滤",
+      "md": "<file:///etc/passwd>"
+    },
+    {
+      "key": "链接卡片 javascript: 过滤",
+      "md": ":::link\nurl: javascript:alert(1)\ntitle: x\n:::"
+    },
+    {
+      "key": "下载卡片 javascript: 过滤",
+      "md": ":::dl x\nurl: javascript:alert(1)\nverify: javascript:alert(2)\n:::"
+    },
+    {
+      "key": "树节点 javascript: 过滤",
+      "md": ":::tree\na.txt|||javascript:alert(1)\n:::"
+    },
+    {
+      "key": "拼图 javascript: 过滤",
+      "md": ":::collage\n![a](javascript:alert%281%29)\n![b](x.png)\n:::"
+    },
+    {
+      "key": "轮播 javascript: 图片过滤",
+      "md": ":::swipe\n![a](javascript:alert%281%29)\n![b](x.png)\n:::"
+    },
+    {
+      "key": "音频 data:text/html iframe 过滤",
+      "md": "!audio[x](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg#music.163.com)"
+    },
+    {
+      "key": "音频 javascript: 过滤",
+      "md": "!audio[x](javascript:alert(1))"
+    },
+    {
+      "key": "视频 javascript: 过滤",
+      "md": "!video[x](javascript:alert(1))"
     },
     {
       "key": "SVG data URI 过滤",
@@ -390,6 +450,21 @@
       "&Tab; 编码 data:text/html 图片过滤": true,
       "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
+      "尖括号自动链接 javascript: 过滤": true,
+      "尖括号自动链接大小写混淆 javascript: 过滤": true,
+      "尖括号自动链接 vbscript: 过滤": true,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": true,
+      "尖括号自动链接 data:text/html 过滤": true,
+      "尖括号自动链接大小写混淆 data: 过滤": true,
+      "尖括号自动链接 file: 过滤": true,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": true,
+      "轮播 javascript: 图片过滤": true,
+      "音频 data:text/html iframe 过滤": true,
+      "音频 javascript: 过滤": true,
+      "视频 javascript: 过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
       "object/embed 标签过滤": true,
@@ -411,6 +486,21 @@
       "&Tab; 编码 data:text/html 图片过滤": true,
       "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
+      "尖括号自动链接 javascript: 过滤": true,
+      "尖括号自动链接大小写混淆 javascript: 过滤": true,
+      "尖括号自动链接 vbscript: 过滤": true,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": true,
+      "尖括号自动链接 data:text/html 过滤": true,
+      "尖括号自动链接大小写混淆 data: 过滤": true,
+      "尖括号自动链接 file: 过滤": true,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": true,
+      "轮播 javascript: 图片过滤": true,
+      "音频 data:text/html iframe 过滤": true,
+      "音频 javascript: 过滤": true,
+      "视频 javascript: 过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
       "object/embed 标签过滤": true,
@@ -432,6 +522,21 @@
       "&Tab; 编码 data:text/html 图片过滤": false,
       "实体编码 javascript: 图片过滤": false,
       "vbscript: 链接过滤": false,
+      "尖括号自动链接 javascript: 过滤": false,
+      "尖括号自动链接大小写混淆 javascript: 过滤": false,
+      "尖括号自动链接 vbscript: 过滤": false,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": false,
+      "尖括号自动链接 data:text/html 过滤": false,
+      "尖括号自动链接大小写混淆 data: 过滤": false,
+      "尖括号自动链接 file: 过滤": false,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": false,
+      "轮播 javascript: 图片过滤": false,
+      "音频 data:text/html iframe 过滤": false,
+      "音频 javascript: 过滤": false,
+      "视频 javascript: 过滤": false,
       "SVG data URI 过滤": false,
       "iframe 标签过滤": false,
       "object/embed 标签过滤": false,
@@ -453,6 +558,21 @@
       "&Tab; 编码 data:text/html 图片过滤": true,
       "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
+      "尖括号自动链接 javascript: 过滤": true,
+      "尖括号自动链接大小写混淆 javascript: 过滤": true,
+      "尖括号自动链接 vbscript: 过滤": true,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": true,
+      "尖括号自动链接 data:text/html 过滤": true,
+      "尖括号自动链接大小写混淆 data: 过滤": true,
+      "尖括号自动链接 file: 过滤": true,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": true,
+      "轮播 javascript: 图片过滤": true,
+      "音频 data:text/html iframe 过滤": true,
+      "音频 javascript: 过滤": true,
+      "视频 javascript: 过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
       "object/embed 标签过滤": true,
@@ -474,6 +594,21 @@
       "&Tab; 编码 data:text/html 图片过滤": true,
       "实体编码 javascript: 图片过滤": true,
       "vbscript: 链接过滤": true,
+      "尖括号自动链接 javascript: 过滤": true,
+      "尖括号自动链接大小写混淆 javascript: 过滤": true,
+      "尖括号自动链接 vbscript: 过滤": true,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": true,
+      "尖括号自动链接 data:text/html 过滤": true,
+      "尖括号自动链接大小写混淆 data: 过滤": true,
+      "尖括号自动链接 file: 过滤": true,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": true,
+      "轮播 javascript: 图片过滤": true,
+      "音频 data:text/html iframe 过滤": true,
+      "音频 javascript: 过滤": true,
+      "视频 javascript: 过滤": true,
       "SVG data URI 过滤": true,
       "iframe 标签过滤": true,
       "object/embed 标签过滤": true,
@@ -495,6 +630,21 @@
       "&Tab; 编码 data:text/html 图片过滤": false,
       "实体编码 javascript: 图片过滤": false,
       "vbscript: 链接过滤": false,
+      "尖括号自动链接 javascript: 过滤": true,
+      "尖括号自动链接大小写混淆 javascript: 过滤": true,
+      "尖括号自动链接 vbscript: 过滤": true,
+      "尖括号自动链接大小写混淆 vbscript: 过滤": true,
+      "尖括号自动链接 data:text/html 过滤": true,
+      "尖括号自动链接大小写混淆 data: 过滤": true,
+      "尖括号自动链接 file: 过滤": true,
+      "链接卡片 javascript: 过滤": true,
+      "下载卡片 javascript: 过滤": true,
+      "树节点 javascript: 过滤": true,
+      "拼图 javascript: 过滤": false,
+      "轮播 javascript: 图片过滤": false,
+      "音频 data:text/html iframe 过滤": false,
+      "音频 javascript: 过滤": false,
+      "视频 javascript: 过滤": false,
       "SVG data URI 过滤": false,
       "iframe 标签过滤": false,
       "object/embed 标签过滤": false,
@@ -512,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 829.5,
+      "installedKB": 841.3,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -646,6 +796,7 @@
       "initMermaid",
       "simpleHtmlToMarkdown",
       "validate",
+      "validateSecurity",
       "renderMarkdownWithMeta"
     ],
     "metaWithDirective": {
@@ -666,6 +817,17 @@
     "astAccess": true,
     "tokenAccess": true,
     "rendererCount": 16
+  },
+  "issueRegressions": {
+    "ISSUE-1 尖括号危险协议": true,
+    "ISSUE-2 嵌套行内指令": true,
+    "ISSUE-3 引用逗号不静默展开": true,
+    "ISSUE-5 保留容器正文": true,
+    "ISSUE-6 安全校验 API": true,
+    "ISSUE-7 转义 HTML 不应用智能标点": true,
+    "ISSUE-8 二维码隐私警告": true,
+    "ISSUE-9 AST 代码标记命名空间": true,
+    "ISSUE-4 ni 代码块 ID 稳定": true
   },
   "errors": {
     "UpKram": [],

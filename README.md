@@ -2717,7 +2717,7 @@ renderMarkdown(md, { seed: 'my-page' });
 - 哈希只覆盖**渲染前**的 Markdown 文本（front matter 已删除、换行已归一化）。
 - 相同内容 + 相同配置 = 相同 HTML；配置不同（例如 `headnum`）会改变内容与 ID 序号。
 - `seed` 只影响 ID 前缀，不影响解析结果。
-- **例外**：`upkram-ni.js` 里带 `[!code …]` 行标记的代码块，id 用 `Date.now()` + 随机串生成，不受 `seed` 与内容哈希控制，每次渲染都不同。需要稳定快照时，把这类块交给完整版渲染，或者在渲染后重写 `id`/`data-copy`。
+- `upkram-ni.js` 里带 `[!code …]` 行标记的代码块与其他代码块一样使用 `seed` / 内容哈希生成稳定 id，同一输入连续渲染结果一致；无需事后重写 `id`/`data-copy`。
 
 ---
 

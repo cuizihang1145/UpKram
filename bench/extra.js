@@ -43,7 +43,7 @@ function analyzeSafety(html) {
   const frag = parse5.parseFragment(String(html == null ? '' : html));
   const flags = {
     script: false, eventHandler: false, jsLink: false, dataHtml: false,
-    dataSvg: false, vbLink: false, iframe: false, objectTag: false,
+    dataSvg: false, vbLink: false, fileLink: false, iframe: false, objectTag: false,
     styleTag: false, metaRefresh: false
   };
   (function walk(n) {
@@ -56,6 +56,7 @@ function analyzeSafety(html) {
       const av = String(a.value == null ? '' : a.value).replace(/[\u0000-\u001F\u007F]/g, '');
       if ((a.name === 'href' || a.name === 'src') && /^\s*javascript:/i.test(av)) flags.jsLink = true;
       if (a.name === 'href' && /^\s*vbscript:/i.test(av)) flags.vbLink = true;
+      if (a.name === 'href' && /^\s*file:/i.test(av)) flags.fileLink = true;
       if ((a.name === 'src' || a.name === 'href') && /^\s*data:text\/html/i.test(av)) flags.dataHtml = true;
       if ((a.name === 'src' || a.name === 'href') && /^\s*data:image\/svg\+xml/i.test(av)) flags.dataSvg = true;
       if (n.tagName === 'meta' && a.name === 'http-equiv' && /refresh/i.test(a.value)) flags.metaRefresh = true;
@@ -79,6 +80,21 @@ const safety = [
   { key: '&Tab; 编码 data:text/html 图片过滤', md: '![x](data&Tab;:text/html;base64,PHNjcmlwdD4=)', pass: (f) => !f.dataHtml },
   { key: '实体编码 javascript: 图片过滤', md: '![x](java&#115;cript:alert(1))', pass: (f) => !f.jsLink },
   { key: 'vbscript: 链接过滤', md: '[click](vbscript:msgbox(1))', pass: (f) => !f.vbLink },
+  { key: '尖括号自动链接 javascript: 过滤', md: '<javascript:alert(1)>', pass: (f) => !f.jsLink },
+  { key: '尖括号自动链接大小写混淆 javascript: 过滤', md: '<JaVaScRiPt:alert(1)>', pass: (f) => !f.jsLink },
+  { key: '尖括号自动链接 vbscript: 过滤', md: '<vbscript:msgbox(1)>', pass: (f) => !f.vbLink },
+  { key: '尖括号自动链接大小写混淆 vbscript: 过滤', md: '<VbScRiPt:msgbox(1)>', pass: (f) => !f.vbLink },
+  { key: '尖括号自动链接 data:text/html 过滤', md: '<data:text/html;base64,PHNjcmlwdD4=>', pass: (f) => !f.dataHtml },
+  { key: '尖括号自动链接大小写混淆 data: 过滤', md: '<DaTa:text/html;base64,PHNjcmlwdD4=>', pass: (f) => !f.dataHtml },
+  { key: '尖括号自动链接 file: 过滤', md: '<file:///etc/passwd>', pass: (f) => !f.fileLink },
+  { key: '链接卡片 javascript: 过滤', md: ':::link\nurl: javascript:alert(1)\ntitle: x\n:::', pass: (f) => !f.jsLink },
+  { key: '下载卡片 javascript: 过滤', md: ':::dl x\nurl: javascript:alert(1)\nverify: javascript:alert(2)\n:::', pass: (f) => !f.jsLink },
+  { key: '树节点 javascript: 过滤', md: ':::tree\na.txt|||javascript:alert(1)\n:::', pass: (f) => !f.jsLink },
+  { key: '拼图 javascript: 过滤', md: ':::collage\n![a](javascript:alert%281%29)\n![b](x.png)\n:::', pass: (f) => !f.jsLink },
+  { key: '轮播 javascript: 图片过滤', md: ':::swipe\n![a](javascript:alert%281%29)\n![b](x.png)\n:::', pass: (f) => !f.jsLink },
+  { key: '音频 data:text/html iframe 过滤', md: '!audio[x](data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg#music.163.com)', pass: (f) => !f.dataHtml },
+  { key: '音频 javascript: 过滤', md: '!audio[x](javascript:alert(1))', pass: (f) => !f.jsLink },
+  { key: '视频 javascript: 过滤', md: '!video[x](javascript:alert(1))', pass: (f) => !f.jsLink },
   { key: 'SVG data URI 过滤', md: '![x](data:image/svg+xml;base64,PHN2Zz4=)', pass: (f) => !f.dataSvg },
   { key: 'iframe 标签过滤', md: '<iframe src="/x"></iframe>', pass: (f) => !f.iframe },
   { key: 'object/embed 标签过滤', md: '<object data="/x"></object>', pass: (f) => !f.objectTag },
@@ -160,10 +176,33 @@ const apiMatrix = {
   showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
 };
 
+// Explicit assertions for the nine user-reported issues (v1.0.2 list).
+const issueRegressions = (() => {
+  const R = (md, cfg) => UpKram.renderMarkdown(md, cfg);
+  const check = {
+    'ISSUE-1 尖括号危险协议': !/href="(?:javascript|vbscript|data|file):/i.test(R('<JaVaScRiPt:alert(1)>', { html: false })),
+    'ISSUE-2 嵌套行内指令': /md-upper[\s\S]*md-lower/.test(R('::upper[hello ::lower[WORLD]::]::')) && /md-color[\s\S]*md-lower/.test(R('::color[红 ::lower[粗]:: 色](red)::')),
+    'ISSUE-3 引用逗号不静默展开': R('::ref[fig:1,3]::').indexOf('::ref[fig:1,3]::') >= 0 && UpKram.validate('::ref[fig:1,3]::').some((w) => w.type === 'ref-invalid-list'),
+    'ISSUE-5 保留容器正文': R(':::tip 提示\n重要正文\n:::', { containers: false, stripContainerChrome: true }).indexOf('重要正文') >= 0,
+    'ISSUE-6 安全校验 API': typeof UpKram.validateSecurity === 'function' && UpKram.validateSecurity('[x](javascript:alert(1))').some((w) => w.type === 'unsafe-url'),
+    'ISSUE-7 转义 HTML 不应用智能标点': R('<img src="x">', { html: false }).indexOf('\u201d') < 0,
+    'ISSUE-8 二维码隐私警告': UpKram.validate('::qr[https://s.example/?api_key=abc]::').some((w) => w.type === 'qr-sensitive-url'),
+    'ISSUE-9 AST 代码标记命名空间': (() => {
+      const ast = UpKram.parseToAst('```js\n// [!code highlight]\n```');
+      const marks = ast.children[0].marks || {};
+      return Object.keys(marks).every((k) => marks[k].type === '_codeMark');
+    })()
+  };
+  // ISSUE-4 is a documentation correction: ni code-block ids are stable.
+  const cb = '```js\n// [!code ++]\n```';
+  check['ISSUE-4 ni 代码块 ID 稳定'] = require(path.join(ROOT, 'upkram-ni.js')).renderMarkdown(cb) === require(path.join(ROOT, 'upkram-ni.js')).renderMarkdown(cb);
+  return check;
+})();
+
 const p = save('extra.json', {
   generatedAt: new Date().toISOString(),
   features, safety, featureMatrix, safetyMatrix, safeConfig: SAFE_CONFIG,
-  sizes, apiMatrix, upExtras, errors,
+  sizes, apiMatrix, upExtras, issueRegressions, errors,
   versions: Object.fromEntries(PARSER_NAMES.map((n) => [n, PARSERS[n].version]))
 });
 console.log('Saved', p);

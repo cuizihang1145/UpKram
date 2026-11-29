@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-29T12:20:35.725Z",
+  "generatedAt": "2026-11-29T13:27:51.569Z",
   "seed": "0x5eed1234",
-  "total": 393,
+  "total": 404,
   "kinds": [
     "unclosed",
     "nested",
@@ -18,6 +18,6 @@
   "astParityFails": 0,
   "tokenParityFails": 0,
   "apiCrashes": 0,
-  "pass": 393,
+  "pass": 404,
   "failures": []
 }

@@ -132,8 +132,23 @@ for (const md of [
   '[a\nb](x)', '*foo\nbar*', '<foo bar=baz\nbim!bop />',
   '[a](a\\(b\\))', '[a](<u\\>v>)', '[a](/u (a(b)))',
   '[a](x%y)', '[a](u%20v "t")', '[a]( \'t\')',
-  '> [a](<u v> (a(b)))'
+  '> [a](<u v> (a(b)))',
+  // Regression cases: nested inline directives, invalid fig-ref comma lists,
+  // escaped raw HTML under smartypants, code-line marks and QR privacy.
+  '::color[红 ::lower[粗]:: 色](red)::',
+  '::upper[hello ::lower[WORLD]::]::',
+  '::term[标签]{::lower[提示]::}::',
+  '::upper[plain]:: ::lower[ABC]::',
+  '![fig:1](a.png)\n\n![fig:2](b.png)\n\n::ref[fig:1,3]::',
+  '<img src="javascript:alert(1)">',
+  '```js\n// [!code highlight]\n// [!code focus:2]\n// [!code ++]\n```',
+  '::qr[https://secret.example/token?api_key=abc]::'
 ]) cases.push({ kind: 'edge', md, cfg: undefined });
+for (const c of [
+  { md: ':::tip 提示\n重要正文\n:::', cfg: { containers: false, stripContainerChrome: true } },
+  { md: '<img src="x">', cfg: { html: false, smartypants: true } },
+  { md: '<javascript:alert(1)>', cfg: { html: false } }
+]) cases.push({ kind: 'edge', md: c.md, cfg: c.cfg });
 
 let crashes = 0, parityFails = 0, roundtripFails = 0, determinismFails = 0, lossyNonConvergent = 0;
 let astParityFails = 0, tokenParityFails = 0, apiCrashes = 0;
