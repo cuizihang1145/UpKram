@@ -211,7 +211,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 <h1>UpKram 基准测试报告</h1>
 <p>官方规范符合度 · 横向能力 · 安全与确定性 · 可复现口径</p>
 <p>数据时间：${esc(dataTime)} · 运行环境：Node ${esc(process.version)} · 参与解析器：${names.length} 款</p>
-<p>结果标识：UpKram <code>${esc(cm.version || extra.versions.UpKram)}</code>（结果文件中记录的版本标签）</p>
 </header>
 
 <nav><a href="#summary">结论速览</a><a href="#verdict">综合评价与排名</a><a href="#method-config">测试口径</a><a href="#spec">规范符合度</a><a href="#overview">综合对比</a><a href="#cross">横向能力</a><a href="#extra">安全与确定性</a><a href="#method">方法说明</a></nav>
@@ -279,7 +278,7 @@ ${overviewTable()}
 <li><code>validate()</code>：<code>:::meta</code> → <code>${esc(JSON.stringify(extra.upExtras.warningsMetaDirective))}</code>；未闭合容器 → <code>${esc(JSON.stringify(extra.upExtras.warningsUnclosed))}</code></li>
 <li><code>countWords('中文 hello world **bold**')</code> = <b>${extra.upExtras.wordCount}</b>；<code>markdownToPlainText()</code> → <code>${esc(extra.upExtras.plainText)}</code></li>
 </ul>
-<h3>4.4 版本</h3><p class="desc">${names.map((n) => esc(label(n)) + ' ' + esc(extra.versions[n])).join(' · ')}</p>
+<h3>4.4 版本</h3><p class="desc">${names.filter((n) => n !== 'UpKram').map((n) => esc(label(n)) + ' ' + esc(extra.versions[n])).join(' · ')}</p>
 </section>
 
 <section id="method"><h2>五、方法说明与边界</h2>
