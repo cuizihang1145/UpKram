@@ -1,4 +1,32 @@
-# UpKram
+<p align="center">
+  <img src="docs/logo.svg" alt="UpKram" width="120">
+</p>
+
+<h1 align="center">UpKram</h1>
+
+<p align="center">一个"直接出成品页面"的 Markdown 解析器</p>
+
+<p align="center">
+  <img src="docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">
+</p>
+
+> 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
 
 **一个"直接出成品页面"的 Markdown 解析器。** 解析核心没有任何第三方运行时依赖，一次渲染即可得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。
 
