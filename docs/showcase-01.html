@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 技术写作</title>
+<link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+<link rel="stylesheet" href="vendor/highlight/github.min.css">
+<link rel="stylesheet" href="../upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #f3f1fb 0%, #eef2fb 100%);
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 34px 40px 40px;
+  }
+  .sheet {
+    max-width: 1080px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(60, 45, 130, .13), 0 2px 8px rgba(60,45,130,.06);
+    overflow: hidden;
+  }
+  .sheet-head {
+    display: flex; align-items: center; gap: 12px;
+    padding: 18px 34px;
+    background: linear-gradient(100deg, #6b5acf 0%, #8b7ce0 100%);
+    color: #fff;
+  }
+  .sheet-head .dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .sheet-head .brand { font-weight: 700; letter-spacing: .4px; font-size: 15px; }
+  .sheet-head .tag { margin-left: auto; font-size: 12px; opacity: .85; }
+  .sheet-body { padding: 26px 40px 40px; }
+  .markdown-body { max-width: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">UpKram</span><span class="tag">技术写作 · 一次渲染出成品</span></div>
+  <div class="sheet-body"><div id="doc" class="markdown-body"></div></div>
+</div>
+
+<script type="text/plain" id="md">
+# 一页搞定技术写作
+
+UpKram 把**标准 Markdown**、**扩展容器**和**成品页面能力**放进同一个解析器。下面是同一份文档里的真实渲染结果。
+
+:::tip 小提示
+`:::tip` 会生成一个带标题的提示块。把 `:::` 换成 `:::/tip` 可以显式闭合，嵌套也能正确配对。
+:::
+
+## 关键差异
+
+| 能力 | UpKram | 普通解析器 |
+| ---- | ------ | ---------- |
+| 扩展容器 | 87 种 `:::` 容器 | 需要逐个装插件 |
+| 交互组件 | 测验 / 投票 / 看板 / 闪卡 | 自己写 JS |
+| 输出形态 | 直接是成品页面 | 只有基础 HTML |
+
+:::pbar+ 阅读进度
+pct: 72
+max: 100
+color: #6b5acf
+:::
+
+### 代码长这样
+
+```js
+const html = KSMarkdown.renderMarkdown('# Hello');
+console.log(html); // <h1 id="...">Hello</h1>
+```
+
+> 引用、列表、脚注、表格排序、代码高亮外壳、目录联动——都在一次 `renderMarkdown()` 里完成。Emoji 短代码 :rocket: :sparkles: :tada: 也已转换。
+</script>
+
+<script src="vendor/emoji/emoji.min.js"></script>
+<script src="vendor/highlight/highlight.min.js"></script>
+<script src="../upkram-all.js"></script>
+<script>
+  var doc = document.getElementById('doc');
+  doc.innerHTML = KSMarkdown.renderMarkdown(document.getElementById('md').textContent, { toc: false });
+  KSMarkdown.initCodeHighlight(doc);
+</script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 文档结构</title>
+<link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+<link rel="stylesheet" href="../upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #f3f1fb 0%, #eef2fb 100%);
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 34px 40px 40px;
+  }
+  .sheet { max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(60,45,130,.13), 0 2px 8px rgba(60,45,130,.06); overflow: hidden; }
+  .sheet-head { display: flex; align-items: center; gap: 12px; padding: 18px 34px;
+    background: linear-gradient(100deg, #6b5acf 0%, #8b7ce0 100%); color: #fff; }
+  .sheet-head .dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .sheet-head .brand { font-weight: 700; letter-spacing: .4px; font-size: 15px; }
+  .sheet-head .tag { margin-left: auto; font-size: 12px; opacity: .85; }
+  .sheet-body { padding: 26px 40px 40px; }
+  .markdown-body { max-width: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">UpKram</span><span class="tag">折叠标题 · 任务列表 · 表格 · 脚注</span></div>
+  <div class="sheet-body"><div id="doc" class="markdown-body"></div></div>
+</div>
+
+<script type="text/plain" id="md">
+# 结构化写作的默认形态
+
+标题默认带锚点；写了 `{fold}` 的标题初始化后**默认折叠**，单击展开、双击再折叠。
+
+## 1. 这一节默认折叠 {fold}
+
+折叠范围按同级或更高级标题截断，里面可以正常放任意内容：
+
+- [x] 解析折叠标记
+- [x] 生成锚点与目录联动
+- [ ] 等待双击折叠
+
+## 2. 这一节保持展开 {nofold}
+
+`{nofold}` 输出 `data-fold="0"`，初始展开但仍可双击折叠。
+
+### 定义列表
+
+Markdown
+: 一种轻量级标记语言，纯文本即可书写。
+
+UpKram
+: 中文友好、直接出成品页面的 Markdown 解析器。
+
+### 表格（可排序 / 可导出 CSV）
+
+| 能力 | 标准 MD | UpKram |
+| :--- | :----- | :----- |
+| 中文 slug | 退化成 `section` | 保留汉字 |
+| 折叠标题 | 需要 JS 插件 | 内置 `{fold}` |
+| 表格排序 | 不支持 | 点表头即排 |
+
+段落里的脚注也能正常解析和回跳。¹
+
+[^1]: 脚注定义支持缩进续行。
+</script>
+
+<script src="../upkram-all.js"></script>
+<script>
+  var doc = document.getElementById('doc');
+  KSMarkdown.mountMarkdown(doc, document.getElementById('md').textContent, { toc: false });
+</script>
+</body>
+</html>

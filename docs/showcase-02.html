@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 交互组件</title>
+<link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+<link rel="stylesheet" href="../upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #f3f1fb 0%, #eef2fb 100%);
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 34px 40px 40px;
+  }
+  .sheet {
+    max-width: 1080px; margin: 0 auto; background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(60, 45, 130, .13), 0 2px 8px rgba(60,45,130,.06);
+    overflow: hidden;
+  }
+  .sheet-head {
+    display: flex; align-items: center; gap: 12px; padding: 18px 34px;
+    background: linear-gradient(100deg, #6b5acf 0%, #8b7ce0 100%);
+    color: #fff;
+  }
+  .sheet-head .dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .sheet-head .brand { font-weight: 700; letter-spacing: .4px; font-size: 15px; }
+  .sheet-head .tag { margin-left: auto; font-size: 12px; opacity: .85; }
+  .sheet-body { padding: 26px 40px 40px; }
+  .markdown-body { max-width: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">UpKram</span><span class="tag">交互组件 · 零第三方运行时依赖</span></div>
+  <div class="sheet-body"><div id="doc" class="markdown-body"></div></div>
+</div>
+
+<script type="text/plain" id="md">
+## 聊天与投票
+
+:::chat 团队讨论
+:::users
+张三: color=#e74c6f
+李四: color=#6b5acf
+:::
+
+:::msg 张三 left 10:30
+这个解析器能直接出聊天界面？
+:::
+
+:::msg 李四 right 10:31
+可以，`:::msg` 里还能塞图片、红包、卡片
+:::
+
+:::msg 张三 left 10:32
+那投票呢？
+:::
+
+:::msg 李四 right 10:33
+往下看 👇
+:::
+:::
+
+:::vote+ 你最喜欢哪类语法？
+- 布局容器|42|mark
+- 测验与闪卡|35
+- 图表与编号|23
+:::
+
+:::mcq+ 小测验 · 容器闭合
+title: `:::/name` 这种闭合方式，名字写错了会怎样？
+sel: B
+* A. 整篇渲染失败
+* B. 被当作正文，容器继续等闭合
+* C. 自动改成正确的类型
+^: 闭合必须与栈顶类型一致，写错就当普通文本处理。
+:::
+
+:::kanban cols=3
+:::col 待办 color=red
+- 写文档
+- 提 PR
+:::
+:::col 进行中 color=blue
+- 加截图
+:::
+:::col 完成 color=green
+:::task 修复 bug
+已验证通过
+:::
+:::
+:::
+</script>
+
+<script src="../upkram-all.js"></script>
+<script>
+  document.getElementById('doc').innerHTML = KSMarkdown.renderMarkdown(document.getElementById('md').textContent, { toc: false });
+</script>
+</body>
+</html>

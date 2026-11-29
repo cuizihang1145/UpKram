@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><title>Logo Preview</title>
+<style>
+  body { margin:0; padding:40px; display:flex; align-items:center; justify-content:center; gap:40px; background:#f3f1fb; font-family:Inter,"Microsoft YaHei",sans-serif; }
+  .item { text-align:center; }
+  .item img { display:block; margin:0 auto 12px; }
+  .item p { margin:0; font-size:13px; color:#5443A8; }
+  .s128 img { width:128px; height:128px; }
+  .s64 img { width:64px; height:64px; }
+  .s32 img { width:32px; height:32px; }
+  .dark { background:#1A1A2E; padding:30px; border-radius:16px; }
+  .dark p { color:#D0CAF0; }
+</style></head>
+<body>
+  <div class="item s128"><img src="logo.svg" alt="logo"><p>128px</p></div>
+  <div class="item s64"><img src="logo.svg" alt="logo"><p>64px</p></div>
+  <div class="item s32"><img src="logo.svg" alt="logo"><p>32px (favicon)</p></div>
+  <div class="item s128 dark"><img src="logo.svg" alt="logo"><p>深色背景</p></div>
+</body>
+</html>

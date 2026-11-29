@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 图表与数学</title>
+<link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="../upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: linear-gradient(135deg, #f3f1fb 0%, #eef2fb 100%);
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 34px 40px 40px;
+  }
+  .sheet { max-width: 1080px; margin: 0 auto; background: #fff; border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(60,45,130,.13), 0 2px 8px rgba(60,45,130,.06); overflow: hidden; }
+  .sheet-head { display: flex; align-items: center; gap: 12px; padding: 18px 34px;
+    background: linear-gradient(100deg, #6b5acf 0%, #8b7ce0 100%); color: #fff; }
+  .sheet-head .dot { width: 11px; height: 11px; border-radius: 50%; background: rgba(255,255,255,.5); }
+  .sheet-head .brand { font-weight: 700; letter-spacing: .4px; font-size: 15px; }
+  .sheet-head .tag { margin-left: auto; font-size: 12px; opacity: .85; }
+  .sheet-body { padding: 26px 40px 40px; }
+  .markdown-body { max-width: none; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div class="sheet-head"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="brand">UpKram</span><span class="tag">图表 · 数学 · 文件树</span></div>
+  <div class="sheet-body"><div id="doc" class="markdown-body"></div></div>
+</div>
+
+<script type="text/plain" id="md">
+# 图表、公式与结构，一次渲染
+
+行内公式 $E = mc^2$ 直接嵌在文字里，块级公式单独成块：
+
+$$
+\int_0^1 x^2 \, dx = \frac{1}{3}
+$$
+
+## 数据图表
+
+:::chartbar 季度收入
+Q1: ¥120万
+Q2: ¥235万
+Q3: ¥180万
+Q4: ¥312万
+:::
+
+:::tree
+src/index.js|12KB|2026-01-01
+src/utils/helper.js|4KB
+README.md|8KB|2026-01-02
+:::
+
+## 流程
+
+```mermaid
+graph LR
+  A[Markdown] --> B{UpKram}
+  B --> C[成品 HTML]
+  B --> D[目录 / 编号]
+```
+</script>
+
+<script src="vendor/katex/katex.min.js"></script>
+<script src="vendor/mermaid/mermaid.min.js"></script>
+<script src="../upkram-all.js"></script>
+<script>
+  if (window.mermaid) mermaid.initialize({ startOnLoad: false });
+  var doc = document.getElementById('doc');
+  KSMarkdown.mountMarkdown(doc, document.getElementById('md').textContent, { toc: false });
+</script>
+</body>
+</html>

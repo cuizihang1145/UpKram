@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="UpKram logo">
+  <defs>
+    <linearGradient id="uk-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B78EA"/>
+      <stop offset="1" stop-color="#4B3B9E"/>
+    </linearGradient>
+    <linearGradient id="uk-ink" x1="0" y1="0" x2="1" y2="0.25">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="0.46" stop-color="#F2EDFF"/>
+      <stop offset="1" stop-color="#7CF0E6"/>
+    </linearGradient>
+    <!-- 整枚标只有这一条外轮廓：竖笔 + 下臂 + 上臂化箭，一体连续 -->
+    <path id="uk-body" d="M30 22 H46 V50 L82 29 L104 27 L94 47 L53 66 L93 98 L84 110 L46 81 V106 H30 Z"/>
+    <clipPath id="uk-clip"><use href="#uk-body"/></clipPath>
+  </defs>
+
+  <rect width="128" height="128" rx="28" fill="url(#uk-bg)"/>
+
+  <!-- 唯一主体：一条路径，无零件拼贴 -->
+  <use href="#uk-body" fill="url(#uk-ink)"/>
+
+  <!-- 折纸明暗：全部裁剪在同一轮廓内部，边缘严丝合缝 -->
+  <g clip-path="url(#uk-clip)">
+    <!-- 竖笔右折面 -->
+    <path d="M38 22 H46 V106 H38 Z" fill="#3F2F8C" opacity="0.20"/>
+    <!-- 下臂下折面（随加长的下臂延伸） -->
+    <path d="M50 74 L88 102 L84 110 L46 81 Z" fill="#FFFFFF" opacity="0.26"/>
+    <!-- 上臂下折面 -->
+    <path d="M46 61 L88 39 L94 47 L46 69 Z" fill="#2AA8A2" opacity="0.18"/>
+    <!-- 尖端下折面 -->
+    <path d="M88 39 L104 27 L94 47 Z" fill="#2AA8A2" opacity="0.20"/>
+  </g>
+</svg>
