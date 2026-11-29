@@ -1,0 +1,35 @@
+{
+  "note": "同一输入间隔 60ms 渲染两次，比较输出是否完全一致",
+  "results": {
+    "UpKram": {
+      "deterministic": true,
+      "hashA": "dfab486d",
+      "hashB": "dfab486d"
+    },
+    "markdown-it": {
+      "deterministic": true,
+      "hashA": "5f27c9ca",
+      "hashB": "5f27c9ca"
+    },
+    "marked": {
+      "deterministic": true,
+      "hashA": "5f27c9ca",
+      "hashB": "5f27c9ca"
+    },
+    "commonmark": {
+      "deterministic": true,
+      "hashA": "5f27c9ca",
+      "hashB": "5f27c9ca"
+    },
+    "micromark": {
+      "deterministic": true,
+      "hashA": "f7c8d544",
+      "hashB": "f7c8d544"
+    },
+    "showdown": {
+      "deterministic": true,
+      "hashA": "4b4242d4",
+      "hashB": "4b4242d4"
+    }
+  }
+}

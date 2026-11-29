@@ -1,0 +1,1471 @@
+{
+  "spec": "GFM (github.github.com/gfm)",
+  "exampleCount": 677,
+  "generatedAt": "2026-11-29T00:23:13.332Z",
+  "summary": {
+    "UpKram": {
+      "label": "UpKram",
+      "total": 677,
+      "exact": 194,
+      "dom": 325,
+      "text": 411,
+      "relaxed": 433,
+      "crashes": 0,
+      "exactRate": 0.2865583456425406,
+      "domRate": 0.48005908419497784,
+      "relaxedRate": 0.6395864106351551,
+      "textRate": 0.6070901033973413,
+      "avgSim": 0.6686896933325597,
+      "failures": [
+        {
+          "gfmId": 7,
+          "md": "-\t\tfoo",
+          "expected": "<ul>\n<li>\n<pre><code>  foo\n</code></pre>\n</li>\n</ul>",
+          "actual": "<ul>\n<li>foo</li>\n</ul>"
+        },
+        {
+          "gfmId": 16,
+          "md": "--\n**\n__",
+          "expected": "<p>--\n**\n__</p>",
+          "actual": "<p>–<br />**<br />__</p>"
+        },
+        {
+          "gfmId": 19,
+          "md": "Foo\n    ***",
+          "expected": "<p>Foo\n***</p>",
+          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-1k7jjvr-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-"
+        },
+        {
+          "gfmId": 25,
+          "md": "_ _ _ _ a\n\na------\n\n---a---",
+          "expected": "<p>_ _ _ _ a</p>\n<p>a------</p>\n<p>---a---</p>",
+          "actual": "<p>_ _ _ _ a</p>\n<p>a——</p>\n<p>—a—</p>"
+        },
+        {
+          "gfmId": 40,
+          "md": "foo\n    # bar",
+          "expected": "<p>foo\n# bar</p>",
+          "actual": "<p>foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-vz6a4x-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"5 字符\"><i class=\"fas fa-font\"></i>5</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
+        },
+        {
+          "gfmId": 49,
+          "md": "## \n#\n### ###",
+          "expected": "<h2></h2>\n<h1></h1>\n<h3></h3>",
+          "actual": "<h2 id=\"section\"></h2>\n<p>#</p>\n<h3 id=\"section-2\">###</h3>"
+        },
+        {
+          "gfmId": 57,
+          "md": "Foo\n    ---",
+          "expected": "<p>Foo\n---</p>",
+          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-ylqkak-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
+        },
+        {
+          "gfmId": 61,
+          "md": "`Foo\n----\n`\n\n<a title=\"a lot\n---\nof dashes\"/>",
+          "expected": "<h2>`Foo</h2>\n<p>`</p>\n<h2>&lt;a title=&quot;a lot</h2>\n<p>of dashes&quot;/&gt;</p>",
+          "actual": "<h2 id=\"foo\">`Foo</h2>\n<p>`</p>\n<h2 id=\"a-title-a-lot\">&lt;a title=”a lot</h2>\n<p>of dashes”/&gt;</p>"
+        },
+        {
+          "gfmId": 63,
+          "md": "> foo\nbar\n===",
+          "expected": "<blockquote>\n<p>foo\nbar\n===</p>\n</blockquote>",
+          "actual": "<blockquote><p>foo</p></blockquote>\n<h1 id=\"bar\">bar</h1>"
+        },
+        {
+          "gfmId": 76,
+          "md": "Foo\nbar\n\\---\nbaz",
+          "expected": "<p>Foo\nbar\n---\nbaz</p>",
+          "actual": "<p>Foo<br />bar<br />—<br />baz</p>"
+        },
+        {
+          "gfmId": 83,
+          "md": "Foo\n    bar",
+          "expected": "<p>Foo\nbar</p>",
+          "actual": "<p>Foo</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-ksy4zs-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-t"
+        },
+        {
+          "gfmId": 101,
+          "md": " ```\n aaa\naaa\n```",
+          "expected": "<pre><code>aaa\naaa\n</code></pre>",
+          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-razm8d-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"3 行\"><i class=\"fas fa-bars\"></i>3</span><span title=\"4 列\"><i class=\"fas fa-text-width\"></i>4</span><span title=\"12 字符\"><i class=\"fas fa-font\"></i>12</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cb"
+        },
+        {
+          "gfmId": 105,
+          "md": "```\naaa\n  ```",
+          "expected": "<pre><code>aaa\n</code></pre>",
+          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1l71zqa-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"9 字符\"><i class=\"fas fa-font\"></i>9</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cbw"
+        },
+        {
+          "gfmId": 106,
+          "md": "   ```\naaa\n  ```",
+          "expected": "<pre><code>aaa\n</code></pre>",
+          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1la7byw-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"5 列\"><i class=\"fas fa-text-width\"></i>5</span><span title=\"9 字符\"><i class=\"fas fa-font\"></i>9</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data-target=\"cbw"
+        },
+        {
+          "gfmId": 108,
+          "md": "``` ```\naaa",
+          "expected": "<p><code> </code>\naaa</p>",
+          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-1tt0m6g-0\" data-meta=\"```\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" "
+        },
+        {
+          "gfmId": 114,
+          "md": "````;\n````",
+          "expected": "<pre><code class=\"language-;\"></code></pre>",
+          "actual": "<p>````;</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-1ebfq8-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"0 列\"><i class=\"fas fa-text-width\"></i>0</span><span title=\"0 字符\"><i class=\"fas fa-font\"></i>0</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" data"
+        },
+        {
+          "gfmId": 115,
+          "md": "``` aa ```\nfoo",
+          "expected": "<p><code>aa</code>\nfoo</p>",
+          "actual": "<div class=\"code-block-wrapper\" id=\"cbw-code-2vwwwx-0\" data-meta=\"aa ```\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"3 列\"><i class=\"fas fa-text-width\"></i>3</span><span title=\"3 字符\"><i class=\"fas fa-font\"></i>3</span></span><span class=\"header-actions\"><button class=\"wrap-btn"
+        },
+        {
+          "gfmId": 118,
+          "md": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>",
+          "expected": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>",
+          "actual": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>"
+        },
+        {
+          "gfmId": 121,
+          "md": "</div>\n*foo*",
+          "expected": "</div>\n*foo*",
+          "actual": "</div>\n<p><em>foo</em></p>"
+        },
+        {
+          "gfmId": 122,
+          "md": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>",
+          "expected": "<DIV CLASS=\"foo\">\n<p><em>Markdown</em></p>\n</DIV>",
+          "actual": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>"
+        },
+        {
+          "gfmId": 125,
+          "md": "<div>\n*foo*\n\n*bar*",
+          "expected": "<div>\n*foo*\n<p><em>bar</em></p>",
+          "actual": "<div>\n*foo*\n\n*bar*"
+        },
+        {
+          "gfmId": 131,
+          "md": "<div></div>\n``` c\nint x = 33;\n```",
+          "expected": "<div></div>\n``` c\nint x = 33;\n```",
+          "actual": "<div></div>\n<div class=\"code-block-wrapper\" id=\"cbw-code-19cwuvk-0\" data-meta=\"c\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"1 行\"><i class=\"fas fa-bars\"></i>1</span><span title=\"11 列\"><i class=\"fas fa-text-width\"></i>11</span><span title=\"11 字符\"><i class=\"fas fa-font\"></i>11</span></span><span class=\"header-actions\"><button cla"
+        },
+        {
+          "gfmId": 153,
+          "md": "  <div>\n\n    <div>",
+          "expected": "  <div>\n<pre><code>&lt;div&gt;\n</code></pre>",
+          "actual": "  <div>\n\n    <div>"
+        },
+        {
+          "gfmId": 154,
+          "md": "Foo\n<div>\nbar\n</div>",
+          "expected": "<p>Foo</p>\n<div>\nbar\n</div>",
+          "actual": "<p>Foo<br /><div><br />bar<br /></div></p>"
+        },
+        {
+          "gfmId": 155,
+          "md": "<div>\nbar\n</div>\n*foo*",
+          "expected": "<div>\nbar\n</div>\n*foo*",
+          "actual": "<div>\nbar\n</div>\n<p><em>foo</em></p>"
+        },
+        {
+          "gfmId": 157,
+          "md": "<div>\n\n*Emphasized* text.\n\n</div>",
+          "expected": "<div>\n<p><em>Emphasized</em> text.</p>\n</div>",
+          "actual": "<div>\n\n*Emphasized* text.\n\n</div>"
+        },
+        {
+          "gfmId": 160,
+          "md": "<table>\n\n  <tr>\n\n    <td>\n      Hi\n    </td>\n\n  </tr>\n\n</table>",
+          "expected": "<table>\n  <tr>\n<pre><code>&lt;td&gt;\n  Hi\n&lt;/td&gt;\n</code></pre>\n  </tr>\n</table>",
+          "actual": "<table>\n\n  <tr>\n\n    <td>\n      Hi\n    </td>\n\n  </tr>\n\n</table>"
+        },
+        {
+          "gfmId": 164,
+          "md": "[Foo bar]:\n<my url>\n'title'\n\n[Foo bar]",
+          "expected": "<p><a href=\"my%20url\" title=\"title\">Foo bar</a></p>",
+          "actual": "<p>[Foo bar]:<br /><my url><br />‘title’</p>\n<p>[Foo bar]</p>"
+        },
+        {
+          "gfmId": 165,
+          "md": "[foo]: /url '\ntitle\nline1\nline2\n'\n\n[foo]",
+          "expected": "<p><a href=\"/url\" title=\"\ntitle\nline1\nline2\n\">foo</a></p>",
+          "actual": "<p>[foo]: /url ‘<br />title<br />line1<br />line2<br />‘</p>\n<p>[foo]</p>"
+        },
+        {
+          "gfmId": 166,
+          "md": "[foo]: /url 'title\n\nwith blank line'\n\n[foo]",
+          "expected": "<p>[foo]: /url 'title</p>\n<p>with blank line'</p>\n<p>[foo]</p>",
+          "actual": "<p>[foo]: /url ‘title</p>\n<p>with blank line’</p>\n<p>[foo]</p>"
+        },
+        {
+          "gfmId": 167,
+          "md": "[foo]:\n/url\n\n[foo]",
+          "expected": "<p><a href=\"/url\">foo</a></p>",
+          "actual": "<p>[foo]:<br />/url</p>\n<p>[foo]</p>"
+        },
+        {
+          "gfmId": 170,
+          "md": "[foo]: <bar>(baz)\n\n[foo]",
+          "expected": "<p>[foo]: <bar>(baz)</p>\n<p>[foo]</p>",
+          "actual": "<p><a href=\"<bar>(baz)\" target=\"_blank\" rel=\"noopener\">foo</a></p>"
+        },
+        {
+          "gfmId": 171,
+          "md": "[foo]: /url\\bar\\*baz \"foo\\\"bar\\baz\"\n\n[foo]",
+          "expected": "<p><a href=\"/url%5Cbar*baz\" title=\"foo&quot;bar\\baz\">foo</a></p>",
+          "actual": "<p>[foo]: /url\\bar*baz “foo”bar\\baz”</p>\n<p>[foo]</p>"
+        },
+        {
+          "gfmId": 177,
+          "md": "[\nfoo\n]: /url\nbar",
+          "expected": "<p>bar</p>",
+          "actual": "<p>[<br />foo<br />]: /url<br />bar</p>"
+        },
+        {
+          "gfmId": 178,
+          "md": "[foo]: /url \"title\" ok",
+          "expected": "<p>[foo]: /url &quot;title&quot; ok</p>",
+          "actual": "<p>[foo]: /url “title” ok</p>"
+        },
+        {
+          "gfmId": 179,
+          "md": "[foo]: /url\n\"title\" ok",
+          "expected": "<p>&quot;title&quot; ok</p>",
+          "actual": "<p>“title” ok</p>"
+        },
+        {
+          "gfmId": 182,
+          "md": "Foo\n[bar]: /baz\n\n[bar]",
+          "expected": "<p>Foo\n[bar]: /baz</p>\n<p>[bar]</p>",
+          "actual": "<p>Foo</p>\n<p><a href=\"/baz\" target=\"_blank\" rel=\"noopener\">bar</a></p>"
+        },
+        {
+          "gfmId": 186,
+          "md": "[foo]: /foo-url \"foo\"\n[bar]: /bar-url\n  \"bar\"\n[baz]: /baz-url\n\n[foo],\n[bar],\n[baz]",
+          "expected": "<p><a href=\"/foo-url\" title=\"foo\">foo</a>,\n<a href=\"/bar-url\" title=\"bar\">bar</a>,\n<a href=\"/baz-url\">baz</a></p>",
+          "actual": "<p><a href=\"/foo-url\" target=\"_blank\" rel=\"noopener\" title=\"foo\">foo</a>,<br /><a href=\"/bar-url\" target=\"_blank\" rel=\"noopener\">bar</a>,<br /><a href=\"/baz-url\" target=\"_blank\" rel=\"noopener\">baz</a></p>"
+        },
+        {
+          "gfmId": 187,
+          "md": "[foo]\n\n> [foo]: /url",
+          "expected": "<p><a href=\"/url\">foo</a></p>\n<blockquote>\n</blockquote>",
+          "actual": "<p>[foo]</p>\n<blockquote><p>[foo]: /url</p></blockquote>"
+        },
+        {
+          "gfmId": 191,
+          "md": "aaa\n\n\nbbb",
+          "expected": "<p>aaa</p>\n<p>bbb</p>",
+          "actual": "<p>aaa</p>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<p>bbb</p>"
+        },
+        {
+          "gfmId": 193,
+          "md": "aaa\n             bbb\n                                       ccc",
+          "expected": "<p>aaa\nbbb\nccc</p>",
+          "actual": "<p>aaa</p>\n<div class=\"code-block-wrapper\" id=\"cbw-code-89eobz-0\" data-lang=\"\"><div class=\"code-block-header\"><span class=\"lang-label\"></span><span class=\"code-stats\"><span title=\"2 行\"><i class=\"fas fa-bars\"></i>2</span><span title=\"38 列\"><i class=\"fas fa-text-width\"></i>38</span><span title=\"51 字符\"><i class=\"fas fa-font\"></i>51</span></span><span class=\"header-actions\"><button class=\"wrap-btn\" da"
+        },
+        {
+          "gfmId": 197,
+          "md": "  \n\naaa\n  \n\n# aaa\n\n  ",
+          "expected": "<p>aaa</p>\n<h1>aaa</h1>",
+          "actual": "<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<p>aaa</p>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>\n<h1 id=\"aaa\">aaa</h1>\n<div class=\"md-blank-line\" style=\"height:3.80em\"></div>"
+        },
+        {
+          "gfmId": 198,
+          "md": "| foo | bar |\n| --- | --- |\n| baz | bim |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">foo</th><th style=\"text-align:left;\">bar</th></tr></thead><tbody><tr><td style=\"text-align:left;\">baz</td><td style=\"text-align:left;\">bim</td></tr></tbody></table></div>"
+        },
+        {
+          "gfmId": 199,
+          "md": "| abc | defghi |\n:-: | -----------:\nbar | baz",
+          "expected": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:center;\">abc</th><th style=\"text-align:right;\">defghi</th></tr></thead><tbody><tr><td style=\"text-align:center;\">bar</td><td style=\"text-align:right;\">baz</td></tr></tbody></table></div>"
+        },
+        {
+          "gfmId": 200,
+          "md": "| f\\|oo  |\n| ------ |\n| b `\\|` az |\n| b **\\|** im |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">f|oo</th></tr></thead><tbody><tr><td style=\"text-align:left;\">b <code>|</code> az</td></tr><tr><td style=\"text-align:left;\">b <strong>|</strong> im</td></tr></tbody></table></div>"
+        },
+        {
+          "gfmId": 201,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\n> bar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td></tr></tbody></table></div>\n<blockquote><p>bar</p></blockquote>"
+        },
+        {
+          "gfmId": 202,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\nbar\n\nbar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td></tr></tbody></table></div>\n<p>bar</p>\n<p>bar</p>"
+        },
+        {
+          "gfmId": 203,
+          "md": "| abc | def |\n| --- |\n| bar |",
+          "expected": "<p>| abc | def |\n| --- |\n| bar |</p>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td></tr></tbody></table></div>"
+        },
+        {
+          "gfmId": 204,
+          "md": "| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody><tr><td style=\"text-align:left;\">bar</td></tr><tr><td style=\"text-align:left;\">bar</td><td style=\"text-align:left;\">baz</td><td style=\"text-align:left;\">boo</td></tr></tbody></table></div>"
+        },
+        {
+          "gfmId": 205,
+          "md": "| abc | def |\n| --- | --- |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>",
+          "actual": "<div class=\"table-wrapper\"><table><thead><tr><th style=\"text-align:left;\">abc</th><th style=\"text-align:left;\">def</th></tr></thead><tbody></tbody></table></div>"
+        }
+      ]
+    },
+    "markdown-it": {
+      "label": "markdown-it",
+      "total": 677,
+      "exact": 591,
+      "dom": 643,
+      "text": 662,
+      "relaxed": 643,
+      "crashes": 0,
+      "exactRate": 0.8729689807976366,
+      "domRate": 0.9497784342688331,
+      "relaxedRate": 0.9497784342688331,
+      "textRate": 0.9778434268833087,
+      "avgSim": 0.9776019119467727,
+      "failures": [
+        {
+          "gfmId": 156,
+          "md": "Foo\n<a href=\"bar\">\nbaz",
+          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
+          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
+        },
+        {
+          "gfmId": 279,
+          "md": "- [ ] foo\n- [x] bar",
+          "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> foo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> bar</li>\n</ul>",
+          "actual": "<ul>\n<li>[ ] foo</li>\n<li>[x] bar</li>\n</ul>\n"
+        },
+        {
+          "gfmId": 280,
+          "md": "- [x] foo\n  - [ ] bar\n  - [x] baz\n- [ ] bim",
+          "expected": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> foo\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> bar</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> baz</li>\n</ul>\n</li>\n<li><input disabled=\"\" type=\"checkbox\"> bim</li>\n</ul>",
+          "actual": "<ul>\n<li>[x] foo\n<ul>\n<li>[ ] bar</li>\n<li>[x] baz</li>\n</ul>\n</li>\n<li>[ ] bim</li>\n</ul>\n"
+        },
+        {
+          "gfmId": 354,
+          "md": "<a href=\"`\">`",
+          "expected": "<p><a href=\"`\">`</p>",
+          "actual": "<p><a href=\"`\">`</p>\n"
+        },
+        {
+          "gfmId": 485,
+          "md": "**<a href=\"**\">",
+          "expected": "<p>**<a href=\"**\"></p>",
+          "actual": "<p>**<a href=\"**\"></p>\n"
+        },
+        {
+          "gfmId": 486,
+          "md": "__<a href=\"__\">",
+          "expected": "<p>__<a href=\"__\"></p>",
+          "actual": "<p>__<a href=\"__\"></p>\n"
+        },
+        {
+          "gfmId": 491,
+          "md": "~~Hi~~ Hello, ~there~ world!",
+          "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>",
+          "actual": "<p><s>Hi</s> Hello, ~there~ world!</p>\n"
+        },
+        {
+          "gfmId": 493,
+          "md": "This will ~~~not~~~ strike.",
+          "expected": "<p>This will ~~~not~~~ strike.</p>",
+          "actual": "<p>This will ~<s>not</s>~ strike.</p>\n"
+        },
+        {
+          "gfmId": 504,
+          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
+          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
+          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
+        },
+        {
+          "gfmId": 622,
+          "md": "www.commonmark.org",
+          "expected": "<p><a href=\"http://www.commonmark.org\">www.commonmark.org</a></p>",
+          "actual": "<p>www.commonmark.org</p>\n"
+        },
+        {
+          "gfmId": 623,
+          "md": "Visit www.commonmark.org/help for more information.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org/help\">www.commonmark.org/help</a> for more information.</p>",
+          "actual": "<p>Visit www.commonmark.org/help for more information.</p>\n"
+        },
+        {
+          "gfmId": 624,
+          "md": "Visit www.commonmark.org.\n\nVisit www.commonmark.org/a.b.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org\">www.commonmark.org</a>.</p>\n<p>Visit <a href=\"http://www.commonmark.org/a.b\">www.commonmark.org/a.b</a>.</p>",
+          "actual": "<p>Visit www.commonmark.org.</p>\n<p>Visit www.commonmark.org/a.b.</p>\n"
+        },
+        {
+          "gfmId": 625,
+          "md": "www.google.com/search?q=Markup+(business)\n\nwww.google.com/search?q=Markup+(business)))\n\n(www.google.com/search?q=Markup+(business))\n\n(www.google.com/search?q=Markup+(business)",
+          "expected": "<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>))</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.",
+          "actual": "<p>www.google.com/search?q=Markup+(business)</p>\n<p>www.google.com/search?q=Markup+(business)))</p>\n<p>(www.google.com/search?q=Markup+(business))</p>\n<p>(www.google.com/search?q=Markup+(business)</p>\n"
+        },
+        {
+          "gfmId": 626,
+          "md": "www.google.com/search?q=(business))+ok",
+          "expected": "<p><a href=\"http://www.google.com/search?q=(business))+ok\">www.google.com/search?q=(business))+ok</a></p>",
+          "actual": "<p>www.google.com/search?q=(business))+ok</p>\n"
+        },
+        {
+          "gfmId": 627,
+          "md": "www.google.com/search?q=commonmark&hl=en\n\nwww.google.com/search?q=commonmark&hl;",
+          "expected": "<p><a href=\"http://www.google.com/search?q=commonmark&amp;hl=en\">www.google.com/search?q=commonmark&amp;hl=en</a></p>\n<p><a href=\"http://www.google.com/search?q=commonmark\">www.google.com/search?q=commonmark</a>&amp;hl;</p>",
+          "actual": "<p>www.google.com/search?q=commonmark&amp;hl=en</p>\n<p>www.google.com/search?q=commonmark&amp;hl;</p>\n"
+        },
+        {
+          "gfmId": 628,
+          "md": "www.commonmark.org/he<lp",
+          "expected": "<p><a href=\"http://www.commonmark.org/he\">www.commonmark.org/he</a>&lt;lp</p>",
+          "actual": "<p>www.commonmark.org/he&lt;lp</p>\n"
+        },
+        {
+          "gfmId": 629,
+          "md": "http://commonmark.org\n\n(Visit https://encrypted.google.com/search?q=Markup+(business))",
+          "expected": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>",
+          "actual": "<p>http://commonmark.org</p>\n<p>(Visit https://encrypted.google.com/search?q=Markup+(business))</p>\n"
+        },
+        {
+          "gfmId": 630,
+          "md": "foo@bar.baz",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">foo@bar.baz</a></p>",
+          "actual": "<p>foo@bar.baz</p>\n"
+        },
+        {
+          "gfmId": 631,
+          "md": "hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.",
+          "expected": "<p>hello@mail+xyz.example isn't valid, but <a href=\"mailto:hello+xyz@mail.example\">hello+xyz@mail.example</a> is.</p>",
+          "actual": "<p>hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.</p>\n"
+        },
+        {
+          "gfmId": 632,
+          "md": "a.b-c_d@a.b\n\na.b-c_d@a.b.\n\na.b-c_d@a.b-\n\na.b-c_d@a.b_",
+          "expected": "<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a>.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>",
+          "actual": "<p>a.b-c_d@a.b</p>\n<p>a.b-c_d@a.b.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>\n"
+        },
+        {
+          "gfmId": 633,
+          "md": "mailto:foo@bar.baz\n\nmailto:a.b-c_d@a.b\n\nmailto:a.b-c_d@a.b.\n\nmailto:a.b-c_d@a.b/\n\nmailto:a.b-c_d@a.b-\n\nmailto:a.b-c_d@a.b_\n\nxmpp:foo@bar.baz\n\nxmpp:foo@bar.baz.",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">mailto:foo@bar.baz</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>.</p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p><a hr",
+          "actual": "<p>mailto:foo@bar.baz</p>\n<p>mailto:a.b-c_d@a.b</p>\n<p>mailto:a.b-c_d@a.b.</p>\n<p>mailto:a.b-c_d@a.b/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p>xmpp:foo@bar.baz</p>\n<p>xmpp:foo@bar.baz.</p>\n"
+        },
+        {
+          "gfmId": 634,
+          "md": "xmpp:foo@bar.baz/txt\n\nxmpp:foo@bar.baz/txt@bin\n\nxmpp:foo@bar.baz/txt@bin.com",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin\">xmpp:foo@bar.baz/txt@bin</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin.com\">xmpp:foo@bar.baz/txt@bin.com</a></p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt</p>\n<p>xmpp:foo@bar.baz/txt@bin</p>\n<p>xmpp:foo@bar.baz/txt@bin.com</p>\n"
+        },
+        {
+          "gfmId": 635,
+          "md": "xmpp:foo@bar.baz/txt/bin",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a>/bin</p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt/bin</p>\n"
+        },
+        {
+          "gfmId": 636,
+          "md": "<a><bab><c2c>",
+          "expected": "<p><a><bab><c2c></p>",
+          "actual": "<p><a><bab><c2c></p>\n"
+        },
+        {
+          "gfmId": 637,
+          "md": "<a/><b2/>",
+          "expected": "<p><a/><b2/></p>",
+          "actual": "<p><a/><b2/></p>\n"
+        },
+        {
+          "gfmId": 638,
+          "md": "<a  /><b2\ndata=\"foo\" >",
+          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
+          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
+        },
+        {
+          "gfmId": 639,
+          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
+          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
+          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
+        },
+        {
+          "gfmId": 649,
+          "md": "foo <!-- not a comment -- two hyphens -->",
+          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
+          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n"
+        },
+        {
+          "gfmId": 650,
+          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
+          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>",
+          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
+        },
+        {
+          "gfmId": 654,
+          "md": "foo <a href=\"&ouml;\">",
+          "expected": "<p>foo <a href=\"&ouml;\"></p>",
+          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
+        },
+        {
+          "gfmId": 655,
+          "md": "foo <a href=\"\\*\">",
+          "expected": "<p>foo <a href=\"\\*\"></p>",
+          "actual": "<p>foo <a href=\"\\*\"></p>\n"
+        },
+        {
+          "gfmId": 657,
+          "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
+          "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
+          "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>"
+        },
+        {
+          "gfmId": 667,
+          "md": "<a href=\"foo  \nbar\">",
+          "expected": "<p><a href=\"foo  \nbar\"></p>",
+          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
+        },
+        {
+          "gfmId": 668,
+          "md": "<a href=\"foo\\\nbar\">",
+          "expected": "<p><a href=\"foo\\\nbar\"></p>",
+          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
+        }
+      ]
+    },
+    "marked": {
+      "label": "marked",
+      "total": 677,
+      "exact": 512,
+      "dom": 654,
+      "text": 673,
+      "relaxed": 654,
+      "crashes": 0,
+      "exactRate": 0.7562776957163959,
+      "domRate": 0.96602658788774,
+      "relaxedRate": 0.96602658788774,
+      "textRate": 0.9940915805022157,
+      "avgSim": 0.9882816346627277,
+      "failures": [
+        {
+          "gfmId": 156,
+          "md": "Foo\n<a href=\"bar\">\nbaz",
+          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
+          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
+        },
+        {
+          "gfmId": 328,
+          "md": "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")",
+          "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>",
+          "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n"
+        },
+        {
+          "gfmId": 329,
+          "md": "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\"",
+          "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>",
+          "actual": "<p><a href=\"/f&ouml;&ouml;\" title=\"f&ouml;&ouml;\">foo</a></p>\n"
+        },
+        {
+          "gfmId": 354,
+          "md": "<a href=\"`\">`",
+          "expected": "<p><a href=\"`\">`</p>",
+          "actual": "<p><a href=\"`\">`</p>\n"
+        },
+        {
+          "gfmId": 485,
+          "md": "**<a href=\"**\">",
+          "expected": "<p>**<a href=\"**\"></p>",
+          "actual": "<p>**<a href=\"**\"></p>\n"
+        },
+        {
+          "gfmId": 486,
+          "md": "__<a href=\"__\">",
+          "expected": "<p>__<a href=\"__\"></p>",
+          "actual": "<p>__<a href=\"__\"></p>\n"
+        },
+        {
+          "gfmId": 504,
+          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
+          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
+          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
+        },
+        {
+          "gfmId": 512,
+          "md": "[link](foo%20b&auml;)",
+          "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>",
+          "actual": "<p><a href=\"foo%20b&auml;\">link</a></p>\n"
+        },
+        {
+          "gfmId": 611,
+          "md": "<http://foo.bar/baz bim>",
+          "expected": "<p>&lt;http://foo.bar/baz bim&gt;</p>",
+          "actual": "<p>&lt;<a href=\"http://foo.bar/baz\">http://foo.bar/baz</a> bim&gt;</p>\n"
+        },
+        {
+          "gfmId": 617,
+          "md": "< http://foo.bar >",
+          "expected": "<p>&lt; http://foo.bar &gt;</p>",
+          "actual": "<p>&lt; <a href=\"http://foo.bar\">http://foo.bar</a> &gt;</p>\n"
+        },
+        {
+          "gfmId": 620,
+          "md": "http://example.com",
+          "expected": "<p>http://example.com</p>",
+          "actual": "<p><a href=\"http://example.com\">http://example.com</a></p>\n"
+        },
+        {
+          "gfmId": 621,
+          "md": "foo@bar.example.com",
+          "expected": "<p>foo@bar.example.com</p>",
+          "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
+        },
+        {
+          "gfmId": 636,
+          "md": "<a><bab><c2c>",
+          "expected": "<p><a><bab><c2c></p>",
+          "actual": "<p><a><bab><c2c></p>\n"
+        },
+        {
+          "gfmId": 637,
+          "md": "<a/><b2/>",
+          "expected": "<p><a/><b2/></p>",
+          "actual": "<p><a/><b2/></p>\n"
+        },
+        {
+          "gfmId": 638,
+          "md": "<a  /><b2\ndata=\"foo\" >",
+          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
+          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
+        },
+        {
+          "gfmId": 639,
+          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
+          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
+          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
+        },
+        {
+          "gfmId": 649,
+          "md": "foo <!-- not a comment -- two hyphens -->",
+          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
+          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n"
+        },
+        {
+          "gfmId": 650,
+          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
+          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>",
+          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
+        },
+        {
+          "gfmId": 654,
+          "md": "foo <a href=\"&ouml;\">",
+          "expected": "<p>foo <a href=\"&ouml;\"></p>",
+          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
+        },
+        {
+          "gfmId": 655,
+          "md": "foo <a href=\"\\*\">",
+          "expected": "<p>foo <a href=\"\\*\"></p>",
+          "actual": "<p>foo <a href=\"\\*\"></p>\n"
+        },
+        {
+          "gfmId": 657,
+          "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
+          "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
+          "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>"
+        },
+        {
+          "gfmId": 667,
+          "md": "<a href=\"foo  \nbar\">",
+          "expected": "<p><a href=\"foo  \nbar\"></p>",
+          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
+        },
+        {
+          "gfmId": 668,
+          "md": "<a href=\"foo\\\nbar\">",
+          "expected": "<p><a href=\"foo\\\nbar\"></p>",
+          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
+        }
+      ]
+    },
+    "commonmark": {
+      "label": "commonmark (JS reference)",
+      "total": 677,
+      "exact": 650,
+      "dom": 637,
+      "text": 656,
+      "relaxed": 637,
+      "crashes": 0,
+      "exactRate": 0.9601181683899557,
+      "domRate": 0.9409158050221565,
+      "relaxedRate": 0.9409158050221565,
+      "textRate": 0.9689807976366323,
+      "avgSim": 0.9689046754615007,
+      "failures": [
+        {
+          "gfmId": 156,
+          "md": "Foo\n<a href=\"bar\">\nbaz",
+          "expected": "<p>Foo\n<a href=\"bar\">\nbaz</p>",
+          "actual": "<p>Foo\n<a href=\"bar\">\nbaz</p>\n"
+        },
+        {
+          "gfmId": 198,
+          "md": "| foo | bar |\n| --- | --- |\n| baz | bim |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| foo | bar |\n| --- | --- |\n| baz | bim |</p>\n"
+        },
+        {
+          "gfmId": 199,
+          "md": "| abc | defghi |\n:-: | -----------:\nbar | baz",
+          "expected": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| abc | defghi |\n:-: | -----------:\nbar | baz</p>\n"
+        },
+        {
+          "gfmId": 200,
+          "md": "| f\\|oo  |\n| ------ |\n| b `\\|` az |\n| b **\\|** im |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| f|oo  |\n| ------ |\n| b <code>\\|</code> az |\n| b <strong>|</strong> im |</p>\n"
+        },
+        {
+          "gfmId": 201,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\n> bar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar | baz |</p>\n<blockquote>\n<p>bar</p>\n</blockquote>\n"
+        },
+        {
+          "gfmId": 202,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\nbar\n\nbar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar | baz |\nbar</p>\n<p>bar</p>\n"
+        },
+        {
+          "gfmId": 204,
+          "md": "| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |</p>\n"
+        },
+        {
+          "gfmId": 205,
+          "md": "| abc | def |\n| --- | --- |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>",
+          "actual": "<p>| abc | def |\n| --- | --- |</p>\n"
+        },
+        {
+          "gfmId": 279,
+          "md": "- [ ] foo\n- [x] bar",
+          "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> foo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> bar</li>\n</ul>",
+          "actual": "<ul>\n<li>[ ] foo</li>\n<li>[x] bar</li>\n</ul>\n"
+        },
+        {
+          "gfmId": 280,
+          "md": "- [x] foo\n  - [ ] bar\n  - [x] baz\n- [ ] bim",
+          "expected": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> foo\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> bar</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> baz</li>\n</ul>\n</li>\n<li><input disabled=\"\" type=\"checkbox\"> bim</li>\n</ul>",
+          "actual": "<ul>\n<li>[x] foo\n<ul>\n<li>[ ] bar</li>\n<li>[x] baz</li>\n</ul>\n</li>\n<li>[ ] bim</li>\n</ul>\n"
+        },
+        {
+          "gfmId": 354,
+          "md": "<a href=\"`\">`",
+          "expected": "<p><a href=\"`\">`</p>",
+          "actual": "<p><a href=\"`\">`</p>\n"
+        },
+        {
+          "gfmId": 485,
+          "md": "**<a href=\"**\">",
+          "expected": "<p>**<a href=\"**\"></p>",
+          "actual": "<p>**<a href=\"**\"></p>\n"
+        },
+        {
+          "gfmId": 486,
+          "md": "__<a href=\"__\">",
+          "expected": "<p>__<a href=\"__\"></p>",
+          "actual": "<p>__<a href=\"__\"></p>\n"
+        },
+        {
+          "gfmId": 491,
+          "md": "~~Hi~~ Hello, ~there~ world!",
+          "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>",
+          "actual": "<p>~~Hi~~ Hello, ~there~ world!</p>\n"
+        },
+        {
+          "gfmId": 504,
+          "md": "[a](<b)c\n[a](<b)c>\n[a](<b>c)",
+          "expected": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>",
+          "actual": "<p>[a](&lt;b)c\n[a](&lt;b)c&gt;\n[a](<b>c)</p>\n"
+        },
+        {
+          "gfmId": 622,
+          "md": "www.commonmark.org",
+          "expected": "<p><a href=\"http://www.commonmark.org\">www.commonmark.org</a></p>",
+          "actual": "<p>www.commonmark.org</p>\n"
+        },
+        {
+          "gfmId": 623,
+          "md": "Visit www.commonmark.org/help for more information.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org/help\">www.commonmark.org/help</a> for more information.</p>",
+          "actual": "<p>Visit www.commonmark.org/help for more information.</p>\n"
+        },
+        {
+          "gfmId": 624,
+          "md": "Visit www.commonmark.org.\n\nVisit www.commonmark.org/a.b.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org\">www.commonmark.org</a>.</p>\n<p>Visit <a href=\"http://www.commonmark.org/a.b\">www.commonmark.org/a.b</a>.</p>",
+          "actual": "<p>Visit www.commonmark.org.</p>\n<p>Visit www.commonmark.org/a.b.</p>\n"
+        },
+        {
+          "gfmId": 625,
+          "md": "www.google.com/search?q=Markup+(business)\n\nwww.google.com/search?q=Markup+(business)))\n\n(www.google.com/search?q=Markup+(business))\n\n(www.google.com/search?q=Markup+(business)",
+          "expected": "<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>))</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.",
+          "actual": "<p>www.google.com/search?q=Markup+(business)</p>\n<p>www.google.com/search?q=Markup+(business)))</p>\n<p>(www.google.com/search?q=Markup+(business))</p>\n<p>(www.google.com/search?q=Markup+(business)</p>\n"
+        },
+        {
+          "gfmId": 626,
+          "md": "www.google.com/search?q=(business))+ok",
+          "expected": "<p><a href=\"http://www.google.com/search?q=(business))+ok\">www.google.com/search?q=(business))+ok</a></p>",
+          "actual": "<p>www.google.com/search?q=(business))+ok</p>\n"
+        },
+        {
+          "gfmId": 627,
+          "md": "www.google.com/search?q=commonmark&hl=en\n\nwww.google.com/search?q=commonmark&hl;",
+          "expected": "<p><a href=\"http://www.google.com/search?q=commonmark&amp;hl=en\">www.google.com/search?q=commonmark&amp;hl=en</a></p>\n<p><a href=\"http://www.google.com/search?q=commonmark\">www.google.com/search?q=commonmark</a>&amp;hl;</p>",
+          "actual": "<p>www.google.com/search?q=commonmark&amp;hl=en</p>\n<p>www.google.com/search?q=commonmark&amp;hl;</p>\n"
+        },
+        {
+          "gfmId": 628,
+          "md": "www.commonmark.org/he<lp",
+          "expected": "<p><a href=\"http://www.commonmark.org/he\">www.commonmark.org/he</a>&lt;lp</p>",
+          "actual": "<p>www.commonmark.org/he&lt;lp</p>\n"
+        },
+        {
+          "gfmId": 629,
+          "md": "http://commonmark.org\n\n(Visit https://encrypted.google.com/search?q=Markup+(business))",
+          "expected": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>",
+          "actual": "<p>http://commonmark.org</p>\n<p>(Visit https://encrypted.google.com/search?q=Markup+(business))</p>\n"
+        },
+        {
+          "gfmId": 630,
+          "md": "foo@bar.baz",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">foo@bar.baz</a></p>",
+          "actual": "<p>foo@bar.baz</p>\n"
+        },
+        {
+          "gfmId": 631,
+          "md": "hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.",
+          "expected": "<p>hello@mail+xyz.example isn't valid, but <a href=\"mailto:hello+xyz@mail.example\">hello+xyz@mail.example</a> is.</p>",
+          "actual": "<p>hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.</p>\n"
+        },
+        {
+          "gfmId": 632,
+          "md": "a.b-c_d@a.b\n\na.b-c_d@a.b.\n\na.b-c_d@a.b-\n\na.b-c_d@a.b_",
+          "expected": "<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a>.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>",
+          "actual": "<p>a.b-c_d@a.b</p>\n<p>a.b-c_d@a.b.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>\n"
+        },
+        {
+          "gfmId": 633,
+          "md": "mailto:foo@bar.baz\n\nmailto:a.b-c_d@a.b\n\nmailto:a.b-c_d@a.b.\n\nmailto:a.b-c_d@a.b/\n\nmailto:a.b-c_d@a.b-\n\nmailto:a.b-c_d@a.b_\n\nxmpp:foo@bar.baz\n\nxmpp:foo@bar.baz.",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">mailto:foo@bar.baz</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>.</p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p><a hr",
+          "actual": "<p>mailto:foo@bar.baz</p>\n<p>mailto:a.b-c_d@a.b</p>\n<p>mailto:a.b-c_d@a.b.</p>\n<p>mailto:a.b-c_d@a.b/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p>xmpp:foo@bar.baz</p>\n<p>xmpp:foo@bar.baz.</p>\n"
+        },
+        {
+          "gfmId": 634,
+          "md": "xmpp:foo@bar.baz/txt\n\nxmpp:foo@bar.baz/txt@bin\n\nxmpp:foo@bar.baz/txt@bin.com",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin\">xmpp:foo@bar.baz/txt@bin</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin.com\">xmpp:foo@bar.baz/txt@bin.com</a></p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt</p>\n<p>xmpp:foo@bar.baz/txt@bin</p>\n<p>xmpp:foo@bar.baz/txt@bin.com</p>\n"
+        },
+        {
+          "gfmId": 635,
+          "md": "xmpp:foo@bar.baz/txt/bin",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a>/bin</p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt/bin</p>\n"
+        },
+        {
+          "gfmId": 636,
+          "md": "<a><bab><c2c>",
+          "expected": "<p><a><bab><c2c></p>",
+          "actual": "<p><a><bab><c2c></p>\n"
+        },
+        {
+          "gfmId": 637,
+          "md": "<a/><b2/>",
+          "expected": "<p><a/><b2/></p>",
+          "actual": "<p><a/><b2/></p>\n"
+        },
+        {
+          "gfmId": 638,
+          "md": "<a  /><b2\ndata=\"foo\" >",
+          "expected": "<p><a  /><b2\ndata=\"foo\" ></p>",
+          "actual": "<p><a  /><b2\ndata=\"foo\" ></p>\n"
+        },
+        {
+          "gfmId": 639,
+          "md": "<a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 />",
+          "expected": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>",
+          "actual": "<p><a foo=\"bar\" bam = 'baz <em>\"</em>'\n_boolean zoop:33=zoop:33 /></p>\n"
+        },
+        {
+          "gfmId": 649,
+          "md": "foo <!-- not a comment -- two hyphens -->",
+          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
+          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n"
+        },
+        {
+          "gfmId": 650,
+          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
+          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>",
+          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n"
+        },
+        {
+          "gfmId": 654,
+          "md": "foo <a href=\"&ouml;\">",
+          "expected": "<p>foo <a href=\"&ouml;\"></p>",
+          "actual": "<p>foo <a href=\"&ouml;\"></p>\n"
+        },
+        {
+          "gfmId": 655,
+          "md": "foo <a href=\"\\*\">",
+          "expected": "<p>foo <a href=\"\\*\"></p>",
+          "actual": "<p>foo <a href=\"\\*\"></p>\n"
+        },
+        {
+          "gfmId": 657,
+          "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
+          "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
+          "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>\n"
+        },
+        {
+          "gfmId": 667,
+          "md": "<a href=\"foo  \nbar\">",
+          "expected": "<p><a href=\"foo  \nbar\"></p>",
+          "actual": "<p><a href=\"foo  \nbar\"></p>\n"
+        },
+        {
+          "gfmId": 668,
+          "md": "<a href=\"foo\\\nbar\">",
+          "expected": "<p><a href=\"foo\\\nbar\"></p>",
+          "actual": "<p><a href=\"foo\\\nbar\"></p>\n"
+        }
+      ]
+    },
+    "micromark": {
+      "label": "micromark",
+      "total": 677,
+      "exact": 646,
+      "dom": 646,
+      "text": 656,
+      "relaxed": 646,
+      "crashes": 0,
+      "exactRate": 0.9542097488921714,
+      "domRate": 0.9542097488921714,
+      "relaxedRate": 0.9542097488921714,
+      "textRate": 0.9689807976366323,
+      "avgSim": 0.9730827721063626,
+      "failures": [
+        {
+          "gfmId": 198,
+          "md": "| foo | bar |\n| --- | --- |\n| baz | bim |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>foo</th>\n<th>bar</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>baz</td>\n<td>bim</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| foo | bar |\n| --- | --- |\n| baz | bim |</p>"
+        },
+        {
+          "gfmId": 199,
+          "md": "| abc | defghi |\n:-: | -----------:\nbar | baz",
+          "expected": "<table>\n<thead>\n<tr>\n<th align=\"center\">abc</th>\n<th align=\"right\">defghi</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td align=\"center\">bar</td>\n<td align=\"right\">baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| abc | defghi |\n:-: | -----------:\nbar | baz</p>"
+        },
+        {
+          "gfmId": 200,
+          "md": "| f\\|oo  |\n| ------ |\n| b `\\|` az |\n| b **\\|** im |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>f|oo</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>b <code>|</code> az</td>\n</tr>\n<tr>\n<td>b <strong>|</strong> im</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| f|oo  |\n| ------ |\n| b <code>\\|</code> az |\n| b <strong>|</strong> im |</p>"
+        },
+        {
+          "gfmId": 201,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\n> bar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>\n<blockquote>\n<p>bar</p>\n</blockquote>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar | baz |</p>\n<blockquote>\n<p>bar</p>\n</blockquote>"
+        },
+        {
+          "gfmId": 202,
+          "md": "| abc | def |\n| --- | --- |\n| bar | baz |\nbar\n\nbar",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n</tbody>\n</table>\n<p>bar</p>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar | baz |\nbar</p>\n<p>bar</p>"
+        },
+        {
+          "gfmId": 204,
+          "md": "| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>bar</td>\n<td></td>\n</tr>\n<tr>\n<td>bar</td>\n<td>baz</td>\n</tr>\n</tbody>\n</table>",
+          "actual": "<p>| abc | def |\n| --- | --- |\n| bar |\n| bar | baz | boo |</p>"
+        },
+        {
+          "gfmId": 205,
+          "md": "| abc | def |\n| --- | --- |",
+          "expected": "<table>\n<thead>\n<tr>\n<th>abc</th>\n<th>def</th>\n</tr>\n</thead>\n</table>",
+          "actual": "<p>| abc | def |\n| --- | --- |</p>"
+        },
+        {
+          "gfmId": 279,
+          "md": "- [ ] foo\n- [x] bar",
+          "expected": "<ul>\n<li><input disabled=\"\" type=\"checkbox\"> foo</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> bar</li>\n</ul>",
+          "actual": "<ul>\n<li>[ ] foo</li>\n<li>[x] bar</li>\n</ul>"
+        },
+        {
+          "gfmId": 280,
+          "md": "- [x] foo\n  - [ ] bar\n  - [x] baz\n- [ ] bim",
+          "expected": "<ul>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> foo\n<ul>\n<li><input disabled=\"\" type=\"checkbox\"> bar</li>\n<li><input checked=\"\" disabled=\"\" type=\"checkbox\"> baz</li>\n</ul>\n</li>\n<li><input disabled=\"\" type=\"checkbox\"> bim</li>\n</ul>",
+          "actual": "<ul>\n<li>[x] foo\n<ul>\n<li>[ ] bar</li>\n<li>[x] baz</li>\n</ul>\n</li>\n<li>[ ] bim</li>\n</ul>"
+        },
+        {
+          "gfmId": 491,
+          "md": "~~Hi~~ Hello, ~there~ world!",
+          "expected": "<p><del>Hi</del> Hello, <del>there</del> world!</p>",
+          "actual": "<p>~~Hi~~ Hello, ~there~ world!</p>"
+        },
+        {
+          "gfmId": 509,
+          "md": "[link](foo\\)\\:)",
+          "expected": "<p><a href=\"foo):\">link</a></p>",
+          "actual": "<p><a href=\"\">link</a></p>"
+        },
+        {
+          "gfmId": 607,
+          "md": "<a+b+c:d>",
+          "expected": "<p><a href=\"a+b+c:d\">a+b+c:d</a></p>",
+          "actual": "<p><a href=\"\">a+b+c:d</a></p>"
+        },
+        {
+          "gfmId": 608,
+          "md": "<made-up-scheme://foo,bar>",
+          "expected": "<p><a href=\"made-up-scheme://foo,bar\">made-up-scheme://foo,bar</a></p>",
+          "actual": "<p><a href=\"\">made-up-scheme://foo,bar</a></p>"
+        },
+        {
+          "gfmId": 610,
+          "md": "<localhost:5001/foo>",
+          "expected": "<p><a href=\"localhost:5001/foo\">localhost:5001/foo</a></p>",
+          "actual": "<p><a href=\"\">localhost:5001/foo</a></p>"
+        },
+        {
+          "gfmId": 622,
+          "md": "www.commonmark.org",
+          "expected": "<p><a href=\"http://www.commonmark.org\">www.commonmark.org</a></p>",
+          "actual": "<p>www.commonmark.org</p>"
+        },
+        {
+          "gfmId": 623,
+          "md": "Visit www.commonmark.org/help for more information.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org/help\">www.commonmark.org/help</a> for more information.</p>",
+          "actual": "<p>Visit www.commonmark.org/help for more information.</p>"
+        },
+        {
+          "gfmId": 624,
+          "md": "Visit www.commonmark.org.\n\nVisit www.commonmark.org/a.b.",
+          "expected": "<p>Visit <a href=\"http://www.commonmark.org\">www.commonmark.org</a>.</p>\n<p>Visit <a href=\"http://www.commonmark.org/a.b\">www.commonmark.org/a.b</a>.</p>",
+          "actual": "<p>Visit www.commonmark.org.</p>\n<p>Visit www.commonmark.org/a.b.</p>"
+        },
+        {
+          "gfmId": 625,
+          "md": "www.google.com/search?q=Markup+(business)\n\nwww.google.com/search?q=Markup+(business)))\n\n(www.google.com/search?q=Markup+(business))\n\n(www.google.com/search?q=Markup+(business)",
+          "expected": "<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a></p>\n<p><a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.com/search?q=Markup+(business)</a>))</p>\n<p>(<a href=\"http://www.google.com/search?q=Markup+(business)\">www.google.",
+          "actual": "<p>www.google.com/search?q=Markup+(business)</p>\n<p>www.google.com/search?q=Markup+(business)))</p>\n<p>(www.google.com/search?q=Markup+(business))</p>\n<p>(www.google.com/search?q=Markup+(business)</p>"
+        },
+        {
+          "gfmId": 626,
+          "md": "www.google.com/search?q=(business))+ok",
+          "expected": "<p><a href=\"http://www.google.com/search?q=(business))+ok\">www.google.com/search?q=(business))+ok</a></p>",
+          "actual": "<p>www.google.com/search?q=(business))+ok</p>"
+        },
+        {
+          "gfmId": 627,
+          "md": "www.google.com/search?q=commonmark&hl=en\n\nwww.google.com/search?q=commonmark&hl;",
+          "expected": "<p><a href=\"http://www.google.com/search?q=commonmark&amp;hl=en\">www.google.com/search?q=commonmark&amp;hl=en</a></p>\n<p><a href=\"http://www.google.com/search?q=commonmark\">www.google.com/search?q=commonmark</a>&amp;hl;</p>",
+          "actual": "<p>www.google.com/search?q=commonmark&amp;hl=en</p>\n<p>www.google.com/search?q=commonmark&amp;hl;</p>"
+        },
+        {
+          "gfmId": 628,
+          "md": "www.commonmark.org/he<lp",
+          "expected": "<p><a href=\"http://www.commonmark.org/he\">www.commonmark.org/he</a>&lt;lp</p>",
+          "actual": "<p>www.commonmark.org/he&lt;lp</p>"
+        },
+        {
+          "gfmId": 629,
+          "md": "http://commonmark.org\n\n(Visit https://encrypted.google.com/search?q=Markup+(business))",
+          "expected": "<p><a href=\"http://commonmark.org\">http://commonmark.org</a></p>\n<p>(Visit <a href=\"https://encrypted.google.com/search?q=Markup+(business)\">https://encrypted.google.com/search?q=Markup+(business)</a>)</p>",
+          "actual": "<p>http://commonmark.org</p>\n<p>(Visit https://encrypted.google.com/search?q=Markup+(business))</p>"
+        },
+        {
+          "gfmId": 630,
+          "md": "foo@bar.baz",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">foo@bar.baz</a></p>",
+          "actual": "<p>foo@bar.baz</p>"
+        },
+        {
+          "gfmId": 631,
+          "md": "hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.",
+          "expected": "<p>hello@mail+xyz.example isn't valid, but <a href=\"mailto:hello+xyz@mail.example\">hello+xyz@mail.example</a> is.</p>",
+          "actual": "<p>hello@mail+xyz.example isn't valid, but hello+xyz@mail.example is.</p>"
+        },
+        {
+          "gfmId": 632,
+          "md": "a.b-c_d@a.b\n\na.b-c_d@a.b.\n\na.b-c_d@a.b-\n\na.b-c_d@a.b_",
+          "expected": "<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">a.b-c_d@a.b</a>.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>",
+          "actual": "<p>a.b-c_d@a.b</p>\n<p>a.b-c_d@a.b.</p>\n<p>a.b-c_d@a.b-</p>\n<p>a.b-c_d@a.b_</p>"
+        },
+        {
+          "gfmId": 633,
+          "md": "mailto:foo@bar.baz\n\nmailto:a.b-c_d@a.b\n\nmailto:a.b-c_d@a.b.\n\nmailto:a.b-c_d@a.b/\n\nmailto:a.b-c_d@a.b-\n\nmailto:a.b-c_d@a.b_\n\nxmpp:foo@bar.baz\n\nxmpp:foo@bar.baz.",
+          "expected": "<p><a href=\"mailto:foo@bar.baz\">mailto:foo@bar.baz</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a></p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>.</p>\n<p><a href=\"mailto:a.b-c_d@a.b\">mailto:a.b-c_d@a.b</a>/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p><a hr",
+          "actual": "<p>mailto:foo@bar.baz</p>\n<p>mailto:a.b-c_d@a.b</p>\n<p>mailto:a.b-c_d@a.b.</p>\n<p>mailto:a.b-c_d@a.b/</p>\n<p>mailto:a.b-c_d@a.b-</p>\n<p>mailto:a.b-c_d@a.b_</p>\n<p>xmpp:foo@bar.baz</p>\n<p>xmpp:foo@bar.baz.</p>"
+        },
+        {
+          "gfmId": 634,
+          "md": "xmpp:foo@bar.baz/txt\n\nxmpp:foo@bar.baz/txt@bin\n\nxmpp:foo@bar.baz/txt@bin.com",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin\">xmpp:foo@bar.baz/txt@bin</a></p>\n<p><a href=\"xmpp:foo@bar.baz/txt@bin.com\">xmpp:foo@bar.baz/txt@bin.com</a></p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt</p>\n<p>xmpp:foo@bar.baz/txt@bin</p>\n<p>xmpp:foo@bar.baz/txt@bin.com</p>"
+        },
+        {
+          "gfmId": 635,
+          "md": "xmpp:foo@bar.baz/txt/bin",
+          "expected": "<p><a href=\"xmpp:foo@bar.baz/txt\">xmpp:foo@bar.baz/txt</a>/bin</p>",
+          "actual": "<p>xmpp:foo@bar.baz/txt/bin</p>"
+        },
+        {
+          "gfmId": 649,
+          "md": "foo <!-- not a comment -- two hyphens -->",
+          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>",
+          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>"
+        },
+        {
+          "gfmId": 650,
+          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
+          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>",
+          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>"
+        },
+        {
+          "gfmId": 657,
+          "md": "<strong> <title> <style> <em>\n\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>",
+          "expected": "<p><strong> &lt;title> &lt;style> <em></p>\n<blockquote>\n  &lt;xmp> is disallowed.  &lt;XMP> is also disallowed.\n</blockquote>",
+          "actual": "<p><strong> <title> <style> <em></p>\n<blockquote>\n  <xmp> is disallowed.  <XMP> is also disallowed.\n</blockquote>"
+        }
+      ]
+    },
+    "showdown": {
+      "label": "showdown",
+      "total": 677,
+      "exact": 218,
+      "dom": 356,
+      "text": 472,
+      "relaxed": 400,
+      "crashes": 0,
+      "exactRate": 0.32200886262924666,
+      "domRate": 0.5258493353028065,
+      "relaxedRate": 0.5908419497784343,
+      "textRate": 0.6971935007385525,
+      "avgSim": 0.7470181765308225,
+      "failures": [
+        {
+          "gfmId": 7,
+          "md": "-\t\tfoo",
+          "expected": "<ul>\n<li>\n<pre><code>  foo\n</code></pre>\n</li>\n</ul>",
+          "actual": "<ul>\n<li>foo</li>\n</ul>"
+        },
+        {
+          "gfmId": 11,
+          "md": "*\t*\t*\t",
+          "expected": "<hr />",
+          "actual": "<ul>\n<li>*   *   </li>\n</ul>"
+        },
+        {
+          "gfmId": 13,
+          "md": "***\n---\n___",
+          "expected": "<hr />\n<hr />\n<hr />",
+          "actual": "<h2 id=\"\">***</h2>\n<hr />"
+        },
+        {
+          "gfmId": 22,
+          "md": " **  * ** * ** * **",
+          "expected": "<hr />",
+          "actual": "<p>**  * ** * ** * **</p>"
+        },
+        {
+          "gfmId": 23,
+          "md": "-     -      -      -",
+          "expected": "<hr />",
+          "actual": "<ul>\n<li>-      -      -</li>\n</ul>"
+        },
+        {
+          "gfmId": 31,
+          "md": "- Foo\n- * * *",
+          "expected": "<ul>\n<li>Foo</li>\n<li>\n<hr />\n</li>\n</ul>",
+          "actual": "<ul>\n<li>Foo</li>\n<li>* * *</li>\n</ul>"
+        },
+        {
+          "gfmId": 38,
+          "md": " ### foo\n  ## foo\n   # foo",
+          "expected": "<h3>foo</h3>\n<h2>foo</h2>\n<h1>foo</h1>",
+          "actual": "<p>### foo<br />\n  ## foo<br />\n   # foo</p>"
+        },
+        {
+          "gfmId": 41,
+          "md": "## foo ##\n  ###   bar    ###",
+          "expected": "<h2>foo</h2>\n<h3>bar</h3>",
+          "actual": "<h2 id=\"foo\">foo</h2>\n<p>###   bar    ###</p>"
+        },
+        {
+          "gfmId": 43,
+          "md": "### foo ###     ",
+          "expected": "<h3>foo</h3>",
+          "actual": "<h3 id=\"foo-\">foo ###</h3>"
+        },
+        {
+          "gfmId": 45,
+          "md": "# foo#",
+          "expected": "<h1>foo#</h1>",
+          "actual": "<h1 id=\"foo\">foo</h1>"
+        },
+        {
+          "gfmId": 46,
+          "md": "### foo \\###\n## foo #\\##\n# foo \\#",
+          "expected": "<h3>foo ###</h3>\n<h2>foo ###</h2>\n<h1>foo #</h1>",
+          "actual": "<h3 id=\"foo-\">foo \\</h3>\n<h2 id=\"foo--1\">foo #\\</h2>\n<h1 id=\"foo--2\">foo \\</h1>"
+        },
+        {
+          "gfmId": 49,
+          "md": "## \n#\n### ###",
+          "expected": "<h2></h2>\n<h1></h1>\n<h3></h3>",
+          "actual": "<p>## <br />\n#</p>\n<h3 id=\"\">#</h3>"
+        },
+        {
+          "gfmId": 51,
+          "md": "Foo *bar\nbaz*\n====",
+          "expected": "<h1>Foo <em>bar\nbaz</em></h1>",
+          "actual": "<p>Foo *bar</p>\n<h1 id=\"baz\">baz*</h1>"
+        },
+        {
+          "gfmId": 52,
+          "md": "  Foo *bar\nbaz*\t\n====",
+          "expected": "<h1>Foo <em>bar\nbaz</em></h1>",
+          "actual": "<p>Foo *bar</p>\n<h1 id=\"baz----\">baz*    </h1>"
+        },
+        {
+          "gfmId": 54,
+          "md": "   Foo\n---\n\n  Foo\n-----\n\n  Foo\n  ===",
+          "expected": "<h2>Foo</h2>\n<h2>Foo</h2>\n<h1>Foo</h1>",
+          "actual": "<h2 id=\"---foo\">   Foo</h2>\n<h2 id=\"--foo\">  Foo</h2>\n<p>Foo<br />\n  ===</p>"
+        },
+        {
+          "gfmId": 55,
+          "md": "    Foo\n    ---\n\n    Foo\n---",
+          "expected": "<pre><code>Foo\n---\n\nFoo\n</code></pre>\n<hr />",
+          "actual": "<pre><code>Foo\n---</code></pre>\n<h2 id=\"----foo\">    Foo</h2>"
+        },
+        {
+          "gfmId": 56,
+          "md": "Foo\n   ----      ",
+          "expected": "<h2>Foo</h2>",
+          "actual": "<p>Foo</p>\n<hr />"
+        },
+        {
+          "gfmId": 62,
+          "md": "> Foo\n---",
+          "expected": "<blockquote>\n<p>Foo</p>\n</blockquote>\n<hr />",
+          "actual": "<blockquote>\n  <h2 id=\"foo\">Foo</h2>\n</blockquote>"
+        },
+        {
+          "gfmId": 63,
+          "md": "> foo\nbar\n===",
+          "expected": "<blockquote>\n<p>foo\nbar\n===</p>\n</blockquote>",
+          "actual": "<blockquote>\n  <p>foo</p>\n  <h1 id=\"bar\">bar</h1>\n</blockquote>"
+        },
+        {
+          "gfmId": 64,
+          "md": "- Foo\n---",
+          "expected": "<ul>\n<li>Foo</li>\n</ul>\n<hr />",
+          "actual": "<h2 id=\"--foo\">- Foo</h2>"
+        },
+        {
+          "gfmId": 65,
+          "md": "Foo\nBar\n---",
+          "expected": "<h2>Foo\nBar</h2>",
+          "actual": "<p>Foo</p>\n<h2 id=\"bar\">Bar</h2>"
+        },
+        {
+          "gfmId": 68,
+          "md": "---\n---",
+          "expected": "<hr />\n<hr />",
+          "actual": "<h2 id=\"---\">---</h2>"
+        },
+        {
+          "gfmId": 69,
+          "md": "- foo\n-----",
+          "expected": "<ul>\n<li>foo</li>\n</ul>\n<hr />",
+          "actual": "<h2 id=\"--foo\">- foo</h2>"
+        },
+        {
+          "gfmId": 70,
+          "md": "    foo\n---",
+          "expected": "<pre><code>foo\n</code></pre>\n<hr />",
+          "actual": "<h2 id=\"----foo\">    foo</h2>"
+        },
+        {
+          "gfmId": 71,
+          "md": "> foo\n-----",
+          "expected": "<blockquote>\n<p>foo</p>\n</blockquote>\n<hr />",
+          "actual": "<blockquote>\n  <h2 id=\"foo\">foo</h2>\n</blockquote>"
+        },
+        {
+          "gfmId": 85,
+          "md": "# Heading\n    foo\nHeading\n------\n    foo\n----",
+          "expected": "<h1>Heading</h1>\n<pre><code>foo\n</code></pre>\n<h2>Heading</h2>\n<pre><code>foo\n</code></pre>\n<hr />",
+          "actual": "<h1 id=\"heading-1\">Heading</h1>\n<pre><code>foo</code></pre>\n<h2 id=\"heading\">Heading</h2>\n<h2 id=\"----foo\">    foo</h2>"
+        },
+        {
+          "gfmId": 94,
+          "md": "````\naaa\n```\n``````",
+          "expected": "<pre><code>aaa\n```\n</code></pre>",
+          "actual": "<pre><code>aaa\n```</code></pre>\n<p>``</p>"
+        },
+        {
+          "gfmId": 96,
+          "md": "```",
+          "expected": "<pre><code></code></pre>",
+          "actual": "<p>```</p>"
+        },
+        {
+          "gfmId": 97,
+          "md": "`````\n\n```\naaa",
+          "expected": "<pre><code>\n```\naaa\n</code></pre>",
+          "actual": "<p>`````</p>\n<p>```<br />\naaa</p>"
+        },
+        {
+          "gfmId": 98,
+          "md": "> ```\n> aaa\n\nbbb",
+          "expected": "<blockquote>\n<pre><code>aaa\n</code></pre>\n</blockquote>\n<p>bbb</p>",
+          "actual": "<blockquote>\n  <p>```<br />\n  aaa</p>\n</blockquote>\n<p>bbb</p>"
+        },
+        {
+          "gfmId": 100,
+          "md": "```\n```",
+          "expected": "<pre><code></code></pre>",
+          "actual": "<p><code>\n</code></p>"
+        },
+        {
+          "gfmId": 107,
+          "md": "```\naaa\n    ```",
+          "expected": "<pre><code>aaa\n    ```\n</code></pre>",
+          "actual": "<p><code>\naaa\n</code></p>"
+        },
+        {
+          "gfmId": 109,
+          "md": "~~~~~~\naaa\n~~~ ~~",
+          "expected": "<pre><code>aaa\n~~~ ~~\n</code></pre>",
+          "actual": "<p><del>~</del>~<br />\naaa<br />\n<del>~ </del></p>"
+        },
+        {
+          "gfmId": 113,
+          "md": "~~~~    ruby startline=3 $%@#$\ndef foo(x)\n  return 3\nend\n~~~~~~~",
+          "expected": "<pre><code class=\"language-ruby\">def foo(x)\n  return 3\nend\n</code></pre>",
+          "actual": "<p><del>~~    ruby startline=3 $%@#$\ndef foo(x)\n  return 3\nend\n</del><del>~</del></p>"
+        },
+        {
+          "gfmId": 114,
+          "md": "````;\n````",
+          "expected": "<pre><code class=\"language-;\"></code></pre>",
+          "actual": "<p><code>;\n</code></p>"
+        },
+        {
+          "gfmId": 116,
+          "md": "~~~ aa ``` ~~~\nfoo\n~~~",
+          "expected": "<pre><code class=\"language-aa\">foo\n</code></pre>",
+          "actual": "<p><del>~ aa ``` </del>~<br />\nfoo<br />\n~~~</p>"
+        },
+        {
+          "gfmId": 118,
+          "md": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>",
+          "expected": "<table><tr><td>\n<pre>\n**Hello**,\n<p><em>world</em>.\n</pre></p>\n</td></tr></table>",
+          "actual": "<table><tr><td>\n<pre>\n**Hello**,\n\n_world_.\n</pre>\n</td></tr></table>"
+        },
+        {
+          "gfmId": 120,
+          "md": " <div>\n  *hello*\n         <foo><a>",
+          "expected": " <div>\n  *hello*\n         <foo><a>",
+          "actual": "<p><div><br />\n  <em>hello</em><br />\n         <foo><a></p>"
+        },
+        {
+          "gfmId": 121,
+          "md": "</div>\n*foo*",
+          "expected": "</div>\n*foo*",
+          "actual": "<p></div><br />\n<em>foo</em></p>"
+        },
+        {
+          "gfmId": 122,
+          "md": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>",
+          "expected": "<DIV CLASS=\"foo\">\n<p><em>Markdown</em></p>\n</DIV>",
+          "actual": "<DIV CLASS=\"foo\">\n\n*Markdown*\n\n</DIV>"
+        },
+        {
+          "gfmId": 125,
+          "md": "<div>\n*foo*\n\n*bar*",
+          "expected": "<div>\n*foo*\n<p><em>bar</em></p>",
+          "actual": "<p><div><br />\n<em>foo</em></p>\n<p><em>bar</em></p>"
+        },
+        {
+          "gfmId": 126,
+          "md": "<div id=\"foo\"\n*hi*",
+          "expected": "<div id=\"foo\"\n*hi*",
+          "actual": "<p>&lt;div id=\"foo\"<br />\n<em>hi</em></p>"
+        },
+        {
+          "gfmId": 127,
+          "md": "<div class\nfoo",
+          "expected": "<div class\nfoo",
+          "actual": "<p>&lt;div class<br />\nfoo</p>"
+        },
+        {
+          "gfmId": 128,
+          "md": "<div *???-&&&-<---\n*foo*",
+          "expected": "<div *???-&&&-<---\n*foo*",
+          "actual": "<p>&lt;div *???-&amp;&amp;&amp;-&lt;---<br />\n*foo*</p>"
+        },
+        {
+          "gfmId": 131,
+          "md": "<div></div>\n``` c\nint x = 33;\n```",
+          "expected": "<div></div>\n``` c\nint x = 33;\n```",
+          "actual": "<div></div>\n<pre><code class=\"c language-c\">int x = 33;</code></pre>"
+        },
+        {
+          "gfmId": 132,
+          "md": "<a href=\"foo\">\n*bar*\n</a>",
+          "expected": "<a href=\"foo\">\n*bar*\n</a>",
+          "actual": "<p><a href=\"foo\">\n<em>bar</em>\n</a></p>"
+        },
+        {
+          "gfmId": 133,
+          "md": "<Warning>\n*bar*\n</Warning>",
+          "expected": "<Warning>\n*bar*\n</Warning>",
+          "actual": "<p><Warning>\n<em>bar</em>\n</Warning></p>"
+        },
+        {
+          "gfmId": 134,
+          "md": "<i class=\"foo\">\n*bar*\n</i>",
+          "expected": "<i class=\"foo\">\n*bar*\n</i>",
+          "actual": "<p><i class=\"foo\">\n<em>bar</em>\n</i></p>"
+        },
+        {
+          "gfmId": 135,
+          "md": "</ins>\n*bar*",
+          "expected": "</ins>\n*bar*",
+          "actual": "<p></ins><br />\n<em>bar</em></p>"
+        },
+        {
+          "gfmId": 136,
+          "md": "<del>\n*foo*\n</del>",
+          "expected": "<del>\n*foo*\n</del>",
+          "actual": "<p><del>\n<em>foo</em>\n</del></p>"
+        }
+      ]
+    }
+  }
+}

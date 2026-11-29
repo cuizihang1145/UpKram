@@ -1,0 +1,28 @@
+=== renderMarkdown @175629 ===
+function renderMarkdown(md,userConfig){if(!md)return'';md=String(md).replace(/\r\n?/g,'\n');md=md.replace(/^---\n[\s\S]*?\n---\n/,'');const ctx=createContext(userConfig);preScanRefLinks(md,ctx);const ast=parseBlocks(md,ctx);ctx.config=Object.assign({},DEFAULT_CONFIG);ctx.i18n=__resolveI18n(userConfig&&userConfig.lang,userConfig&&userConfig.i18n);ctx.langKey=__normLang(userConfig&&userConfig.lang)||'zh-CN';if(userConfig){for(const ck in userConfig){if(ck!=='locked'&&ck!=='env')ctx.config[ck.toLowerCase()]=userConfig[ck];}}let html=renderNode(ast,ctx);if(ctx.footnoteCount>0){const __fnN=ctx.footnoteCount;let fh='<div class="footnotes">';for(let i=1;i<=__fnN;i++){const def=ctx.footnoteDefs[i];i
+=== validate @194590 ===
+function validate(markdown,userConfig){if(!markdown)return[];let md=String(markdown).replace(/\r\n?/g,'\n');md=md.replace(/^---\n[\s\S]*?\n---\n/,'');const ctx=createContext(userConfig);try{preScanRefLinks(md,ctx);const __ast=parseBlocks(md,ctx);try{renderNode(__ast,ctx)}catch(__e){}}catch(e){return[{type:'parse-error',message:e.message}]}const __w=ctx.__warnings||[];const __seen={};return __w.filter(function(w){const k=w.type+'|'+(w.key||w.kind||w.value||w.container||'');if(__seen[k])return fal
+=== mdPlain @194119 ===
+function mdPlain(md){if(!md)return'';if(md===__mdPlainKey)return __mdPlainVal;const ctx=createContext();preScanRefLinks(md,ctx);const ast=parseBlocks(md,ctx);const buf=[];collectText(ast,buf,ctx);__mdPlainKey=md;__mdPlainVal=buf.join('\n\n').replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();re
+=== meta branch @81462 ===
+OPEN.test(line)){const cType=m[1].toLowerCase();const cMod=m[2]||'';const cPlus=cMod.indexOf('+')>=0;const cSilent=cMod.indexOf('~')>=0;const cTitle=m[3].trim();const cRes=scanContainer(lines,i+1,cType,false);endAll();const __savedIC=ctx.inContainer;ctx.inContainer=true;const __cn=buildContainer(cType,cPlus,cTitle,cRes.body,ctx,cMod);ctx.inContainer=__savedIC;if(__cn.type==='cfg'){const __c=__cn.config;applyArticleConfig(ctx,__c);nodes.push(__cn);i=cRes.next;continue}if(cRes.closed===false&&!cSilent){__cn.unclosed=true;if(!ctx.__warnings)ctx.__
+=== image renderer @146919 ===
+renderNodes(node.children,ctx)+extIcon+'</a>'},image(node){var isInline=!!(node.width||node.height);var st=imageStyle(node);var flipStyle='';if(node.flip)flipStyle=node.flip==='x'?'transform:scaleX(-1);':node.flip==='y'?'transform:scaleY(-1);':'transform:scale(-1,-1);';if(isInline){if(st){st=st.repl
+=== bang rules @66708 ===
+nline(label,ctx,true)}}}],'<':[INLINE_RULES[1],INLINE_RULES[2],INLINE_RULES[3]],'!':[INLINE_RULES[4],INLINE_RULES[5],INLINE_RULES[6],INLINE_RULES[7]],'`':[INLINE_RULES[66],INLINE_RULES[8]],':':[INLINE_RULES[9]],'$':[INLINE_RULES[10]],'*':[I
+=== em triple @-1 ===
+MISSING
+=== parseInline head @68385 ===
+function parseInline(text,ctx,noAbbr){let __emSaves=null;const nodes=[];let buf='';let i=0;const len=text.length;let __lastGt=-2,__validStarClose=null,__validStarCloseIdx=0;if(len>
+=== parseInline tail @70855 ===
+
+=== flushPara @73333 ===
+const flushPara=()=>{if(!para.length)return;const children=[];let __ph=false;for(let k=0;k<para.length;k++){if(k>0){if(__ph||ctx.config.breaks)children.push({type:'break'});else children.push({type:'text',value:' '})}let __p=para[k];__ph=false;if(k<para.length-1&&__p.charCodeAt(__p.length-1)===92){__ph=true;__p=__p.slice(0,-1)}else if(k<para.length-1&&__p.length>=2&&__p.charCodeAt(__p.length-1)===32&&__p.charCodeAt(__p.length-2)===32){__ph=true;__p=__p.replace(/ +$/,'')}__p=__p.replace(/^[ \t]+/,'');const inl=parseInline(__p,ctx);for(const n of inl)children.push(n)}if(ctx.config.autocollage&&children.length>0){let __ok=true;const __imgs=[];for(let __i=0;__i<children.length;__i++){const __ch=
+=== fence @80525 ===
+Re(fenceChar)+'{'+fenceLen+',}[ \t]*$');let j=i+1;while(j<lines.length&&!closeRe.test(lines[j]))j++;if(j<lines.length){endAll();const __rawCode=lines.slice(i+1,j).join('\n').replace(/^\n+|\n+$/g,'');c
+=== rmk @82778 ===
+if(__rmk){if(__rmk[1]==='*'||ctx.refLinks[normalizeRefLabel(__rmk[2].replace(/\\(.)/g,'$1'))]){endAll();i++;continue}}if(line.charCodeAt(0)===62){endAll();const quoted=[];quoted.push(line.replace(/^>[ \t]?/,''));i++;while(i<lines.length){const ql=lines[i];if(q
+=== ref nm @-1 ===
+MISSING
+=== ref url @-1 ===
+MISSING

@@ -1,0 +1,41 @@
+=== Extreme input robustness ===
+  空输入                      UpKram:0ms  markdown-it:1ms  marked:1ms  commonmark:1ms  micromark:2ms  showdown:0ms
+  单字符                      UpKram:2ms  markdown-it:2ms  marked:15ms  commonmark:1ms  micromark:2ms  showdown:8ms
+  10 万字符单行                 UpKram:7ms  markdown-it:6ms  marked:7ms  commonmark:1ms  micromark:18ms  showdown:12ms
+  1 万段落混合文档 (~400KB)       UpKram:283ms  markdown-it:392ms  marked:263ms  commonmark:191ms  micromark:1451ms  showdown:TIMEOUT
+  200 层嵌套引用                UpKram:5ms  markdown-it:2ms  marked:17ms  commonmark:2ms  micromark:6ms  showdown:634ms
+  200 层嵌套列表                UpKram:32ms  markdown-it:7ms  marked:87ms  commonmark:23ms  micromark:215ms  showdown:40ms
+  500 个代码块                 UpKram:9ms  markdown-it:4ms  marked:3ms  commonmark:4ms  micromark:39ms  showdown:8ms
+  5000 个内联链接               UpKram:46ms  markdown-it:69ms  marked:37ms  commonmark:29ms  micromark:254ms  showdown:1018ms
+  1000 行 × 20 列表格          UpKram:55ms  markdown-it:82ms  marked:47ms  commonmark:4ms  micromark:36ms  showdown:121ms
+  5000 个未闭合强调符             UpKram:36ms  markdown-it:60ms  marked:33ms  commonmark:9ms  micromark:50ms  showdown:291ms
+  5000 个未闭合左方括号            UpKram:437ms  markdown-it:102ms  marked:48ms  commonmark:22ms  micromark:124ms  showdown:167ms
+  Unicode / Emoji / RTL 混合 UpKram:22ms  markdown-it:25ms  marked:99ms  commonmark:13ms  micromark:29ms  showdown:32ms
+  XSS 注入样本                 UpKram:16ms  markdown-it:21ms  marked:68ms  commonmark:15ms  micromark:27ms  showdown:38ms
+=== Determinism (same input rendered twice) ===
+  UpKram           true
+  markdown-it      true
+  marked           true
+  commonmark       true
+  micromark        true
+  showdown         true
+=== Speed benchmark ===
+  小型文档 (1.5KB)         UpKram           2.20 ms/doc, 454.0 docs/s, heap +3.5MB
+  小型文档 (1.5KB)         markdown-it      2.81 ms/doc, 356.3 docs/s, heap +1.8MB
+  小型文档 (1.5KB)         marked           1.65 ms/doc, 607.2 docs/s, heap +0.2MB
+  小型文档 (1.5KB)         commonmark       1.02 ms/doc, 983.7 docs/s, heap +3.4MB
+  小型文档 (1.5KB)         micromark        8.07 ms/doc, 123.9 docs/s, heap +9.5MB
+  小型文档 (1.5KB)         showdown         2.94 ms/doc, 340.4 docs/s, heap +2.7MB
+  中型文档 (~40KB)         UpKram           108.93 ms/doc, 9.2 docs/s, heap +32.5MB
+  中型文档 (~40KB)         markdown-it      23.91 ms/doc, 41.8 docs/s, heap +53.5MB
+  中型文档 (~40KB)         marked           13.66 ms/doc, 73.2 docs/s, heap +37.0MB
+  中型文档 (~40KB)         commonmark       6.98 ms/doc, 143.3 docs/s, heap +7.8MB
+  中型文档 (~40KB)         micromark        107.73 ms/doc, 9.3 docs/s, heap +26.4MB
+  中型文档 (~40KB)         showdown         586.43 ms/doc, 1.7 docs/s, heap +1.6MB
+  大型文档 (~400KB)        UpKram           142.55 ms/doc, 7.0 docs/s, heap +3.6MB
+  大型文档 (~400KB)        markdown-it      143.23 ms/doc, 7.0 docs/s, heap +32.9MB
+  大型文档 (~400KB)        marked           104.67 ms/doc, 9.6 docs/s, heap +2.8MB
+  大型文档 (~400KB)        commonmark       87.08 ms/doc, 11.5 docs/s, heap +52.1MB
+  大型文档 (~400KB)        micromark        6378.86 ms/doc, 0.2 docs/s, heap +70.2MB
+  大型文档 (~400KB)        showdown         49755.60 ms/doc, 0.0 docs/s, heap +32.5MB
+Saved C:\Users\lenovo\WorkBuddy\2026-11-28-18-00-36\UpKram\bench\results\extreme.json

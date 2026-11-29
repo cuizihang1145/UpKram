@@ -117,7 +117,11 @@ const { renderMarkdown, validate } = require('./upkram-ni.js');
 
 1. 复制文件到项目（最稳）。
 2. `git submodule add https://github.com/cuizihang1145/UpKram.git vendor/upkram`。
+<<<<<<< HEAD
 3. jsDelivr 的 GitHub 直链：`https://cdn.jsdelivr.net/gh/cuizihang1145/UpKram@main/upkram-all.js`。仓库是公开的，直链可直接用；国内网络访问 jsDelivr 可能不稳，生产环境建议走方式 1 或 2。
+=======
+3. jsDelivr 的 GitHub 直链：`https://cdn.jsdelivr.net/gh/cuizihang1145/UpKram@v1.0.0/upkram-all.js`。仓库是公开的，直链可直接用；`@v1.0.0` 锁定在发行版快照上，不会随日常提交变化。国内网络访问 jsDelivr 可能不稳，生产环境建议走方式 1 或 2。
+>>>>>>> f6c3848 (Release v1.0.0: 完整文档、配图、基准测试与解析器修复)
 
 ### 可选依赖
 

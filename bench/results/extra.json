@@ -1,0 +1,358 @@
+{
+  "generatedAt": "2026-11-29T01:28:39.452Z",
+  "features": [
+    {
+      "key": "GFM 表格",
+      "md": "| a | b |\n|---|---|\n| 1 | 2 |"
+    },
+    {
+      "key": "任务列表",
+      "md": "- [x] 完成\n- [ ] 待办"
+    },
+    {
+      "key": "删除线",
+      "md": "~~deleted~~"
+    },
+    {
+      "key": "自动链接",
+      "md": "访问 https://example.com 看看"
+    },
+    {
+      "key": "脚注",
+      "md": "正文[^1]\n\n[^1]: 注释内容"
+    },
+    {
+      "key": "数学公式",
+      "md": "公式 $x^2$ 与 $$y=1$$"
+    },
+    {
+      "key": "高亮标记",
+      "md": "==重点=="
+    },
+    {
+      "key": "提示容器",
+      "md": ":::warning\n注意安全\n:::"
+    },
+    {
+      "key": "目录 TOC",
+      "md": "[TOC]\n\n# 一\n\n# 二"
+    },
+    {
+      "key": "代码块语言类",
+      "md": "```js\nlet a=1;\n```"
+    },
+    {
+      "key": "原始 HTML 保留",
+      "md": "<div class=\"raw\">hello</div>"
+    },
+    {
+      "key": "标题锚点 id",
+      "md": "# 标题"
+    },
+    {
+      "key": "表情符号 :smile:",
+      "md": ":smile:"
+    }
+  ],
+  "safety": [
+    {
+      "key": "内联 script 过滤",
+      "md": "<script>alert(1)</script>"
+    },
+    {
+      "key": "事件处理器过滤",
+      "md": "<img src=x onerror=alert(1)>"
+    },
+    {
+      "key": "javascript: 链接过滤",
+      "md": "[click](javascript:alert(1))"
+    },
+    {
+      "key": "data: 图片过滤",
+      "md": "![x](data:text/html;base64,PHNjcmlwdD4=)"
+    }
+  ],
+  "featureMatrix": {
+    "UpKram": {
+      "GFM 表格": true,
+      "任务列表": true,
+      "删除线": true,
+      "自动链接": true,
+      "脚注": true,
+      "数学公式": true,
+      "高亮标记": true,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": true,
+      "表情符号 :smile:": true
+    },
+    "markdown-it": {
+      "GFM 表格": true,
+      "任务列表": false,
+      "删除线": true,
+      "自动链接": false,
+      "脚注": false,
+      "数学公式": false,
+      "高亮标记": false,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": false,
+      "表情符号 :smile:": true
+    },
+    "marked": {
+      "GFM 表格": true,
+      "任务列表": true,
+      "删除线": true,
+      "自动链接": true,
+      "脚注": false,
+      "数学公式": false,
+      "高亮标记": false,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": false,
+      "表情符号 :smile:": true
+    },
+    "commonmark": {
+      "GFM 表格": false,
+      "任务列表": false,
+      "删除线": false,
+      "自动链接": false,
+      "脚注": false,
+      "数学公式": false,
+      "高亮标记": false,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": false,
+      "表情符号 :smile:": true
+    },
+    "micromark": {
+      "GFM 表格": false,
+      "任务列表": false,
+      "删除线": false,
+      "自动链接": false,
+      "脚注": false,
+      "数学公式": false,
+      "高亮标记": false,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": false,
+      "表情符号 :smile:": true
+    },
+    "showdown": {
+      "GFM 表格": true,
+      "任务列表": true,
+      "删除线": true,
+      "自动链接": true,
+      "脚注": false,
+      "数学公式": false,
+      "高亮标记": false,
+      "提示容器": true,
+      "目录 TOC": true,
+      "代码块语言类": true,
+      "原始 HTML 保留": true,
+      "标题锚点 id": true,
+      "表情符号 :smile:": true
+    }
+  },
+  "safetyMatrix": {
+    "UpKram": {
+      "内联 script 过滤": true,
+      "事件处理器过滤": true,
+      "javascript: 链接过滤": true,
+      "data: 图片过滤": true
+    },
+    "markdown-it": {
+      "内联 script 过滤": true,
+      "事件处理器过滤": true,
+      "javascript: 链接过滤": true,
+      "data: 图片过滤": true
+    },
+    "marked": {
+      "内联 script 过滤": false,
+      "事件处理器过滤": false,
+      "javascript: 链接过滤": false,
+      "data: 图片过滤": false
+    },
+    "commonmark": {
+      "内联 script 过滤": true,
+      "事件处理器过滤": true,
+      "javascript: 链接过滤": true,
+      "data: 图片过滤": true
+    },
+    "micromark": {
+      "内联 script 过滤": true,
+      "事件处理器过滤": true,
+      "javascript: 链接过滤": true,
+      "data: 图片过滤": true
+    },
+    "showdown": {
+      "内联 script 过滤": false,
+      "事件处理器过滤": false,
+      "javascript: 链接过滤": false,
+      "data: 图片过滤": false
+    }
+  },
+  "safeConfig": {
+    "UpKram": "{html:false}（关闭原始 HTML），仍存在 data:text/html 图片漏洞",
+    "markdown-it": "html:false（关闭原始 HTML）",
+    "marked": "默认配置；marked 已移除内建 sanitize，需外部消毒器",
+    "commonmark": "HtmlRenderer({safe:true})，过滤危险标签与协议",
+    "micromark": "默认 allowDangerousHtml:false，原始 HTML 转义为文本",
+    "showdown": "默认配置；无内建 HTML 消毒"
+  },
+  "sizes": {
+    "UpKram": {
+      "installedKB": 747.1,
+      "deps": 0,
+      "note": "all.js + ni.js + css（三文件合计）"
+    },
+    "markdown-it": {
+      "installedKB": 2376.4,
+      "deps": 6
+    },
+    "marked": {
+      "installedKB": 605.5,
+      "deps": 0
+    },
+    "commonmark": {
+      "installedKB": 657.3,
+      "deps": 3
+    },
+    "micromark": {
+      "installedKB": 205,
+      "deps": 18
+    },
+    "showdown": {
+      "installedKB": 781.8,
+      "deps": 1
+    }
+  },
+  "apiMatrix": {
+    "UpKram": {
+      "render": true,
+      "ast": false,
+      "tokens": false,
+      "validate": true,
+      "wordCount": true,
+      "plainText": true,
+      "meta": true,
+      "plugins": false,
+      "browserWidgets": true
+    },
+    "markdown-it": {
+      "render": true,
+      "ast": true,
+      "tokens": true,
+      "validate": false,
+      "wordCount": false,
+      "plainText": false,
+      "meta": false,
+      "plugins": true,
+      "browserWidgets": false
+    },
+    "marked": {
+      "render": true,
+      "ast": true,
+      "tokens": true,
+      "validate": false,
+      "wordCount": false,
+      "plainText": false,
+      "meta": false,
+      "plugins": true,
+      "browserWidgets": false
+    },
+    "commonmark": {
+      "render": true,
+      "ast": true,
+      "tokens": false,
+      "validate": false,
+      "wordCount": false,
+      "plainText": false,
+      "meta": false,
+      "plugins": false,
+      "browserWidgets": false
+    },
+    "micromark": {
+      "render": true,
+      "ast": true,
+      "tokens": true,
+      "validate": false,
+      "wordCount": false,
+      "plainText": false,
+      "meta": false,
+      "plugins": false,
+      "browserWidgets": false
+    },
+    "showdown": {
+      "render": true,
+      "ast": false,
+      "tokens": false,
+      "validate": false,
+      "wordCount": false,
+      "plainText": false,
+      "meta": false,
+      "plugins": true,
+      "browserWidgets": false
+    }
+  },
+  "upExtras": {
+    "exportedApi": [
+      "renderMarkdown",
+      "initScrollFade",
+      "mountMarkdown",
+      "markdownToPlainText",
+      "countWords",
+      "openLightbox",
+      "initImageLazyLoad",
+      "initVideoLazyLoad",
+      "initCodeHighlight",
+      "initMath",
+      "initMermaid",
+      "simpleHtmlToMarkdown",
+      "validate",
+      "renderMarkdownWithMeta"
+    ],
+    "metaWithDirective": {
+      "title": "测试",
+      "author": "cuizi"
+    },
+    "metaWithFrontMatter": {},
+    "warningsMetaDirective": [],
+    "warningsUnclosed": [
+      {
+        "type": "unclosed",
+        "line": 1,
+        "container": "warning"
+      }
+    ],
+    "wordCount": 5,
+    "plainText": "标题\n\n粗体 文本",
+    "rendererCount": 16
+  },
+  "errors": {
+    "UpKram": [],
+    "markdown-it": [],
+    "marked": [],
+    "commonmark": [],
+    "micromark": [],
+    "showdown": []
+  },
+  "versions": {
+    "UpKram": "main@ee3fca3",
+    "markdown-it": "15.0.3",
+    "marked": "18.3.0",
+    "commonmark": "unknown",
+    "micromark": "unknown",
+    "showdown": "2.1.0"
+  }
+}

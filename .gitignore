@@ -1,0 +1,10 @@
+# 依赖目录
+node_modules/
+
+# 本地备份
+*.orig
+
+# 规范测试数据（体量大，非交付物）
+commonmark-spec.txt
+gfm-spec.html
+gfm-spec.md
