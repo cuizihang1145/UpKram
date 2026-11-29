@@ -136,11 +136,23 @@ const upExtras = {
   warningsUnclosed: UpKram.validate(warnDoc),
   wordCount: UpKram.countWords('中文 hello world **bold**'),
   plainText: UpKram.markdownToPlainText('# 标题\n\n**粗体** 文本'),
+  astAccess: (() => {
+    try {
+      const ast = UpKram.parseToAst('# 标题\n\n**粗体**');
+      return !!(ast && ast.type === 'root' && Array.isArray(ast.children) && ast.children.length >= 2 && Object.isFrozen(ast));
+    } catch (e) { return false; }
+  })(),
+  tokenAccess: (() => {
+    try {
+      const tokens = UpKram.tokenizeInline('文本 **粗体** [链接](/u)');
+      return !!(Array.isArray(tokens) && tokens.length > 0 && Object.isFrozen(tokens));
+    } catch (e) { return false; }
+  })(),
   rendererCount: +(fs.readFileSync(path.join(ROOT, 'upkram-all.js'), 'utf8').match(/RENDERERS\.[A-Za-z0-9_]+=/g) || []).length
 };
 
 const apiMatrix = {
-  UpKram: { render: true, ast: false, tokens: false, validate: true, wordCount: true, plainText: true, meta: true, plugins: false, browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
+  UpKram: { render: true, ast: upExtras.astAccess, tokens: upExtras.tokenAccess, validate: true, wordCount: true, plainText: true, meta: true, plugins: false, browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
   'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
   marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
   commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },

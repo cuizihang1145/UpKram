@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-29T12:20:33.904Z",
+  "generatedAt": "2026-11-29T12:24:39.003Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -540,8 +540,8 @@
   "apiMatrix": {
     "UpKram": {
       "render": true,
-      "ast": false,
-      "tokens": false,
+      "ast": true,
+      "tokens": true,
       "validate": true,
       "wordCount": true,
       "plainText": true,
@@ -663,6 +663,8 @@
     ],
     "wordCount": 5,
     "plainText": "标题\n\n粗体 文本",
+    "astAccess": true,
+    "tokenAccess": true,
     "rendererCount": 16
   },
   "errors": {

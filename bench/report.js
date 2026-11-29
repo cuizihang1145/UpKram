@@ -122,7 +122,7 @@ function verdictSection() {
     + s.parts.map((v, di) => `<td class="num">${(v * 100).toFixed(0)}<span class="sub">${(v * dims[di].w).toFixed(1)} 分</span></td>`).join('')
     + `<td class="num"><b>${s.total.toFixed(1)}</b></td></tr>`).join('');
   const remarks = {
-    UpKram: '两套官方规范全通过，扩展能力与浏览器交互组件最完整；无 AST / token 访问与插件生态。',
+    UpKram: `两套官方规范全通过，扩展能力与浏览器交互组件最完整；${extra.apiMatrix.UpKram.ast && extra.apiMatrix.UpKram.tokens ? '提供只读 AST / Token 访问' : '无 AST / token 访问'}，${extra.apiMatrix.UpKram.plugins ? '插件生态完整' : '无插件生态'}。`,
     'markdown-it': '插件生态最完整，规范表现稳定；默认未开启 GFM 扩展。',
     commonmark: '规范参考实现，字节级保真度高；扩展能力最窄。',
     micromark: 'CommonMark 单项最高，体积最小；扩展能力最窄。',
