@@ -7,7 +7,8 @@ export const {
   renderMarkdown, renderMarkdownWithMeta, parseToAst, tokenizeInline,
   validate, validateSecurity, lintMarkdown, lintRules,
   countWords, markdownToPlainText, initScrollFade,
-  usePlugin, listPlugins,
+  usePlugin, listPlugins, pluginErrors, clearPluginErrors,
+  registerLintRule, unregisterLintRule, listLintRules, VERSION,
   mountMarkdown, openLightbox, initImageLazyLoad, initVideoLazyLoad,
   initCodeHighlight, initMath, initMermaid, simpleHtmlToMarkdown
 } = api;

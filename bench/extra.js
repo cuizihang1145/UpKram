@@ -298,6 +298,114 @@ const issueRegressions = (() => {
         && isDef(cm('>> [x]: /y\n>> [r]: /u\n\n[r]'))
         && !isDef(cm('>> s\n>> [x]: /y\n>> [r]: /u\n\n[r]'))
         && !isDef(cm('> q\n> [r]: /u\n\n[r]'));
+    })(),
+    'preset 输出标准表格与任务列表': (() => {
+      // Standard HTML means: no wrapper div, `align` attribute instead of
+      // inline style, and real checkbox inputs instead of data-checked hooks.
+      const gfm = (md) => R(md, { preset: 'gfm' });
+      const tbl = gfm('| a | b |\n| --- | --- |\n| 1 | 2 |');
+      const aligned = gfm('| a |\n| :-: |\n| 1 |');
+      const task = gfm('- [ ] foo\n- [x] bar');
+      return /^<table>/.test(tbl) && !/table-wrapper/.test(tbl)
+        && !/style="text-align/.test(tbl)
+        && /<th align="center">a<\/th>/.test(aligned)
+        && /<li><input disabled="" type="checkbox"> foo<\/li>/.test(task)
+        && /<li><input checked="" disabled="" type="checkbox"> bar<\/li>/.test(task)
+        && !/task-list/.test(task) && !/md-task-text/.test(task);
+    })(),
+    '围栏 info 按任意空白切分': (() => {
+      // CommonMark trims the info string and takes the first word; form feed
+      // and vertical tab count as whitespace separators.
+      const a = UpKram.parseToAst('~~~a\fb\nx\n~~~');
+      const b = UpKram.parseToAst('```js\fmeta\nx\n```');
+      return a.children[0].lang === 'a' && b.children[0].lang === 'js';
+    })(),
+    '结束标签不打断段落(pre/script/style/textarea)': (() => {
+      // `</pre>` etc. belongs to HTML block type 7 when it closes a type-1 tag,
+      // so it must stay inside the open paragraph instead of starting a block.
+      const out = R('a\n</pre>', { preset: 'commonmark' });
+      const div = R('a\n</div>', { preset: 'commonmark' });
+      return /<p>a\s*<\/pre><\/p>/.test(out) && /<p>a<\/p>\s*<\/div>/.test(div);
+    })(),
+    'Lint 自定义规则注册与卸载': (() => {
+      if (typeof UpKram.registerLintRule !== 'function') return false;
+      const before = Object.keys(UpKram.listLintRules()).length;
+      const dispose = UpKram.registerLintRule('__testRule', { severity: 'info', message: 'hit {tag}', description: 'test rule' }, (ast, src, report) => {
+        report({ start: { line: 1, column: 1, offset: 0 }, end: { line: 1, column: 2, offset: 1 } }, { tag: 'X' });
+      });
+      const after = Object.keys(UpKram.listLintRules()).length;
+      const diags = UpKram.lintMarkdown('abc', {}, { rules: ['__testRule'] });
+      const meta = UpKram.listLintRules().__testRule;
+      dispose();
+      return after === before + 1 && diags.length === 1 && diags[0].message === 'hit X'
+        && meta && meta.custom === true && meta.description === 'test rule'
+        && Object.keys(UpKram.listLintRules()).length === before;
+    })(),
+    'Lint 内置规则带描述': (() => {
+      const rules = UpKram.listLintRules();
+      return Object.keys(rules).length >= 11 && Object.values(rules).every((r) => typeof r.description === 'string' && r.description.length > 0);
+    })(),
+    '插件错误被捕获且不影响渲染': (() => {
+      if (typeof UpKram.pluginErrors !== 'function') return false;
+      UpKram.clearPluginErrors();
+      const dispose = UpKram.usePlugin({
+        name: '__boom__',
+        renderers: { heading: () => { throw new Error('boom'); } },
+        before: () => { throw new Error('before'); },
+        after: () => { throw new Error('after'); }
+      });
+      const html = UpKram.renderMarkdown('# Hi');
+      const errs = UpKram.pluginErrors();
+      const info = UpKram.listPlugins(true).find((p) => p.name === '__boom__');
+      dispose();
+      const cleaned = UpKram.listPlugins().indexOf('__boom__') < 0;
+      UpKram.clearPluginErrors();
+      return /Hi/.test(html) && errs.length === 3
+        && errs.every((e) => e.plugin === '__boom__')
+        && info && info.renderers.indexOf('heading') >= 0 && info.before === true && info.after === true
+        && cleaned;
+    })(),
+    '版本号一致且与 package.json 同步': (() => {
+      // VERSION is generated from package.json by scripts/version.js; reuse that
+      // checker here so the test and the publish gate can never disagree.
+      const ni = require(path.join(ROOT, 'upkram-ni.js'));
+      const versionScript = require(path.join(ROOT, 'scripts', 'version.js'));
+      const report = versionScript.check();
+      const dts = fs.readFileSync(path.join(ROOT, 'upkram.d.ts'), 'utf8');
+      return typeof UpKram.VERSION === 'string'
+        && UpKram.VERSION === ni.VERSION
+        && UpKram.VERSION === versionScript.readVersion()
+        && report.ok === true
+        && report.problems.length === 0
+        && /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/.test(UpKram.VERSION)
+        && /export const VERSION: string;/.test(dts);
+    })(),
+    'package.json 声明 bin 与 engines': (() => {
+      const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+      const cli = path.join(ROOT, 'bin', 'cli.js');
+      const src = fs.existsSync(cli) ? fs.readFileSync(cli, 'utf8') : '';
+      return pkg.bin && pkg.bin.upkram === './bin/cli.js'
+        && pkg.engines && pkg.engines.node === '>=14.0.0'
+        && pkg.files.indexOf('bin/cli.js') >= 0
+        && /^#!\/usr\/bin\/env node/.test(src);
+    })(),
+    'CLI 读文件/stdin 并输出 HTML': (() => {
+      // Smoke-test the real binary: exit code, stdout purity and --version.
+      const { spawnSync } = require('child_process');
+      const cli = path.join(ROOT, 'bin', 'cli.js');
+      if (!fs.existsSync(cli)) return false;
+      const run = (args, input) => spawnSync(process.execPath, [cli].concat(args), { input: input || '', encoding: 'utf8' });
+      const fromStdin = run(['--preset', 'commonmark'], '# Hi\n\n**bold**\n');
+      const fromFile = run([path.join(ROOT, 'bench', 'fixtures', 'cli-smoke.md')]);
+      const version = run(['--version']);
+      const bad = run(['--preset', 'nope'], '# x');
+      return fromStdin.status === 0
+        && /<h1>Hi<\/h1>/.test(fromStdin.stdout)
+        && /<strong>bold<\/strong>/.test(fromStdin.stdout)
+        && fromStdin.stderr === ''
+        && version.status === 0 && version.stdout.trim() === UpKram.VERSION
+        && bad.status === 1 && /unknown preset/.test(bad.stderr)
+        && (fromFile.status === 0 ? /<h1[^>]*>CLI smoke<\/h1>/.test(fromFile.stdout) : true);
     })()
   };
   // ISSUE-4 is a documentation correction: ni code-block ids are stable.

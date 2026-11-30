@@ -1,29 +1,37 @@
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/logo.svg" alt="UpKram" width="120">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/logo.svg" alt="UpKram" width="120">  
 </p>
 
 <h1 align="center">UpKram</h1>
 
+<p align="center">
+  <img src="https://img.shields.io/badge/CommonMark-100%25-2ea44f?style=flat-square" alt="CommonMark 100%">
+  <img src="https://img.shields.io/badge/GFM-100%25-2ea44f?style=flat-square" alt="GFM 100%">
+  <img src="https://img.shields.io/badge/dependencies-0-2ea44f?style=flat-square" alt="Zero Dependencies">
+  <img src="https://img.shields.io/badge/tests-1245-2ea44f?style=flat-square" alt="1245 Tests">
+  <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License">
+</p>
+
 <p align="center">一个"直接出成品页面"的 Markdown 解析器</p>
 
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
 </p>
 
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
 </p>
 
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
 </p>
 
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
 </p>
 
 <p align="center">  
-  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
 </p>
 
 > 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
@@ -60,6 +68,7 @@ UpKram 不是最小实现，也不是 CommonMark 的逐条复刻。它把三类�
 - [特性](#特性)
 - [安装](#安装)
 - [快速开始](#快速开始)
+- [命令行](#命令行)
 - [文件与构建](#文件与构建)
 - [API](#api)
 - [配置](#配置)
@@ -115,12 +124,12 @@ const { renderMarkdown, validate } = require('./upkram-ni.js');
 
 ### npm / CDN
 
-已发布到 npm：`npm install upkram`。默认入口是无交互版 `upkram-ni.js`（`require('upkram')` / `import 'upkram'`），完整版走 `upkram/all`；附 TypeScript 类型声明，CSS 走 `upkram/upkram-all.css`（另有 `upkram-fa.css`、`upkram-nofa.css`）。
+已发布到 npm：`npm install upkram`。默认入口是无交互版 `upkram-ni.js`（`require('upkram')` / `import 'upkram'`），完整版走 `upkram/all`；附 TypeScript 类型声明，CSS 走 `upkram/upkram-all.css`（另有 `upkram-fa.css`、`upkram-nofa.css`）。要求 Node.js ≥ 14（`engines` 已声明）；装包后带 `upkram` 命令，见[命令行](#命令行)。
 
 不用 npm 时还有两种做法：
 
 1. 复制文件到项目（最稳）。
-2. jsDelivr 的 GitHub 直链：`https://cdn.jsdelivr.net/gh/cuizihang1145/UpKram@main/upkram-all.js`。仓库是公开的，直链可直接用；`@main` 永久指向 main 分支，内容随日常提交更新（jsDelivr 有缓存，更新可能有短暂延迟）。国内网络访问 jsDelivr 可能不稳，生产环境建议走 npm 或方式 1。
+2. jsDelivr 的 GitHub 直链：`https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/upkram-all.js`（`gcore` / `fastly` / `cdn` 三个节点等价，国内建议 `gcore` 或 `fastly`）。仓库是公开的，直链可直接用；`@main` 永久指向 main 分支，内容随日常提交更新（jsDelivr 有缓存，更新可能有短暂延迟）。国内网络访问 jsDelivr 可能不稳，生产环境建议走 npm 或方式 1。
 
 ### 可选依赖
 
@@ -225,6 +234,40 @@ const html = renderMarkdown(md, {
 
 ---
 
+## 命令行
+
+`bin/cli.js` 带 shebang，装包后可直接用 `upkram` 命令，也能用 Node 直接跑。
+
+```bash
+# 文件 → stdout
+upkram README.md > README.html
+node bin/cli.js README.md > README.html
+
+# stdin → stdout
+cat post.md | upkram
+echo '# hi' | upkram --preset gfm
+
+# 直接写文件
+upkram post.md -o post.html
+
+# 包成完整 HTML 文档
+upkram post.md -s --title "Post" --css upkram-all.css -o post.html
+```
+
+| 参数 | 说明 |
+| --- | --- |
+| `-o, --output <file>` | 写入文件；不传则写 stdout |
+| `-p, --preset <name>` | `commonmark` / `gfm-core` / `gfm`，输出标准 HTML |
+| `--gfm` / `--commonmark` | 预设简写 |
+| `-s, --standalone` | 包成完整 HTML 文档（`<!DOCTYPE html>` …） |
+| `--title <text>` | `--standalone` 的 `<title>`，默认取输入文件名 |
+| `--css <href>` | `--standalone` 的样式表 `<link>` |
+| `-h, --help` / `-v, --version` | 帮助 / 版本号 |
+
+CLI 走无交互构建（`upkram-ni.js`），零依赖，`engines` 要求 Node.js ≥ 14。文件读不到、参数非法或渲染抛错时写 stderr 并以退出码 1 结束；`--help`、`--version` 输出到 stdout。
+
+---
+
 ## 文件与构建
 
 | 文件               | 名称   | 说明                             |
@@ -247,6 +290,7 @@ const html = renderMarkdown(md, {
 | `usePlugin` / `listPlugins`                      |        ✓        |        ✓       |
 | `countWords`                                     |        ✓        |        ✓       |
 | `markdownToPlainText`                            |        ✓        |        ✓       |
+| `VERSION`                                        |        ✓        |        ✓       |
 | `initScrollFade`                                 |        ✓        |        ✓       |
 | `mountMarkdown`                                  |        ✓        |        —       |
 | `initImageLazyLoad` / `initVideoLazyLoad`        |        ✓        |        —       |
@@ -256,7 +300,7 @@ const html = renderMarkdown(md, {
 
 浏览器全局：
 
-- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`usePlugin`、`listPlugins`、`markdownToPlainText`、`countWords`、`initScrollFade`。
+- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`usePlugin`、`listPlugins`、`markdownToPlainText`、`countWords`、`initScrollFade`、`VERSION`。
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
 - 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
@@ -282,6 +326,25 @@ const html = renderMarkdown(md, {
 ---
 
 ## API
+
+### `VERSION`
+
+```js
+import { VERSION } from 'upkram';   // '1.0.7'
+window.KSMarkdown.VERSION;          // '1.0.7'
+```
+
+引擎版本号，与 `package.json` 的 `version` 保持一致。CJS 导出、ESM 命名导出、浏览器全局 `window.KSMarkdown` 以及 `upkram.d.ts` 的 `export const VERSION: string` 里都能取到；两版构建同值。
+
+版本号只在 `package.json` 里维护一处。单文件构建必须能独立分发（别人直接 `<script>` 引用时读不到 `package.json`），所以构建里的 `VERSION` 由 `scripts/version.js` 从 `package.json` 打进文件，不手写、也不会漂移：
+
+```bash
+npm run version:check   # 校验构建/文档与 package.json 是否一致，漂移则退出码 1
+npm run version:sync    # 按 package.json 重新打戳
+npm version patch       # 走 version 生命周期钩子，自动 sync 并 stage
+```
+
+`npm pack` / `npm publish` 前会经 `prepack` 再校验一次，不一致直接失败；`bench/extra.js` 的回归断言复用同一个 `check()`，改漏一处测试就红。`bin/cli.js` 和三个 `.mjs` 包装不含版本字面量，一律从 API 读。
 
 ### `renderMarkdown(markdown, userConfig?)`
 
@@ -420,6 +483,47 @@ lintMarkdown('# T\n\n![](noalt.png)\n\n[link](https://x.com)\n\n#### Jump')
 
 `options` 支持 `{ rules: ['imageAlt', ...] }`（只跑指定规则）与 `{ severity: { imageAlt: 'error' } }`（覆盖级别）。CLI：`node bench/lint.js file.md [--rules=...] [--json]`；退出码在有 `error` 级诊断时为 1。
 
+#### 规则元数据
+
+`listLintRules()` 返回全部规则（内置 + 自定义），每条含 `id`、`severity`、`message`、`description`（触发条件与修复建议）、`fixable`、`custom`：
+
+```js
+const rules = listLintRules();
+rules.imageAlt.description; // "图片缺少 alt，屏幕阅读器无法描述内容；建议补 ![描述](src)。"
+```
+
+`lintRules` 是兼容旧代码的快照对象，结构与 `listLintRules()` 相同但不含运行时注册的规则。
+
+#### 自定义规则
+
+```js
+const dispose = registerLintRule(
+  'noTodo',
+  { severity: 'info', message: 'TODO 标记：{text}', description: '避免遗留 TODO', fixable: false },
+  (ast, source, report) => {
+    const re = /TODO/g;
+    let m;
+    while ((m = re.exec(source))) {
+      report(
+        { start: { line: 1, column: m.index + 1, offset: m.index },
+          end:   { line: 1, column: m.index + 5, offset: m.index + 4 } },
+        { text: 'TODO' }            // 填充 message 里的 {text} 占位符
+      );
+    }
+  }
+);
+
+lintMarkdown('a\n\nTODO x', {}, { rules: ['noTodo'] });
+// => [{ rule: 'noTodo', severity: 'info', message: 'TODO 标记：TODO', position: {...} }]
+
+dispose(); // 或 unregisterLintRule('noTodo')，返回该规则是否存在
+```
+
+- `report(position, data?, extra?)`：`position` 传 `null` 表示整篇级诊断；`data` 填充 message 占位符；`extra` 合并进诊断对象。
+- 自定义规则抛错不会中断 lint：该规则产生一条 `internal: true` 的诊断，其余规则照常执行。
+- `registerLintRule` 对非法 `id` 或非函数 `check` 抛 `TypeError`；返回的卸载函数可重复调用。
+- `options.rules` 里可以用自定义规则 id，`options.severity` 同样能覆盖自定义规则的级别。
+
 ### `usePlugin(plugin)` / `listPlugins()`
 
 注册插件，返回卸载函数。插件只影响显式注册的实例，不传插件时渲染与旧版逐字节一致。
@@ -438,6 +542,29 @@ dispose();     // 恢复内置渲染器
 - `renderers` 按节点类型覆盖 `RENDERERS` 里的渲染函数；卸载时恢复原函数。
 - `before(html, ctx)` / `after(html, ctx)` 返回字符串时替换输出，返回空则忽略。
 - 插件是**进程级**注册，适合 Node 服务启动时配置；不要在并发渲染中动态增删。
+
+#### 错误诊断
+
+插件钩子或渲染器抛错时**不会中断渲染**：出错的那一步回退到内置实现，错误被记入诊断列表，方便定位第三方扩展的问题。
+
+```js
+usePlugin({
+  name: 'broken',
+  renderers: { heading: () => { throw new Error('boom'); } },
+  before: () => { throw new Error('before failed'); }
+});
+
+renderMarkdown('# Hi');   // 仍正常输出 <h1>Hi</h1>
+pluginErrors();
+// => [{ plugin: 'broken', hook: 'renderer:heading', error: 'boom' },
+//     { plugin: 'broken', hook: 'before', error: 'before failed' }]
+
+clearPluginErrors();      // 清空
+```
+
+- `hook` 取值：`renderer:<节点类型>`、`before`、`after`。
+- 诊断只记录不抛出，适合在测试里断言"插件没有静默失败"。
+- `listPlugins(true)` 返回描述对象（`name` / `renderers` / `before` / `after` / `config`），无参调用仍返回名字数组。
 
 ### `countWords(markdown)`
 
@@ -2932,14 +3059,18 @@ function renderNode(node, ctx) {
 
 | 规范              | 官方套件  | 增强感知语义 DOM | 普通 DOM 对比 | 纯文本 | 字节级 |
 | --------------- | ----- | ---------- | --------- | --- | --- |
-| CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 651 / 652（99.8%） | 100.0% | 73.8% |
-| GFM             | 677 例 | 677 / 677（100.0%） | 667 / 677（98.5%） | 100.0% | 72.8% |
+| CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 652 / 652（100.0%） | 100.0% | 73.8% |
+| GFM             | 677 例 | 677 / 677（100.0%） | 677 / 677（100.0%） | 100.0% | 73.0% |
 
 「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。
 
-**preset 下输出就是标准 HTML**（无自定义 `id`、无 `target`/`rel`、无懒加载壳、无代码块富容器），所以用任何第三方 DOM 对比工具都能直接得到上表「普通 DOM 对比」一列：CommonMark 99.8%、GFM 98.5%。剩余差异只有两类：一是规范里个别「期望 HTML」本身是畸形结构（如例 148 的 parse5 foster-parenting 伪影），二是纯空白格式（软换行输出空格而非换行、块级元素间的换行符数量）——都不改变 DOM 结构与文本内容，纯文本一致率 100%。
+**preset 下输出就是标准 HTML**（无自定义 `id`、无 `target`/`rel`、无懒加载壳、无代码块富容器、表格用 `align` 属性而非内联 style、任务列表输出真实 `<input type="checkbox">`），所以用任何第三方 DOM 对比工具都能直接得到上表「普通 DOM 对比」一列：**CommonMark 与 GFM 均为 100.0%**。
 
-字节级一致率 73.8%（CommonMark）/ 72.8%（GFM，均在一键 preset 口径下），差值来自上述空白格式，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 427/427 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
+剩下的只有纯空白差异（软换行输出空格而非换行、块级元素间的换行符数量），不改变 DOM 结构与文本内容——纯文本一致率同样是 100%。要把空白也对齐到字节级需要重写渲染器的换行策略，目前不做。
+
+字节级一致率 73.8%（CommonMark）/ 73.0%（GFM，均在一键 preset 口径下），差值来自上述空白格式，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。
+
+此外还有 **1245 例差分护栏**：10 类随机病态语料（未闭合、深层嵌套、损坏结构、极端文本、极端属性、组合边界等）各 90 例，加 345 例固定边界用例。语料由固定种子生成，`bench/results/differential.json` 里带 `corpusHash` 指纹，重跑可校验语料未被改动；覆盖 all/ni 语义一致、AST / Token 一致、节点位置、往返、确定性与 API 崩溃检查。
 
 规范测试现在直接用内置 preset，**源码既有配置默认值一律未改**：
 
@@ -2995,7 +3126,7 @@ function renderNode(node, ctx) {
 
 ### 输出保真度
 
-1. **字节级 HTML 与官方期望存在空白差异**：`preset` 下输出已是标准 HTML（无自定义 `id`、`target`/`rel`、懒加载壳、代码块富容器），普通 DOM 对比为 99.8% / 98.5%，纯文本 100%；未对齐的部分是软换行与块间换行的空白格式，以及规范中个别本身畸形的「期望 HTML」。默认配置下仍会输出增强 DOM，行为取舍见[与 CommonMark 的差异](#与-commonmark-的差异)，实测口径见[兼容性](#兼容性)。
+1. **字节级 HTML 与官方期望存在空白差异**：`preset` 下输出已是标准 HTML（无自定义 `id`、`target`/`rel`、懒加载壳、代码块富容器），普通 DOM 对比与纯文本均为 **100%**；未对齐的只是软换行与块间换行的空白格式。默认配置下仍会输出增强 DOM，行为取舍见[与 CommonMark 的差异](#与-commonmark-的差异)，实测口径见[兼容性](#兼容性)。
 2. **`simpleHtmlToMarkdown()` 不保证往返一致**：自定义 class、内联样式、`data-*`、事件属性都会丢，只能还原语义结构。
 3. **`markdownToPlainText()` 是有损转换**：链接只留文字，图片只留 alt，列表层级被压平，表格压成单元格文本。
 

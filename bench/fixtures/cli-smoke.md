@@ -1,0 +1,4 @@
+# CLI smoke
+
+- alpha
+- beta

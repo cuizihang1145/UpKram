@@ -60,6 +60,64 @@ function makeCase(kind) {
     for (let i = 0; i < n; i++) L.push(pick(BLOCK_HEAD) + inlineRun());
     return L.join('\n');
   }
+  if (kind === 'deepnest') {
+    // 异常嵌套：容器里套列表、列表里套引用、引用里套围栏，逐层加深，
+    // 关闭顺序随机（多数是错的），用来压容器栈与惰性续行。
+    const depth = 3 + int(10), L = [];
+    const heads = ['> ', '- ', '1. ', ':::tip ', ':::warning ', ':::details 标题 '];
+    for (let i = 0; i < depth; i++) L.push('  '.repeat(i) + pick(heads) + 'lvl' + i + ' ' + inlineRun());
+    for (let i = 0; i < 1 + int(4); i++) L.push('  '.repeat(int(depth)) + pick([':::', '~~~', '```', '> ', '- ']));
+    return L.join('\n');
+  }
+  if (kind === 'broken') {
+    // 损坏结构：错配的标签、未闭合围栏、残缺定义、半截表格。
+    const bad = [
+      '<div>', '</div>', '<b>', '</b>', '<pre>', '</pre>', '<script>', '</script>',
+      '<!--', '-->', '<?', '?>', '<![CDATA[', ']]>', '<!DOCTYPE',
+      '```js', '```', '~~~', '````', ':::tip', ':::', ':::/tip', ':::tip[x]',
+      '| a |', '| --- |', '|---|', '| :---: |', '|[a]|',
+      '[a]:', '[a]: <>', '[a]: <b', '[a]: /u "t', '![', '](', ')[', '[]()',
+      '***', '---', '___', '\\\\', '**', '__', '`'
+    ];
+    const n = 3 + int(10), L = [];
+    for (let i = 0; i < n; i++) L.push(pick(bad) + (rnd() < 0.55 ? ' ' + inlineRun() : ''));
+    return L.join('\n');
+  }
+  if (kind === 'extreme') {
+    // 极端文本：超长行、组合字符、RTL 覆写、零宽、BOM、控制字符、代理对。
+    const pieces = [
+      'a'.repeat(1 + int(240)), '中'.repeat(1 + int(70)), '𝕏𝕐ℤ'.repeat(1 + int(6)),
+      '\u200b'.repeat(1 + int(24)), '\u202e\u2066', '\ud83d\ude00\ud83c\udf08',
+      'e\u0301'.repeat(1 + int(12)), '\u0000', '\u0007', '\u001b[31m', '\uFEFF',
+      '\u00a0'.repeat(1 + int(12)), '  '.repeat(1 + int(8)), '\t'.repeat(1 + int(4))
+    ];
+    const n = 1 + int(7), L = [];
+    for (let i = 0; i < n; i++) L.push(pick(BLOCK_HEAD) + pick(pieces) + (rnd() < 0.5 ? pick(pieces) : ''));
+    return L.join('\n');
+  }
+  if (kind === 'attrs') {
+    // 极端属性：把引号、换行、制表、危险协议、超长串塞进 URL / title / 属性。
+    const url = pick([
+      'https://x.com/"onmouseover="alert(1)', 'javascript:alert(1)',
+      'data:text/html;base64,PHNjcmlwdD4=', 'vbscript:msgbox', 'file:///etc/passwd',
+      'a"b', "a'b", 'a b', 'a\tb', 'a\nb', '<>&', '%00', '%zz', '%', '//evil.com',
+      'mailto:a@b.c', '#', '?a=1&b=2', 'a'.repeat(320), '\u00a0', '中 文'
+    ]);
+    const title = pick(['t"x', "t'x", 't\\"x', 't\tx', 't\nx', '', 'a'.repeat(120)]);
+    const attr = pick(['onclick=alert(1)', 'style="x:y"', 'a=b c=d', '"', "'", '>', '/>']);
+    return '[l](' + url + (title ? ' "' + title + '"' : '') + ')\n\n![i](' + url + ' "' + title + '")\n\n'
+      + '<div title="' + title + '" data-x="' + url + '" ' + attr + '>h</div>\n\n`' + url + '`';
+  }
+  if (kind === 'combo') {
+    // 组合边界：多种病态特征叠加在同一文档里，含混合换行与空白尾。
+    const L = [];
+    L.push(pick(BLOCK_HEAD) + inlineRun() + pick(['  ', '\\', '\u00a0', '\u200b', '\t']));
+    L.push(pick(['```js', '~~~', ':::tip', '| --- |', '> ', '- ', '[a]: /u']) + pick(['', ' ', '\t']));
+    L.push(inlineRun() + pick(['  ', '\\', '\u00a0', '\u200b']));
+    L.push(pick(['```', ':::', '', '| 1 |', '---', '</pre>', '1. ']));
+    if (rnd() < 0.5) L.push(pick(['- [ ] ', '- [x] ']) + inlineRun());
+    return L.join('\n').replace(/\n/g, pick(['\n', '\r\n', '\r']));
+  }
   // adversarial: malformed delimiters, mixed line endings, control chars
   const n = 4 + int(16), L = [];
   const junk = ['\t', '\r', '\f', '\u00a0', ' | ', '||', '::::', '>>>>>', '------', '`````', '***___'];
@@ -69,8 +127,8 @@ function makeCase(kind) {
   return L.join('\n').replace(/\n/g, rnd() < 0.2 ? '\r\n' : '\n');
 }
 
-const KINDS = ['unclosed', 'nested', 'mixed', 'long', 'adversarial'];
-const CONFIGS = [undefined, { gfm: true }, { autolink: false }, { breaks: true }];
+const KINDS = ['unclosed', 'nested', 'mixed', 'long', 'adversarial', 'deepnest', 'broken', 'extreme', 'attrs', 'combo'];
+const CONFIGS = [undefined, { gfm: true }, { autolink: false }, { breaks: true }, { preset: 'commonmark' }, { preset: 'gfm' }];
 
 function tryRender(fn, md, cfg) {
   try { return { ok: true, html: String(fn(md, cfg)) }; }
@@ -82,7 +140,7 @@ function tryApi(fn, md, cfg) {
 }
 
 const cases = [];
-for (let i = 0; i < 300; i++) {
+for (let i = 0; i < 900; i++) {
   const kind = KINDS[i % KINDS.length];
   cases.push({ kind, md: makeCase(kind), cfg: CONFIGS[i % CONFIGS.length] });
 }
@@ -249,11 +307,74 @@ for (const c of cases) {
   }
 }
 
+// Fixed pathological corpus: abnormal nesting, broken structures, extreme
+// text/attributes and combination boundaries. Each entry is deterministic.
+for (const md of [
+  // --- abnormal nesting -------------------------------------------------
+  '> - > - > - deep', '- > - > - deep', '1. > 2. > 3. deep',
+  ':::tip\n- a\n  > q\n    ```js\nx\n```\n:::', ':::tip\n:::warning\n:::note\nx\n:::\n:::\n:::',
+  '- a\n  - b\n    - c\n      - d\n        - e', '> '.repeat(24) + 'x',
+  '- '.repeat(24) + 'x', '1. '.repeat(16) + 'x',
+  '> - a\n>   - b\n>     - c', '- > a\n  > b\n  > c',
+  ':::details\n> [!NOTE]\n> - [ ] t\n:::',
+  '- [ ] a\n  - [x] b\n    > q', ':::tabs\n:::tab 一\nx\n:::\n:::tab 二\ny\n:::\n:::',
+  // --- broken structures ------------------------------------------------
+  '<div><span><b>x', '</b></span></div>', '<pre>\n**x**', '<table><tr><td>',
+  '```js\nx', '~~~\n| a |', ':::tip\nx', ':::/tip', ':::tip\n:::/warning',
+  '| a | b |\n| --- |', '| --- |\n| 1 |', '| a |\n| - |', 'a | b\n--- | ---',
+  '[a]: <>', '[a]: <b', '[a]: /u "t', "[a]: /u 't", '[a]: /u (t',
+  '[a]:\n[b]: /v', '[a]: /u\n\n[b]: /u', '<!--\nx', '<?php\nx', '<![CDATA[\nx',
+  '<!DOCTYPE html>', '</>', '< a>', '<a b=>', '<a =c>', '<a b="c">',
+  // --- extreme text -----------------------------------------------------
+  'a'.repeat(2000), '中'.repeat(800), '𝕏'.repeat(400),
+  '# ' + 'a'.repeat(1200), '- ' + 'a'.repeat(1200),
+  '\u200b'.repeat(200) + 'x', '\u202e' + 'abc', 'a\u0301'.repeat(300),
+  '\u0000\n\u0007\n\u001b[31m', '\uFEFF# h', 'a\u00a0b\u00a0c',
+  '  \t  \n\t\n  ', '\r\n\r\n\r\n', '\r\r\r',
+  '*'.repeat(900), '_'.repeat(900), '`'.repeat(900), '['.repeat(900), '\\'.repeat(900),
+  '>'.repeat(300) + ' x', '-'.repeat(300), '|'.repeat(300), ':'.repeat(300),
+  // --- extreme attributes ----------------------------------------------
+  '[l](https://x.com/"onmouseover="alert(1))', '[l](javascript:alert(1) "t")',
+  '![i](data:text/html;base64,PHNjcmlwdD4=)', '[l](a b)', '[l](a\tb)',
+  '[l](<a b>)', '[l](<>)', '[l](  )', '[l](#)', '[l](?a=1&b=2)',
+  '<div title="a\nb" data-x="c">h</div>', '<div a=b c=d>h</div>',
+  '<img src=x onerror=alert(1)>', '<a href="javascript:alert(1)">x</a>',
+  '[l](%00)', '[l](%zz)', '[l](%E4%B8%AD)', '[l](中 文)',
+  // --- combination boundaries ------------------------------------------
+  '- [x] a  \n- [ ] b\\', '- a\n\n- b\n\n- c',
+  '> a\n- b\n> c\n- d', '```\n- a\n```\n- b',
+  ':::tip\n| a |\n| --- |\n| 1 |\n:::', '- a\n  | b |\n  | --- |',
+  '1) a\n\n1) b\n\n1) c', '* a\n+ b\n- c',
+  '# h\n===\n---\n***', 'a\nb\n===\nc', '> a\n---\nb',
+  '[a][b]\n\n[b]: /u', '![a][b]\n\n[b]: /u "t"',
+  '[^1]\n\n[^1]: note\n\n> [!NOTE]\n> x',
+  '- a\n  [r]: /u\n  b', '> q\n  [r]: /u\n  b',
+  '| a | b |\n| --- | --- |\n| 1 |\n| 2 | 3 | 4 |',
+  '```js\n// [!code ++]\n// [!code --]\nx\n```',
+  '$x$ $$y$$ \\$z$', 'H~2~O x^2^ ==m== ~~d~~',
+  '::color[红](red):: ::upper[x]:: ::qr[https://x.com]::',
+  '--- 标题 ---', '*** 标题 ***', ':term: 词', '*[HTML]: Hyper\n\nHTML'
+]) {
+  cases.push({ kind: 'edge', md, cfg: undefined });
+  cases.push({ kind: 'edge', md, cfg: { preset: 'commonmark' } });
+}
+
 const total = cases.length;
+// Reproducibility fingerprint: SHA-256 over kind + markdown + config of every
+// case. Re-running with the same build must produce the same hash; a mismatch
+// means the corpus (not the parser) changed.
+const crypto = require('crypto');
+const corpusHash = crypto.createHash('sha256')
+  .update(cases.map((c) => c.kind + '\u0000' + c.md + '\u0000' + JSON.stringify(c.cfg || null)).join('\u0001'))
+  .digest('hex').slice(0, 16);
+const kindCounts = {};
+for (const c of cases) kindCounts[c.kind] = (kindCounts[c.kind] || 0) + 1;
 const result = {
   generatedAt: new Date().toISOString(),
   seed: '0x5eed1234',
   total,
+  corpusHash,
+  kindCounts,
   kinds: KINDS.concat(['edge']),
   crashes, parityFails, roundtripFails, determinismFails, lossyNonConvergent,
   astParityFails, tokenParityFails, apiCrashes, posFails,

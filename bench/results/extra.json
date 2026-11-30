@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T13:35:00.223Z",
+  "generatedAt": "2026-11-30T23:35:57.279Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 883.9,
+      "installedKB": 891.7,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -787,8 +787,14 @@
   },
   "upExtras": {
     "exportedApi": [
+      "VERSION",
       "usePlugin",
       "listPlugins",
+      "pluginErrors",
+      "clearPluginErrors",
+      "registerLintRule",
+      "unregisterLintRule",
+      "listLintRules",
       "lintMarkdown",
       "lintRules",
       "parseToAst",
@@ -850,6 +856,15 @@
     "列表项惰性续行保留硬换行": true,
     "commonmark preset 管道符行惰性续行": true,
     "引用定义不打断惰性续行": true,
+    "preset 输出标准表格与任务列表": true,
+    "围栏 info 按任意空白切分": true,
+    "结束标签不打断段落(pre/script/style/textarea)": true,
+    "Lint 自定义规则注册与卸载": true,
+    "Lint 内置规则带描述": true,
+    "插件错误被捕获且不影响渲染": true,
+    "版本号一致且与 package.json 同步": true,
+    "package.json 声明 bin 与 engines": true,
+    "CLI 读文件/stdin 并输出 HTML": true,
     "ISSUE-4 ni 代码块 ID 稳定": true
   },
   "errors": {

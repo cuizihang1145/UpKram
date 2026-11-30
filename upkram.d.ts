@@ -86,6 +86,37 @@ export interface LintDiagnostic {
 export interface LintRuleMeta {
   severity: LintSeverity;
   message: string;
+  /** Human-readable explanation of when the rule fires and how to fix it. */
+  description?: string;
+  /** Whether the rule ships an auto-fix hint (currently informational only). */
+  fixable?: boolean;
+  /** True for rules added at runtime through `registerLintRule`. */
+  custom?: boolean;
+  /** Rule id, present on entries returned by `listLintRules()`. */
+  id?: string;
+}
+
+/** Signature of a custom lint rule body passed to `registerLintRule`. */
+export type LintRuleCheck = (
+  ast: AstNode,
+  source: string,
+  report: (position: SourcePosition | null, data?: Record<string, unknown>, extra?: Record<string, unknown>) => void
+) => void;
+
+/** A plugin hook or renderer threw; captured instead of breaking rendering. */
+export interface PluginError {
+  plugin: string;
+  hook: string;
+  error: string;
+}
+
+/** Descriptor returned by `listPlugins(true)`. */
+export interface PluginInfo {
+  name: string;
+  renderers: string[];
+  before: boolean;
+  after: boolean;
+  config: Config | null;
 }
 
 export interface LintOptions {
@@ -108,6 +139,9 @@ export interface MetaResult {
   meta: Record<string, unknown>;
 }
 
+/** Engine version, e.g. `"1.0.7"`. Mirrors `package.json` `version`. */
+export const VERSION: string;
+
 /** Render Markdown to HTML (SSR / no-interaction build). */
 export function renderMarkdown(markdown: string, options?: RenderOptions): string;
 /** Render Markdown and collect `:::meta` metadata. */
@@ -128,8 +162,28 @@ export function markdownToPlainText(markdown: string): string;
 export function lintMarkdown(markdown: string, options?: RenderOptions, lintOptions?: LintOptions): LintDiagnostic[];
 /** Register a plugin; returns a disposer that unregisters it. */
 export function usePlugin(plugin: Plugin): () => void;
-/** Names of currently registered plugins. */
+/** Names of currently registered plugins (pass `true` for full descriptors). */
 export function listPlugins(): string[];
+export function listPlugins(details: true): PluginInfo[];
+export function listPlugins(details?: boolean): string[] | PluginInfo[];
+/** Plugin hook/renderer errors captured during rendering (newest last). */
+export function pluginErrors(): PluginError[];
+/** Clear the captured plugin error list. */
+export function clearPluginErrors(): void;
+/**
+ * Register a custom lint rule. `check` receives the parsed AST, the normalised
+ * source and a `report(position, data, extra)` callback. Returns a disposer.
+ * @throws TypeError when `id` or `check` is invalid.
+ */
+export function registerLintRule(
+  id: string,
+  meta: Omit<LintRuleMeta, 'custom' | 'id'>,
+  check: LintRuleCheck
+): () => void;
+/** Remove a custom lint rule. Returns whether it existed. */
+export function unregisterLintRule(id: string): boolean;
+/** All registered rules (built-in + custom) with metadata. */
+export function listLintRules(): Record<string, LintRuleMeta>;
 /** Scroll-fade initialiser (browser only; no-op in SSR). */
 export function initScrollFade(root?: Element | Document | null): void;
 
@@ -146,6 +200,7 @@ export function initMermaid(...args: unknown[]): unknown;
 export function simpleHtmlToMarkdown(html: string): string;
 
 declare const api: {
+  VERSION: typeof VERSION;
   renderMarkdown: typeof renderMarkdown;
   renderMarkdownWithMeta: typeof renderMarkdownWithMeta;
   parseToAst: typeof parseToAst;
@@ -156,8 +211,13 @@ declare const api: {
   markdownToPlainText: typeof markdownToPlainText;
   lintMarkdown: typeof lintMarkdown;
   lintRules: typeof lintRules;
+  registerLintRule: typeof registerLintRule;
+  unregisterLintRule: typeof unregisterLintRule;
+  listLintRules: typeof listLintRules;
   usePlugin: typeof usePlugin;
   listPlugins: typeof listPlugins;
+  pluginErrors: typeof pluginErrors;
+  clearPluginErrors: typeof clearPluginErrors;
   initScrollFade: typeof initScrollFade;
   mountMarkdown?: typeof mountMarkdown;
   openLightbox?: typeof openLightbox;

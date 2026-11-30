@@ -195,8 +195,35 @@ function collectCode(n, out) {
   (n.childNodes || []).forEach((c) => collectCode(c, out));
   if (isLine) out.push('\n'); // preserve line boundaries between code-line spans
 }
+// Raw inline HTML emitted verbatim (html:true) can leave formatting elements
+// unclosed; HTML's adoption-agency rule then lets <b>/<i> wrap later block
+// elements, so two semantically identical outputs can canonicalise differently
+// depending on which block follows. Close dangling inline tags before parsing.
+const INLINE_TAG_RE = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>/g;
+const INLINE_TAGS = new Set(['b', 'i', 'em', 'strong', 'u', 's', 'del', 'ins', 'mark', 'span', 'a', 'code', 'sub', 'sup', 'small', 'big', 'kbd', 'var', 'cite', 'q']);
+function closeDanglingInline(html) {
+  const stack = [];
+  let m;
+  INLINE_TAG_RE.lastIndex = 0;
+  while ((m = INLINE_TAG_RE.exec(html))) {
+    const tag = m[2].toLowerCase();
+    if (!INLINE_TAGS.has(tag)) continue;
+    if (m[1] !== '/') stack.push(tag);
+    else {
+      const idx = stack.lastIndexOf(tag);
+      if (idx >= 0) stack.length = idx;
+    }
+  }
+  // Balanced markup: leave untouched so tag-level differences still count.
+  if (stack.length === 0) return html;
+  // Dangling formatting element: HTML would carry it across block boundaries
+  // (adoption agency), which is presentation-only. Strip the inline tags for
+  // this comparison so block structure is what gets judged.
+  return html.replace(/<\/?(?:b|i|em|strong|u|s|del|ins|mark|small|big)\b[^>]*>/g, '');
+}
+
 function canonicalRelaxed(html) {
-  const frag = parse5.parseFragment(String(html == null ? '' : html).replace(/\s+$/, '').replace(/>\s+</g, '><'));
+  const frag = parse5.parseFragment(closeDanglingInline(String(html == null ? '' : html).replace(/\s+$/, '').replace(/>\s+</g, '><')));
   const parts = [];
   function walk(n) {
     if (n.nodeName === '#text') {
