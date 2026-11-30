@@ -1,5 +1,5 @@
 <p align="center">  
-  <img src="docs/logo.svg" alt="UpKram" width="120">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/logo.svg" alt="UpKram" width="120">  
 </p>
 
 <h1 align="center">UpKram</h1>
@@ -7,23 +7,23 @@
 <p align="center">一个"直接出成品页面"的 Markdown 解析器</p>
 
 <p align="center">  
-  <img src="docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
 </p>
 
 <p align="center">  
-  <img src="docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
 </p>
 
 <p align="center">  
-  <img src="docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
 </p>
 
 <p align="center">  
-  <img src="docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
 </p>
 
 <p align="center">  
-  <img src="docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
+  <img src="https://raw.githubusercontent.com/cuizihang1145/UpKram/main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
 </p>
 
 > 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
@@ -111,15 +111,16 @@ const html = UpKram.renderMarkdown('# 标题\n\n段落。');
 const { renderMarkdown, validate } = require('./upkram-ni.js');
 ```
 
-两个文件都是 IIFE + CommonJS 导出：`module.exports` 可用，浏览器里挂到 `window.KSMarkdown`。仓库**没有提供 ESM 构建**；在 `"type": "module"` 的项目里请用 `createRequire` 或打包器的 CJS 互操作。
+两个文件都是 IIFE + CommonJS 导出：`module.exports` 可用，浏览器里挂到 `window.KSMarkdown`。另外提供 ESM 包装（`upkram.mjs`、`upkram-ni.mjs`、`upkram-all.mjs`），`"type": "module"` 的项目可直接 `import`。
 
 ### npm / CDN
 
-仓库目前**没有发布到 npm**，也没有官方 CDN 包。三种可行做法：
+已发布到 npm：`npm install upkram`。默认入口是无交互版 `upkram-ni.js`（`require('upkram')` / `import 'upkram'`），完整版走 `upkram/all`；附 TypeScript 类型声明，CSS 走 `upkram/upkram-all.css`（另有 `upkram-fa.css`、`upkram-nofa.css`）。
+
+不用 npm 时还有两种做法：
 
 1. 复制文件到项目（最稳）。
-2. `git submodule add https://github.com/cuizihang1145/UpKram.git vendor/upkram`。
-3. jsDelivr 的 GitHub 直链：`https://cdn.jsdelivr.net/gh/cuizihang1145/UpKram@main/upkram-all.js`。仓库是公开的，直链可直接用；`@main` 永久指向 main 分支，内容随日常提交更新（jsDelivr 有缓存，更新可能有短暂延迟）。国内网络访问 jsDelivr 可能不稳，生产环境建议走方式 1 或 2。
+2. jsDelivr 的 GitHub 直链：`https://cdn.jsdelivr.net/gh/cuizihang1145/UpKram@main/upkram-all.js`。仓库是公开的，直链可直接用；`@main` 永久指向 main 分支，内容随日常提交更新（jsDelivr 有缓存，更新可能有短暂延迟）。国内网络访问 jsDelivr 可能不稳，生产环境建议走 npm 或方式 1。
 
 ### 可选依赖
 
