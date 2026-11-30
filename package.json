@@ -1,0 +1,76 @@
+{
+  "name": "upkram",
+  "version": "1.0.5",
+  "description": "A serious Markdown/GFM engine with 100% CommonMark and GFM conformance, plugin API, lint engine and source-positioned AST.",
+  "license": "MIT",
+  "main": "./upkram-ni.js",
+  "browser": "./upkram-all.js",
+  "types": "./upkram.d.ts",
+  "exports": {
+    ".": {
+      "types": "./upkram.d.ts",
+      "import": "./upkram.mjs",
+      "require": "./upkram-ni.js"
+    },
+    "./ni": {
+      "types": "./upkram.d.ts",
+      "import": "./upkram-ni.mjs",
+      "require": "./upkram-ni.js"
+    },
+    "./all": {
+      "types": "./upkram.d.ts",
+      "import": "./upkram-all.mjs",
+      "require": "./upkram-all.js"
+    },
+    "./upkram-all.css": "./upkram-all.css",
+    "./upkram-fa.css": "./upkram-fa.css",
+    "./upkram-nofa.css": "./upkram-nofa.css",
+    "./webfonts/*": "./webfonts/*"
+  },
+  "files": [
+    "upkram-ni.js",
+    "upkram-all.js",
+    "upkram-all.css",
+    "upkram-fa.css",
+    "upkram-nofa.css",
+    "webfonts/fa-solid-900.woff2",
+    "webfonts/fa-brands-400.woff2",
+    "webfonts/fa-regular-400.woff2",
+    "upkram.mjs",
+    "upkram-ni.mjs",
+    "upkram-all.mjs",
+    "upkram.d.ts",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "./upkram-all.js",
+    "./upkram-all.mjs"
+  ],
+  "keywords": [
+    "markdown",
+    "gfm",
+    "commonmark",
+    "parser",
+    "renderer",
+    "ssr",
+    "ast"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cuizihang1145/UpKram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cuizihang1145/UpKram/issues"
+  },
+  "homepage": "https://github.com/cuizihang1145/UpKram#readme",
+  "scripts": {
+    "lint": "node bench/lint.js",
+    "test:spec": "node bench/spec-test.js",
+    "test:gfm": "node bench/gfm-test.js",
+    "test:determinism": "node bench/determinism.js",
+    "test:extra": "node bench/extra.js",
+    "test:diff": "node bench/differential.js",
+    "report": "node bench/report.js"
+  }
+}

@@ -1,21 +1,21 @@
 {
   "spec": "GFM (github.github.com/gfm)",
   "exampleCount": 677,
-  "generatedAt": "2026-11-30T05:11:07.526Z",
+  "generatedAt": "2026-11-30T10:28:05.351Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "total": 677,
-      "exact": 272,
-      "dom": 459,
-      "text": 543,
+      "exact": 292,
+      "dom": 576,
+      "text": 595,
       "relaxed": 677,
       "crashes": 0,
-      "exactRate": 0.4017725258493353,
-      "domRate": 0.6779911373707533,
+      "exactRate": 0.43131462333825704,
+      "domRate": 0.8508124076809453,
       "relaxedRate": 1,
-      "textRate": 0.8020679468242246,
-      "avgSim": 0.799952906014309,
+      "textRate": 0.8788774002954209,
+      "avgSim": 0.8756590754299831,
       "failures": []
     },
     "markdown-it": {

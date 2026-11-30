@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T05:11:12.097Z",
+  "generatedAt": "2026-11-30T10:28:09.091Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 845.2,
+      "installedKB": 877.5,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -696,7 +696,8 @@
       "wordCount": true,
       "plainText": true,
       "meta": true,
-      "plugins": false,
+      "plugins": true,
+      "lint": true,
       "browserWidgets": true,
       "htmlToMarkdown": true,
       "i18n": true,
@@ -712,6 +713,7 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
+      "lint": false,
       "browserWidgets": false,
       "htmlToMarkdown": false,
       "i18n": false,
@@ -727,6 +729,7 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
+      "lint": false,
       "browserWidgets": false,
       "htmlToMarkdown": false,
       "i18n": false,
@@ -742,6 +745,7 @@
       "plainText": false,
       "meta": false,
       "plugins": false,
+      "lint": false,
       "browserWidgets": false,
       "htmlToMarkdown": false,
       "i18n": false,
@@ -757,6 +761,7 @@
       "plainText": false,
       "meta": false,
       "plugins": false,
+      "lint": false,
       "browserWidgets": false,
       "htmlToMarkdown": false,
       "i18n": false,
@@ -772,6 +777,7 @@
       "plainText": false,
       "meta": false,
       "plugins": true,
+      "lint": false,
       "browserWidgets": false,
       "htmlToMarkdown": false,
       "i18n": false,
@@ -781,6 +787,10 @@
   },
   "upExtras": {
     "exportedApi": [
+      "usePlugin",
+      "listPlugins",
+      "lintMarkdown",
+      "lintRules",
       "parseToAst",
       "tokenizeInline",
       "renderMarkdown",
@@ -829,6 +839,12 @@
     "ISSUE-9 AST 代码标记命名空间": true,
     "setext 标题首字符为链接": true,
     "嵌套列表不传染松紧": true,
+    "AST 位置覆盖语法标记": true,
+    "AST 每个节点都有合法 position": true,
+    "Lint 11 条规则已注册": true,
+    "Lint 新增规则命中": true,
+    "Lint 规则筛选与级别覆盖": true,
+    "插件注册覆盖与卸载恢复": true,
     "ISSUE-4 ni 代码块 ID 稳定": true
   },
   "errors": {

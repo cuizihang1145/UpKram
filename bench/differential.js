@@ -151,7 +151,27 @@ for (const c of [
 ]) cases.push({ kind: 'edge', md: c.md, cfg: c.cfg });
 
 let crashes = 0, parityFails = 0, roundtripFails = 0, determinismFails = 0, lossyNonConvergent = 0;
-let astParityFails = 0, tokenParityFails = 0, apiCrashes = 0;
+let astParityFails = 0, tokenParityFails = 0, apiCrashes = 0, posFails = 0;
+
+// Every AST node must carry a well-formed position; root starts at 1:1/offset 0.
+function checkPositions(ast, src) {
+  let bad = 0;
+  (function walk(n, isRoot) {
+    if (!n || typeof n !== 'object') return;
+    if (n.type) {
+      const p = n.position;
+      if (!p || !p.start || !p.end || typeof p.start.line !== 'number' || typeof p.start.offset !== 'number'
+        || p.end.offset < p.start.offset || p.start.line < 1 || p.start.column < 1) bad++;
+      else if (isRoot && (p.start.offset !== 0 || p.start.line !== 1 || p.start.column !== 1)) bad++;
+      else if (!isRoot && p.end.line < p.start.line) bad++;
+    }
+    const kids = n.children || n.items || [];
+    for (const k of kids) walk(k, false);
+    if (Array.isArray(n.headers)) for (const h of n.headers) walk(h, false);
+    if (Array.isArray(n.rows)) for (const row of n.rows) if (Array.isArray(row)) for (const cell of row) walk(cell, false);
+  })(ast, true);
+  return bad === 0;
+}
 const failures = [];
 function fail(type, c, detail, stack) {
   c.stack = stack;
@@ -175,6 +195,7 @@ for (const c of cases) {
   const astA = tryApi(All.parseToAst, c.md, c.cfg), astB = tryApi(Ni.parseToAst, c.md, c.cfg);
   if (!astA.ok || !astB.ok) { apiCrashes++; fail('api-crash', c, (astA.err || '') + ' | ' + (astB.err || '')); }
   else if (astA.json !== astB.json) { astParityFails++; fail('ast-parity', c, 'all=' + astA.json.slice(0, 180) + ' ni=' + astB.json.slice(0, 180)); }
+  else if (!checkPositions(All.parseToAst(c.md, c.cfg), c.md)) { posFails++; fail('position', c, 'malformed or missing node positions'); }
   const tokA = tryApi(All.tokenizeInline, c.md, c.cfg), tokB = tryApi(Ni.tokenizeInline, c.md, c.cfg);
   if (!tokA.ok || !tokB.ok) { apiCrashes++; fail('api-crash', c, (tokA.err || '') + ' | ' + (tokB.err || '')); }
   else if (tokA.json !== tokB.json) { tokenParityFails++; fail('token-parity', c, 'all=' + tokA.json.slice(0, 180) + ' ni=' + tokB.json.slice(0, 180)); }
@@ -212,14 +233,14 @@ const result = {
   total,
   kinds: KINDS.concat(['edge']),
   crashes, parityFails, roundtripFails, determinismFails, lossyNonConvergent,
-  astParityFails, tokenParityFails, apiCrashes,
-  pass: total - crashes - parityFails - roundtripFails - determinismFails - astParityFails - tokenParityFails - apiCrashes,
+  astParityFails, tokenParityFails, apiCrashes, posFails,
+  pass: total - crashes - parityFails - roundtripFails - determinismFails - astParityFails - tokenParityFails - apiCrashes - posFails,
   failures
 };
 const p = save('differential.json', result);
 console.log('Differential fuzz: ' + result.pass + '/' + total + ' pass');
 console.log('  crash ' + crashes + ' | parity ' + parityFails + ' | roundtrip ' + roundtripFails + ' | determinism ' + determinismFails + ' | lossy non-convergent ' + lossyNonConvergent);
-console.log('  AST parity ' + astParityFails + ' | token parity ' + tokenParityFails + ' | API crash ' + apiCrashes);
+console.log('  AST parity ' + astParityFails + ' | token parity ' + tokenParityFails + ' | API crash ' + apiCrashes + ' | position ' + posFails);
 console.log('  saved: ' + p);
 if (failures.length) {
   console.log('  first failures:');

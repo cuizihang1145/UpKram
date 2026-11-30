@@ -36,7 +36,7 @@ UpKram 不是最小实现，也不是 CommonMark 的逐条复刻。它把三类�
 - **技术写作方言**：87 种 `:::` 容器、44 个 `::` 行内指令、127 个节点渲染器，外加变量/宏、图表编号与交叉引用、Critic 标记、定义列表。
 - **成品页面能力**：标题折叠与锚点、代码复制/折叠/换行、目录联动、图片灯箱、Mermaid 缩放、表格排序与 CSV 导出、测验/投票/闪卡。
 
-> 设计取向：**默认输出"能直接看的页面"，而不是"最纯净的 HTML"**。需要标准、干净、无增强的输出时，使用 `preset: 'commonmark'` 或逐项关闭配置。
+> 设计取向：**默认输出"能直接看的页面"，而不是"最纯净的 HTML"**。需要标准、干净、无增强的输出时，使用 `preset: 'commonmark'`（一键规范模式）；GFM 用 `preset: 'gfm'`。
 
 ---
 
@@ -49,7 +49,8 @@ UpKram 不是最小实现，也不是 CommonMark 的逐条复刻。它把三类�
 - **文章级配置**：`:::cfg` 可以在文档内部改配置，`locked` 可以禁止文章改宿主关心的键。
 - **10 种界面语言**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，每种 103 条词条，支持复数规则与逐条覆盖。
 - **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告；`validateSecurity()` 额外检查不安全 URL、图片地址与二维码隐私风险。
-- **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，便于静态分析与自定义工具链。
+- **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，节点带源码位置；`lintMarkdown()` 基于它做写作质量检查，`usePlugin()` 允许覆盖渲染器。
+- **npm 包**：`import`/`require` 均可用，附 TypeScript 类型声明；默认走无交互版，`upkram/all` 走完整版。
 - **默认安全边界清晰**：`html:false` 转义原始 HTML，链接协议白名单，图片协议白名单；但**默认 `html:true` 不消毒**，处理用户内容必须显式关闭。
 
 ---
@@ -241,6 +242,8 @@ const html = renderMarkdown(md, {
 | `tokenizeInline`                                 |        ✓        |        ✓       |
 | `validate`                                       |        ✓        |        ✓       |
 | `validateSecurity`                               |        ✓        |        ✓       |
+| `lintMarkdown` / `lintRules`                     |        ✓        |        ✓       |
+| `usePlugin` / `listPlugins`                      |        ✓        |        ✓       |
 | `countWords`                                     |        ✓        |        ✓       |
 | `markdownToPlainText`                            |        ✓        |        ✓       |
 | `initScrollFade`                                 |        ✓        |        ✓       |
@@ -252,7 +255,7 @@ const html = renderMarkdown(md, {
 
 浏览器全局：
 
-- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`markdownToPlainText`、`countWords`、`initScrollFade`。
+- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`usePlugin`、`listPlugins`、`markdownToPlainText`、`countWords`、`initScrollFade`。
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
 - 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
@@ -325,7 +328,12 @@ const ast = parseToAst('# Hi\n\n**bold** [x](/u)');
 // ast.children[0] => { type: 'heading', depth: 1, id: 'hi', children: [{ type: 'text', value: 'Hi' }] }
 ```
 
-节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内指令等 UpKram 扩展语法也会出现在树里。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
+节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内指令等 UpKram 扩展语法也会出现在树里。每个节点还带一个 `position: { start, end }`，其中 `start` / `end` 都是 `{ line, column, offset }`（行号与列号从 1 起、offset 从 0 起）；区间覆盖完整语法标记（标题含 `#`、强调含 `**`、引用含 `>`、围栏代码块含首尾围栏），`root` 从 `1:1 / offset 0` 到文末，可直接用于编辑器选区与 Source Map。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
+
+```js
+parseToAst('# Hi').children[0].position
+// => { start: { line: 1, column: 3, offset: 2 }, end: { line: 1, column: 5, offset: 4 } }
+```
 
 ### `tokenizeInline(text, userConfig?, options?)`
 
@@ -383,6 +391,52 @@ validateSecurity('::qr[https://x.com/?token=abc]::')
 | `parse-error`     | 解析或渲染抛异常                            | `message`             |
 
 注意：这是**保守检查**，不是消毒器；它不会告诉你原始 HTML 是否安全（读取时强制 `html:false`），也不能替代 CSP 与专业消毒器。
+
+### `lintMarkdown(markdown, userConfig?, options?)`
+
+写作质量与可访问性检查，返回带源码位置的诊断数组（按行号排序）。
+
+```js
+lintMarkdown('# T\n\n![](noalt.png)\n\n[link](https://x.com)\n\n#### Jump')
+// => [{ rule: 'imageAlt', severity: 'warning', message: '图片缺少 alt 文本', position: {...} }, ...]
+```
+
+内置规则见 `lintRules`：
+
+| 规则                     | 默认级别    | 触发条件                    |
+| ---------------------- | ------- | ----------------------- |
+| `headingOrder`         | `warning` | 标题层级跳跃（h1 → h3）        |
+| `duplicateHeadingId`   | `error` | 两个标题生成相同 id            |
+| `duplicateHeadingText` | `warning` | 两个标题文本相同（id 会自动去重，此项检查原文） |
+| `imageAlt`             | `warning` | 图片没有 alt 文本             |
+| `externalLinkRel`      | `warning` | 外链缺 `rel="noopener"`      |
+| `emptyLinkText`        | `warning` | 链接文本为空                  |
+| `brokenReference`      | `error` | 引用链接 `[x][ref]` 缺少对应定义 |
+| `duplicateDefinition`  | `warning` | 重复的引用定义 `[ref]:`        |
+| `emptyHeading`         | `warning` | 空标题                      |
+| `inlineHtml`           | `info`  | 出现原始 HTML               |
+| `trailingSpace`        | `info`  | 行尾有多余空格                |
+
+`options` 支持 `{ rules: ['imageAlt', ...] }`（只跑指定规则）与 `{ severity: { imageAlt: 'error' } }`（覆盖级别）。CLI：`node bench/lint.js file.md [--rules=...] [--json]`；退出码在有 `error` 级诊断时为 1。
+
+### `usePlugin(plugin)` / `listPlugins()`
+
+注册插件，返回卸载函数。插件只影响显式注册的实例，不传插件时渲染与旧版逐字节一致。
+
+```js
+const dispose = usePlugin({
+  name: 'demo',
+  renderers: { heading: (node) => `<h${node.depth}>${node.children[0].value}</h${node.depth}>` },
+  before: (html) => html.replace(/TODO/g, '待办'),
+  after: (html) => html
+});
+listPlugins(); // => ['demo']
+dispose();     // 恢复内置渲染器
+```
+
+- `renderers` 按节点类型覆盖 `RENDERERS` 里的渲染函数；卸载时恢复原函数。
+- `before(html, ctx)` / `after(html, ctx)` 返回字符串时替换输出，返回空则忽略。
+- 插件是**进程级**注册，适合 Node 服务启动时配置；不要在并发渲染中动态增删。
 
 ### `countWords(markdown)`
 
@@ -498,15 +552,15 @@ renderMarkdown(md, {
 
 ### 规范测试开关
 
-下面三个键是**测试适配器传入的开关**，源码默认值保持原行为，不改任何既有可配置项：
+下面三个键是**可选的内部开关**，源码默认值保持原行为，不改任何既有可配置项：
 
-| 键                | 测试取值    | 源码默认行为                            |
+| 键                | 规范取值    | 源码默认行为                            |
 | ---------------- | ------- | --------------------------------- |
 | `wikilink`       | `false` | Wiki 链接 `[[foo]]` 默认开启；关闭后按普通文本解析 |
 | `disallowedhtml` | `true`  | GFM 禁止的原始 HTML 标签默认原样保留；开启后按规范转义  |
 | `gfmsingletilde` | `true`  | 单波浪线删除线默认关闭（`false`），仅 GFM 扩展章节开启 |
 
-规范套件的完整传参与结果见[兼容性](#兼容性)。
+普通调用**不必手动传这些键**：用 `preset: 'commonmark' / 'gfm-core' / 'gfm'` 即可一键获得规范语义（见[一键规范模式](#一键规范模式-preset)）。规范套件的传参与结果见[兼容性](#兼容性)。
 
 > **`locked` 与配置覆盖的优先级**：`locked` 里的键不会被 `:::cfg` 改写，改写时会推一条 `locked` 警告。
 >
@@ -526,19 +580,27 @@ renderMarkdown(md, {
 | `i18n`   | 对象，按 key 覆盖任意词条；传字符串时当作语言用                                                      |
 | `env`    | 条件容器使用的环境对象，如 `{ mode: 'print', lang: 'de', role: 'admin', roles: ['editor'] }` |
 | `locked` | 配置键数组，禁止文章内 `:::cfg` 修改这些键                                                      |
-| `preset` | `'commonmark'` 时应用标准模式预设                                                        |
+| `preset` | `'commonmark'` / `'gfm-core'` / `'gfm'`，一键切换规范模式（见下）                              |
 
-### `preset: 'commonmark'`
+### 一键规范模式 `preset`
 
 ```js
-renderMarkdown(md, { preset: 'commonmark' });
+renderMarkdown(md, { preset: 'commonmark' }); // CommonMark 0.30 口径
+renderMarkdown(md, { preset: 'gfm-core' });   // GFM 核心章节（不含扩展章节的裸链接/危险 HTML）
+renderMarkdown(md, { preset: 'gfm' });        // GFM 完整口径（含扩展章节）
 ```
 
-关闭 18 项：`html`、`smartypants`、`breaks`、`zoom`、`emoji`、`decorations`、`anchor`、`links`、`toc`、`chat`、`scr`、`abbr`、`blanklines`、`autocollage`、`headingline`、`dropcap`、`lazycontinuation`、`tableexport`。
+三个预设在关闭页面增强（智能标点、软换行 `<br>`、锚点按钮、目录、灯箱、代码 wrapper、表情、装饰等）的基础上，直接把规范语义开关设到位：**`lazycontinuation:true`、`wikilink:false`**；不同点只在：
 
-它不会关闭：`gfm`、`table`、`tasklist`、`strike`、`autolink`、`footnote`、`math`、`hljs`、`katex`、`mermaid`、`containers`、`tip`、`copy`。因此在完整版里代码块仍是 `.code-block-wrapper` 组件，只是图片变回裸 `<img>`、没有锚点按钮、没有目录；`tip` 不在预设里，`::term` / `::note` 的 `data-tip` 照旧输出。
+| 预设             | `gfm`  | `autolink` | `gfmsingletilde` | `disallowedhtml` | 用途                     |
+| -------------- | ------ | ---------- | ---------------- | ---------------- | ---------------------- |
+| `'commonmark'` | `false`| `false`    | 默认（`false`）       | 默认                | CommonMark 0.30 全部 652 例  |
+| `'gfm-core'`   | 默认    | `false`    | `true`           | 默认                | GFM 核心章节（编号 < 622）   |
+| `'gfm'`        | 默认    | `true`     | `true`           | `true`           | GFM 全部 677 例          |
 
-预设只是"少一些增强"，**不是**规范测试配置；两套官方规范的实测结果见[兼容性](#兼容性)。上节[规范测试开关](#规范测试开关)列出的参数才是规范套件使用的口径。
+`gfm:false` 会联动关掉表格、任务列表、删除线、裸链接；`commonmark` 预设因此是纯 CommonMark 语义。`html` 保持默认（`true`）——规范里的原始 HTML 例子必须原样保留，关掉会挂规范测试；其余页面增强由预设统一关掉。
+
+预设的语义由**源码内置**，不新增也不修改任何配置项默认值；不传 `preset` 时渲染结果与旧版逐字节一致。规范套件的适配层现在只传 `{preset:'commonmark'}` 与 `{preset:'gfm-core'/'gfm'}`，即可复现[兼容性](#兼容性)一节的 100%。需要更细粒度时仍可显式传配置覆盖预设里的单个键。
 
 ### 文章级配置 `:::cfg`
 
@@ -2855,13 +2917,14 @@ function renderNode(node, ctx) {
 | CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 增强感知语义 DOM |
 | GFM             | 677 例 | 677 / 677（100.0%） | 增强感知语义 DOM |
 
-「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 41.4%（CommonMark）/ 40.2%（GFM），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 393/393 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
+「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 44.5%（CommonMark）/ 43.1%（GFM，均在一键 preset 口径下），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 404/404 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
 
-规范测试按标准语义在测试适配器传参，**源码既有配置默认值一律未改**：
+规范测试现在直接用内置 preset，**源码既有配置默认值一律未改**：
 
-- CommonMark：`{lazycontinuation:true, autolink:false, wikilink:false}`。
-- GFM 核心章节：`{lazycontinuation:true, autolink:false, gfmsingletilde:true, wikilink:false}`。
-- GFM 扩展章节（编号 ≥ 622）：`{lazycontinuation:true, autolink:true, gfmsingletilde:true, disallowedhtml:true, wikilink:false}`。
+- CommonMark：`{preset:'commonmark'}`。
+- GFM 核心章节：`{preset:'gfm-core'}`；扩展章节（编号 ≥ 622）：`{preset:'gfm'}`。
+
+两者等价于此前的逐项传参（`{lazycontinuation:true, autolink:false/true, wikilink:false, gfmsingletilde:true, disallowedhtml:true}`，CommonMark 另加 `gfm:false`），不再需要手配一堆开关。
 
 `upkram-all.js`（完整版）与 `upkram-ni.js`（SSR / 无交互版）同步实现，语义抽样 8/8 一致；两者的代码块包装、图片壳等输出格式差异属于既有设计，不是符合度差异。[与 CommonMark 的差异](#与-commonmark-的差异)一节描述的是**源码默认配置**下的行为取舍，与上述测试口径不同。
 

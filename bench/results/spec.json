@@ -1,23 +1,23 @@
 {
   "spec": "CommonMark 0.30",
   "exampleCount": 652,
-  "generatedAt": "2026-11-30T05:11:05.200Z",
+  "generatedAt": "2026-11-30T10:28:03.788Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "version": "main@ee3fca3",
       "total": 652,
-      "exact": 270,
-      "dom": 453,
-      "text": 520,
+      "exact": 290,
+      "dom": 560,
+      "text": 570,
       "relaxed": 652,
       "crashes": 0,
-      "exactRate": 0.41411042944785276,
-      "domRate": 0.6947852760736196,
+      "exactRate": 0.4447852760736196,
+      "domRate": 0.8588957055214724,
       "relaxedRate": 1,
-      "textRate": 0.7975460122699386,
-      "avgSim": 0.7988728933634481,
-      "totalMs": 109.05610000000011,
+      "textRate": 0.8742331288343558,
+      "avgSim": 0.8732850407679748,
+      "totalMs": 124.88489999999979,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -31,23 +31,23 @@
         },
         "Backslash escapes": {
           "total": 13,
-          "dom": 7,
+          "dom": 9,
           "exact": 3,
-          "text": 8,
+          "text": 10,
           "relaxed": 13,
-          "rate": 0.5384615384615384,
+          "rate": 0.6923076923076923,
           "relaxedRate": 1,
-          "avgSim": 0.6615064829350545
+          "avgSim": 0.7226582940868655
         },
         "Entity and numeric character references": {
           "total": 17,
-          "dom": 9,
-          "exact": 7,
-          "text": 13,
+          "dom": 15,
+          "exact": 9,
+          "text": 15,
           "relaxed": 17,
-          "rate": 0.5294117647058824,
+          "rate": 0.8823529411764706,
           "relaxedRate": 1,
-          "avgSim": 0.6919434440442844
+          "avgSim": 0.8847539015606243
         },
         "Precedence": {
           "total": 1,
@@ -61,213 +61,213 @@
         },
         "Thematic breaks": {
           "total": 19,
-          "dom": 15,
-          "exact": 13,
-          "text": 16,
+          "dom": 18,
+          "exact": 14,
+          "text": 18,
           "relaxed": 19,
-          "rate": 0.7894736842105263,
+          "rate": 0.9473684210526315,
           "relaxedRate": 1,
-          "avgSim": 0.8607232366630864
+          "avgSim": 0.9484425349087002
         },
         "ATX headings": {
           "total": 18,
-          "dom": 16,
+          "dom": 17,
           "exact": 3,
           "text": 17,
           "relaxed": 18,
-          "rate": 0.8888888888888888,
+          "rate": 0.9444444444444444,
           "relaxedRate": 1,
-          "avgSim": 0.9085411942554799
+          "avgSim": 0.945578231292517
         },
         "Setext headings": {
           "total": 27,
-          "dom": 18,
+          "dom": 25,
           "exact": 4,
-          "text": 22,
+          "text": 25,
           "relaxed": 27,
-          "rate": 0.6666666666666666,
+          "rate": 0.9259259259259259,
           "relaxedRate": 1,
-          "avgSim": 0.8034041171296075
+          "avgSim": 0.9291055761643997
         },
         "Indented code blocks": {
           "total": 12,
-          "dom": 2,
+          "dom": 3,
           "exact": 0,
           "text": 3,
           "relaxed": 12,
-          "rate": 0.16666666666666666,
+          "rate": 0.25,
           "relaxedRate": 1,
-          "avgSim": 0.21198934339096068
+          "avgSim": 0.26767325217459986
         },
         "Fenced code blocks": {
           "total": 29,
-          "dom": 1,
+          "dom": 3,
           "exact": 1,
           "text": 3,
           "relaxed": 29,
-          "rate": 0.034482758620689655,
+          "rate": 0.10344827586206896,
           "relaxedRate": 1,
-          "avgSim": 0.1003991356208105
+          "avgSim": 0.11887204202475138
         },
         "HTML blocks": {
           "total": 44,
-          "dom": 39,
+          "dom": 40,
           "exact": 37,
           "text": 41,
           "relaxed": 44,
-          "rate": 0.8863636363636364,
+          "rate": 0.9090909090909091,
           "relaxedRate": 1,
-          "avgSim": 0.9240562631144513
+          "avgSim": 0.9331471722053604
         },
         "Link reference definitions": {
           "total": 27,
-          "dom": 19,
-          "exact": 4,
-          "text": 22,
+          "dom": 25,
+          "exact": 6,
+          "text": 25,
           "relaxed": 27,
-          "rate": 0.7037037037037037,
+          "rate": 0.9259259259259259,
           "relaxedRate": 1,
-          "avgSim": 0.8642673593653988
+          "avgSim": 0.9316239316239316
         },
         "Paragraphs": {
           "total": 8,
-          "dom": 2,
-          "exact": 1,
+          "dom": 6,
+          "exact": 2,
           "text": 7,
           "relaxed": 8,
-          "rate": 0.25,
+          "rate": 0.75,
           "relaxedRate": 1,
-          "avgSim": 0.5061431623931625
+          "avgSim": 0.8012820512820512
         },
         "Blank lines": {
           "total": 1,
-          "dom": 0,
+          "dom": 1,
           "exact": 0,
           "text": 1,
           "relaxed": 1,
-          "rate": 0,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.5
+          "avgSim": 1
         },
         "Block quotes": {
           "total": 25,
-          "dom": 10,
+          "dom": 21,
           "exact": 0,
           "text": 21,
           "relaxed": 25,
-          "rate": 0.4,
+          "rate": 0.84,
           "relaxedRate": 1,
-          "avgSim": 0.653658120097724
+          "avgSim": 0.8492944837340876
         },
         "List items": {
           "total": 48,
-          "dom": 27,
+          "dom": 32,
           "exact": 17,
           "text": 32,
           "relaxed": 48,
-          "rate": 0.5625,
+          "rate": 0.6666666666666666,
           "relaxedRate": 1,
-          "avgSim": 0.6713828682371207
+          "avgSim": 0.7142453073780056
         },
         "Lists": {
           "total": 27,
-          "dom": 19,
+          "dom": 22,
           "exact": 8,
           "text": 22,
           "relaxed": 27,
-          "rate": 0.7037037037037037,
+          "rate": 0.8148148148148148,
           "relaxedRate": 1,
-          "avgSim": 0.8157536722708033
+          "avgSim": 0.8525266306123891
         },
         "Code spans": {
           "total": 22,
-          "dom": 19,
-          "exact": 19,
-          "text": 21,
+          "dom": 22,
+          "exact": 20,
+          "text": 22,
           "relaxed": 22,
-          "rate": 0.8636363636363636,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.9696969696969698
+          "avgSim": 1
         },
         "Emphasis and strong emphasis": {
           "total": 131,
-          "dom": 123,
-          "exact": 111,
-          "text": 125,
+          "dom": 131,
+          "exact": 117,
+          "text": 131,
           "relaxed": 131,
-          "rate": 0.9389312977099237,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.9817642069550466
+          "avgSim": 1
         },
         "Links": {
           "total": 90,
-          "dom": 77,
-          "exact": 16,
-          "text": 86,
+          "dom": 90,
+          "exact": 17,
+          "text": 90,
           "relaxed": 90,
-          "rate": 0.8555555555555555,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.9375611036137351
+          "avgSim": 1
         },
         "Images": {
           "total": 22,
-          "dom": 2,
-          "exact": 1,
-          "text": 3,
+          "dom": 22,
+          "exact": 2,
+          "text": 22,
           "relaxed": 22,
-          "rate": 0.09090909090909091,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.40118423243423235
+          "avgSim": 1
         },
         "Autolinks": {
           "total": 19,
-          "dom": 15,
+          "dom": 19,
           "exact": 8,
           "text": 19,
           "relaxed": 19,
-          "rate": 0.7894736842105263,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.9398496240601503
+          "avgSim": 1
         },
         "Raw HTML": {
           "total": 21,
-          "dom": 13,
-          "exact": 10,
-          "text": 14,
+          "dom": 21,
+          "exact": 15,
+          "text": 21,
           "relaxed": 21,
-          "rate": 0.6190476190476191,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.8492063492063492
+          "avgSim": 1
         },
         "Hard line breaks": {
           "total": 15,
-          "dom": 13,
+          "dom": 8,
           "exact": 3,
           "text": 15,
           "relaxed": 15,
-          "rate": 0.8666666666666667,
+          "rate": 0.5333333333333333,
           "relaxedRate": 1,
-          "avgSim": 0.9333333333333333
+          "avgSim": 0.7111111111111111
         },
         "Soft line breaks": {
           "total": 2,
-          "dom": 0,
+          "dom": 2,
           "exact": 0,
           "text": 2,
           "relaxed": 2,
-          "rate": 0,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.33333333333333337
+          "avgSim": 1
         },
         "Textual content": {
           "total": 3,
-          "dom": 2,
+          "dom": 3,
           "exact": 2,
-          "text": 2,
+          "text": 3,
           "relaxed": 3,
-          "rate": 0.6666666666666666,
+          "rate": 1,
           "relaxedRate": 1,
-          "avgSim": 0.888888888888889
+          "avgSim": 1
         }
       },
       "failures": []
@@ -286,7 +286,7 @@
       "relaxedRate": 0.9969325153374233,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9932661408121526,
-      "totalMs": 50.4486000000001,
+      "totalMs": 56.102399999999996,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -572,7 +572,7 @@
       "relaxedRate": 0.9861963190184049,
       "textRate": 0.995398773006135,
       "avgSim": 0.9889278410750801,
-      "totalMs": 87.03370000000008,
+      "totalMs": 93.28120000000004,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -914,7 +914,7 @@
       "relaxedRate": 0.9969325153374233,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9932661408121526,
-      "totalMs": 39.02950000000008,
+      "totalMs": 41.434199999999976,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1200,7 +1200,7 @@
       "relaxedRate": 0.99079754601227,
       "textRate": 0.9969325153374233,
       "avgSim": 0.9976044405492255,
-      "totalMs": 154.58560000000006,
+      "totalMs": 167.15329999999994,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1518,7 +1518,7 @@
       "relaxedRate": 0.5950920245398773,
       "textRate": 0.6993865030674846,
       "avgSim": 0.7469405843062505,
-      "totalMs": 112.14210000000006,
+      "totalMs": 119.38400000000003,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -2392,7 +2392,7 @@
       "n": 12,
       "section": "Backslash escapes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2416,7 +2416,7 @@
       "n": 14,
       "section": "Backslash escapes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2440,7 +2440,7 @@
       "n": 16,
       "section": "Backslash escapes",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2488,7 +2488,7 @@
       "n": 20,
       "section": "Backslash escapes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2548,7 +2548,7 @@
       "n": 25,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2572,7 +2572,7 @@
       "n": 27,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2584,7 +2584,7 @@
       "n": 28,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2692,7 +2692,7 @@
       "n": 37,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2716,7 +2716,7 @@
       "n": 39,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2740,7 +2740,7 @@
       "n": 41,
       "section": "Entity and numeric character references",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2800,7 +2800,7 @@
       "n": 46,
       "section": "Thematic breaks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2836,7 +2836,7 @@
       "n": 49,
       "section": "Thematic breaks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -2908,7 +2908,7 @@
       "n": 55,
       "section": "Thematic breaks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3088,7 +3088,7 @@
       "n": 70,
       "section": "ATX headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3292,7 +3292,7 @@
       "n": 87,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3304,7 +3304,7 @@
       "n": 88,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3340,7 +3340,7 @@
       "n": 91,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3364,7 +3364,7 @@
       "n": 93,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3496,7 +3496,7 @@
       "n": 104,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3508,7 +3508,7 @@
       "n": 105,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3520,7 +3520,7 @@
       "n": 106,
       "section": "Setext headings",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3604,7 +3604,7 @@
       "n": 113,
       "section": "Indented code blocks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3904,7 +3904,7 @@
       "n": 138,
       "section": "Fenced code blocks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -3988,7 +3988,7 @@
       "n": 145,
       "section": "Fenced code blocks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4492,7 +4492,7 @@
       "n": 187,
       "section": "HTML blocks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": false,
         "marked": false,
         "commonmark": false,
@@ -4612,7 +4612,7 @@
       "n": 197,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4756,7 +4756,7 @@
       "n": 209,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4768,7 +4768,7 @@
       "n": 210,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4804,7 +4804,7 @@
       "n": 213,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4840,7 +4840,7 @@
       "n": 216,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4852,7 +4852,7 @@
       "n": 217,
       "section": "Link reference definitions",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4888,7 +4888,7 @@
       "n": 220,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4900,7 +4900,7 @@
       "n": 221,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4912,7 +4912,7 @@
       "n": 222,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4924,7 +4924,7 @@
       "n": 223,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4936,7 +4936,7 @@
       "n": 224,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4960,7 +4960,7 @@
       "n": 226,
       "section": "Paragraphs",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4972,7 +4972,7 @@
       "n": 227,
       "section": "Blank lines",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4984,7 +4984,7 @@
       "n": 228,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -4996,7 +4996,7 @@
       "n": 229,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5008,7 +5008,7 @@
       "n": 230,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5032,7 +5032,7 @@
       "n": 232,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5044,7 +5044,7 @@
       "n": 233,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5104,7 +5104,7 @@
       "n": 238,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5128,7 +5128,7 @@
       "n": 240,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5164,7 +5164,7 @@
       "n": 243,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5212,7 +5212,7 @@
       "n": 247,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5248,7 +5248,7 @@
       "n": 250,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5260,7 +5260,7 @@
       "n": 251,
       "section": "Block quotes",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5392,7 +5392,7 @@
       "n": 262,
       "section": "List items",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5668,7 +5668,7 @@
       "n": 285,
       "section": "List items",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5740,7 +5740,7 @@
       "n": 291,
       "section": "List items",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5752,7 +5752,7 @@
       "n": 292,
       "section": "List items",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5764,7 +5764,7 @@
       "n": 293,
       "section": "List items",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5896,7 +5896,7 @@
       "n": 304,
       "section": "Lists",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5932,7 +5932,7 @@
       "n": 307,
       "section": "Lists",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -5992,7 +5992,7 @@
       "n": 312,
       "section": "Lists",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6256,7 +6256,7 @@
       "n": 334,
       "section": "Code spans",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6364,7 +6364,7 @@
       "n": 343,
       "section": "Code spans",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6400,7 +6400,7 @@
       "n": 346,
       "section": "Code spans",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6472,7 +6472,7 @@
       "n": 352,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6544,7 +6544,7 @@
       "n": 358,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6592,7 +6592,7 @@
       "n": 362,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6796,7 +6796,7 @@
       "n": 379,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6856,7 +6856,7 @@
       "n": 384,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -6976,7 +6976,7 @@
       "n": 394,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -7996,7 +7996,7 @@
       "n": 479,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8008,7 +8008,7 @@
       "n": 480,
       "section": "Emphasis and strong emphasis",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8116,7 +8116,7 @@
       "n": 489,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8164,7 +8164,7 @@
       "n": 493,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": false,
         "marked": false,
         "commonmark": false,
@@ -8248,7 +8248,7 @@
       "n": 500,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8296,7 +8296,7 @@
       "n": 504,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8332,7 +8332,7 @@
       "n": 507,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8440,7 +8440,7 @@
       "n": 516,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8476,7 +8476,7 @@
       "n": 519,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8548,7 +8548,7 @@
       "n": 525,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8608,7 +8608,7 @@
       "n": 530,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8692,7 +8692,7 @@
       "n": 537,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8752,7 +8752,7 @@
       "n": 542,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8860,7 +8860,7 @@
       "n": 551,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -8908,7 +8908,7 @@
       "n": 555,
       "section": "Links",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9100,7 +9100,7 @@
       "n": 571,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9112,7 +9112,7 @@
       "n": 572,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9124,7 +9124,7 @@
       "n": 573,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9136,7 +9136,7 @@
       "n": 574,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9148,7 +9148,7 @@
       "n": 575,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9160,7 +9160,7 @@
       "n": 576,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9172,7 +9172,7 @@
       "n": 577,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9184,7 +9184,7 @@
       "n": 578,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9196,7 +9196,7 @@
       "n": 579,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9208,7 +9208,7 @@
       "n": 580,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9220,7 +9220,7 @@
       "n": 581,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9232,7 +9232,7 @@
       "n": 582,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9244,7 +9244,7 @@
       "n": 583,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9256,7 +9256,7 @@
       "n": 584,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9268,7 +9268,7 @@
       "n": 585,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9280,7 +9280,7 @@
       "n": 586,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9292,7 +9292,7 @@
       "n": 587,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9304,7 +9304,7 @@
       "n": 588,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9316,7 +9316,7 @@
       "n": 589,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9328,7 +9328,7 @@
       "n": 590,
       "section": "Images",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9364,7 +9364,7 @@
       "n": 593,
       "section": "Autolinks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9376,7 +9376,7 @@
       "n": 594,
       "section": "Autolinks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9436,7 +9436,7 @@
       "n": 599,
       "section": "Autolinks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9472,7 +9472,7 @@
       "n": 602,
       "section": "Autolinks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9664,7 +9664,7 @@
       "n": 618,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9676,7 +9676,7 @@
       "n": 619,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9688,7 +9688,7 @@
       "n": 620,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9700,7 +9700,7 @@
       "n": 621,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9724,7 +9724,7 @@
       "n": 623,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9748,7 +9748,7 @@
       "n": 625,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": false,
         "marked": false,
         "commonmark": false,
@@ -9760,7 +9760,7 @@
       "n": 626,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": false,
         "marked": false,
         "commonmark": false,
@@ -9832,7 +9832,7 @@
       "n": 632,
       "section": "Raw HTML",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9844,7 +9844,7 @@
       "n": 633,
       "section": "Hard line breaks",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9856,7 +9856,7 @@
       "n": 634,
       "section": "Hard line breaks",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9868,7 +9868,7 @@
       "n": 635,
       "section": "Hard line breaks",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9880,7 +9880,7 @@
       "n": 636,
       "section": "Hard line breaks",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -9892,7 +9892,7 @@
       "n": 637,
       "section": "Hard line breaks",
       "pass": {
-        "UpKram": true,
+        "UpKram": false,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -10024,7 +10024,7 @@
       "n": 648,
       "section": "Soft line breaks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -10036,7 +10036,7 @@
       "n": 649,
       "section": "Soft line breaks",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
@@ -10048,7 +10048,7 @@
       "n": 650,
       "section": "Textual content",
       "pass": {
-        "UpKram": false,
+        "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,

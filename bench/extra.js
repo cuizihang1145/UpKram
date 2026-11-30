@@ -168,12 +168,12 @@ const upExtras = {
 };
 
 const apiMatrix = {
-  UpKram: { render: true, ast: upExtras.astAccess, tokens: upExtras.tokenAccess, validate: true, wordCount: true, plainText: true, meta: true, plugins: false, browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
-  'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  micromark: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
+  UpKram: { render: true, ast: upExtras.astAccess, tokens: upExtras.tokenAccess, validate: true, wordCount: true, plainText: true, meta: true, plugins: typeof UpKram.usePlugin === 'function', lint: typeof UpKram.lintMarkdown === 'function', browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
+  'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  micromark: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
+  showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
 };
 
 // Explicit assertions for the nine user-reported issues (v1.0.2 list) plus newly found regressions.
@@ -193,7 +193,49 @@ const issueRegressions = (() => {
       return Object.keys(marks).every((k) => marks[k].type === '_codeMark');
     })(),
     'setext 标题首字符为链接': /^<h[12]\b/.test(R('[x](/u)\n---')) && /^<h[12]\b/.test(R('[x](/u)\n===')),
-    '嵌套列表不传染松紧': /<li>a\s*<ul>/.test(R('- a\n  - b\n  c\n\n    d')) && /<li>a\s*<ul>/.test(R('- a\n  - b\n\n  - c')) && /<li>A\s*<ul>/.test(R('- A\n  - b\n\n    c\n\n    d'))
+    '嵌套列表不传染松紧': /<li>a\s*<ul>/.test(R('- a\n  - b\n  c\n\n    d')) && /<li>a\s*<ul>/.test(R('- a\n  - b\n\n  - c')) && /<li>A\s*<ul>/.test(R('- A\n  - b\n\n    c\n\n    d')),
+    'AST 位置覆盖语法标记': (() => {
+      const a = UpKram.parseToAst('# Hi\n\ntext **bold**\n\n> quote\n\n---');
+      const okRoot = a.position && a.position.start.offset === 0 && a.position.start.line === 1;
+      const okHeading = a.children[0].position && a.children[0].position.start.offset === 0 && a.children[0].position.start.column === 1;
+      const okStrong = a.children[1].children[1].position && a.children[1].children[1].position.start.offset === a.children[1].children[1].children[0].position.start.offset - 2;
+      const okQuote = a.children[2].position && a.children[2].position.start.offset === a.children[2].children[0].position.start.offset - 2;
+      const okHR = a.children[3].position && a.children[3].position.start.column === 1;
+      return !!(okRoot && okHeading && okStrong && okQuote && okHR);
+    })(),
+    'AST 每个节点都有合法 position': (() => {
+      const a = UpKram.parseToAst('# H\n\ntext *em* ~~del~~ [l](/u) ![i](a.png) ==m== [[w]] $x$\n\n- a\n\n```js\nx\n```\n\n| a |\n|---|\n| 1 |');
+      let bad = 0;
+      (function walk(n) {
+        if (!n || typeof n !== 'object') return;
+        if (n.type && (!n.position || !n.position.start || !n.position.end || n.position.end.offset < n.position.start.offset)) bad++;
+        const kids = n.children || n.items || (n.headers || []);
+        for (const k of kids) walk(k);
+        if (n.rows) for (const row of n.rows) for (const cell of row) walk(cell);
+      })(a);
+      return bad === 0;
+    })(),
+    'Lint 11 条规则已注册': typeof UpKram.lintMarkdown === 'function' && Object.keys(UpKram.lintRules || {}).length === 11,
+    'Lint 新增规则命中': (() => {
+      const ds = UpKram.lintMarkdown('# Same\n\n# Same\n\n[bad][missing]\n\n[](https://x.com)\n\n[a]: /1\n\n[a]: /2');
+      const keys = ds.map((d) => d.rule);
+      return ['duplicateHeadingText', 'brokenReference', 'emptyLinkText', 'duplicateDefinition', 'externalLinkRel'].every((k) => keys.indexOf(k) >= 0);
+    })(),
+    'Lint 规则筛选与级别覆盖': (() => {
+      const md = '# T\n\n![](x.png)  ';
+      const only = UpKram.lintMarkdown(md, {}, { rules: ['imageAlt'] });
+      const overridden = UpKram.lintMarkdown(md, {}, { rules: ['imageAlt'], severity: { imageAlt: 'error' } });
+      return only.length === 1 && only[0].rule === 'imageAlt' && overridden[0].severity === 'error';
+    })(),
+    '插件注册覆盖与卸载恢复': (() => {
+      const base = UpKram.renderMarkdown('# Hi').trim();
+      const dispose = UpKram.usePlugin({ name: '__test__', renderers: { heading: () => '<CUSTOM/>' } });
+      const overridden = UpKram.renderMarkdown('# Hi').trim();
+      const listed = UpKram.listPlugins().indexOf('__test__') >= 0;
+      dispose();
+      const restored = UpKram.renderMarkdown('# Hi').trim();
+      return overridden.indexOf('<CUSTOM/>') >= 0 && listed && restored === base && UpKram.listPlugins().indexOf('__test__') < 0;
+    })()
   };
   // ISSUE-4 is a documentation correction: ni code-block ids are stable.
   const cb = '```js\n// [!code ++]\n```';

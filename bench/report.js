@@ -67,7 +67,7 @@ function featureTable() {
 const apiItems = [
   ['render', '渲染 HTML'], ['ast', 'AST 访问'], ['tokens', 'Token 流访问'],
   ['validate', '语法校验 / 警告'], ['wordCount', '字数统计'], ['plainText', '纯文本提取'],
-  ['meta', '元数据 API'], ['plugins', '插件生态'], ['browserWidgets', '浏览器交互组件'],
+  ['meta', '元数据 API'], ['plugins', '插件生态'], ['lint', 'Lint 规则引擎'], ['browserWidgets', '浏览器交互组件'],
   ['htmlToMarkdown', 'HTML → Markdown'], ['i18n', '国际化词条'], ['preset', '配置预设'], ['ssrBuild', 'SSR 专用构建']
 ];
 

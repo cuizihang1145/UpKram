@@ -1,8 +1,8 @@
 'use strict';
 // Official CommonMark 0.30 conformance suite (652 examples).
 const { PARSERS, PARSER_NAMES, evaluate, evaluateRelaxed, loadSpec, save, setUpKramSpecConfig } = require('./lib');
-// Test-adapter-only standard semantics (source defaults untouched).
-setUpKramSpecConfig({ lazycontinuation: true, autolink: false, wikilink: false });
+// One-switch standard semantics via the shipped preset (source defaults untouched).
+setUpKramSpecConfig({ preset: 'commonmark' });
 
 const examples = loadSpec('commonmark-spec.txt');
 console.log(`Loaded ${examples.length} official CommonMark examples`);

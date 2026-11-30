@@ -43,9 +43,7 @@ walk(doc, (n) => {
 });
 console.log(`Loaded ${examples.length} official GFM examples`);
 const extendedAutolinkMd = new Set(examples.filter((x) => x.gfmId >= 622).map((x) => x.md));
-setUpKramSpecConfig((s) => extendedAutolinkMd.has(s)
-  ? { lazycontinuation: true, autolink: true, gfmsingletilde: true, disallowedhtml: true, wikilink: false }
-  : { lazycontinuation: true, autolink: false, gfmsingletilde: true, wikilink: false });
+setUpKramSpecConfig((s) => ({ preset: extendedAutolinkMd.has(s) ? 'gfm' : 'gfm-core' }));
 
 const results = {};
 for (const name of PARSER_NAMES) results[name] = { rows: [], crashes: 0 };
