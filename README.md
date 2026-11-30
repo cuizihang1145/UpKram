@@ -48,7 +48,7 @@ UpKram 不是最小实现，也不是 CommonMark 的逐条复刻。它把三类�
 - **确定性 ID**：不传 `seed` 时按文档内容做 FNV-1a 哈希，同一输入永远得到同一份 HTML，SSR 与客户端不会错位。
 - **文章级配置**：`:::cfg` 可以在文档内部改配置，`locked` 可以禁止文章改宿主关心的键。
 - **10 种界面语言**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，每种 103 条词条，支持复数规则与逐条覆盖。
-- **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告。
+- **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告；`validateSecurity()` 额外检查不安全 URL、图片地址与二维码隐私风险。
 - **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，便于静态分析与自定义工具链。
 - **默认安全边界清晰**：`html:false` 转义原始 HTML，链接协议白名单，图片协议白名单；但**默认 `html:true` 不消毒**，处理用户内容必须显式关闭。
 
@@ -240,6 +240,7 @@ const html = renderMarkdown(md, {
 | `parseToAst`                                     |        ✓        |        ✓       |
 | `tokenizeInline`                                 |        ✓        |        ✓       |
 | `validate`                                       |        ✓        |        ✓       |
+| `validateSecurity`                               |        ✓        |        ✓       |
 | `countWords`                                     |        ✓        |        ✓       |
 | `markdownToPlainText`                            |        ✓        |        ✓       |
 | `initScrollFade`                                 |        ✓        |        ✓       |
@@ -251,7 +252,7 @@ const html = renderMarkdown(md, {
 
 浏览器全局：
 
-- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`markdownToPlainText`、`countWords`、`initScrollFade`。
+- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`markdownToPlainText`、`countWords`、`initScrollFade`。
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
 - 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
@@ -357,10 +358,31 @@ validate(':::tip\n未闭合');
 | `ref-missing`       | 图/表/公式引用找不到目标                           | `kind`、`key`               |
 | `dl-hash-invalid`   | 校验和不是十六进制                               | `algo`、`value`             |
 | `dl-hash-length`    | 校验和长度与算法不匹配                             | `algo`、`expected`、`actual` |
+| `ref-invalid-list`  | `::ref` 使用了逗号列表（如 `fig:1,3`），指令原样输出      | `kind`、`key`               |
+| `qr-sensitive-url`  | `::qr` 的 URL 含 token / api_key 等敏感参数         | `value`                    |
 | `locked`            | 文章内 `:::cfg` 试图修改宿主锁定的键                 | `key`                      |
 | `parse-error`       | 解析或渲染抛异常                                | `message`                  |
 
 去重键是 `type + key/kind/value/container`，所以同一个未闭合类型出现多次只报一条（不同 `container` 会分别保留）。
+
+### `validateSecurity(markdown, userConfig?)`
+
+结构校验之外的安全检查。它强制以 `html:false` 解析并渲染一遍，再遍历 AST 找出不安全的 `href` / `src` 与隐私风险；不返回 HTML，也不修改传入配置。
+
+```js
+validateSecurity('<javascript:alert(1)>')
+// => [{ type: 'unsafe-url', attribute: 'href', value: 'javascript:alert(1)' }]
+validateSecurity('::qr[https://x.com/?token=abc]::')
+// => [{ type: 'qr-sensitive-url', value: 'https://x.com/?token=abc' }]
+```
+
+| 类型                | 触发条件                                  | 附带字段                  |
+| ----------------- | ------------------------------------- | --------------------- |
+| `unsafe-url`      | `href` / `url` / `verify` / `src` 命中协议黑名单；图片 `src` 只允许安全协议与 `data:image/png\|gif\|jpeg\|webp`（SVG 数据 URI 也算不安全） | `attribute`、`value` |
+| `qr-sensitive-url`| `::qr` 的 URL 含 `token` / `api_key` / `secret` 等敏感参数 | `value` |
+| `parse-error`     | 解析或渲染抛异常                            | `message`             |
+
+注意：这是**保守检查**，不是消毒器；它不会告诉你原始 HTML 是否安全（读取时强制 `html:false`），也不能替代 CSP 与专业消毒器。
 
 ### `countWords(markdown)`
 
@@ -453,6 +475,7 @@ renderMarkdown(md, {
 | `toc`              | `true`  | `[[toc]]`                                                                                       |
 | `decorations`      | `true`  | 14 种动态文字效果（其余行内指令不受此键控制）                                                                        |
 | `containers`       | `true`  | 大部分 `:::` 容器的总开关；`collage` 关闭时退化为展开内容                                                           |
+| `stripContainerChrome` | `false` | 与 `containers:false` 同用时只去掉容器外壳、保留正文（默认关，保持原有整段吞掉的行为）                                            |
 | `chat`             | `true`  | `:::chat` 及其子容器                                                                                 |
 | `scr`              | `true`  | `:::scr` 刮刮卡                                                                                    |
 | `keepmd`           | `false` | 在组件根节点上写 `data-md`，保留原始 Markdown                                                                |
@@ -872,7 +895,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 - 容器可嵌套；扫描器用类型栈配对，同类型嵌套也能正确闭合。
 - 代码围栏（` ``` ` / `~~~`）内的 `:::` 不参与容器解析，围栏本身也不会被容器截断。
 - **未闭合**：扫到文件末尾自动收尾，内容照常渲染；`validate()` 产生 `unclosed` 警告。加 `~` 修饰符可同时抑制警告和 `data-unclosed`。
-- **`containers:false` 会让容器连同内容一起消失**（[`collage`](#布局与交互22-种) 例外，它退化为展开的普通图片）。这不是"去掉装饰、保留正文"，需要保留正文就别关这个开关。
+- **`containers:false` 会让容器连同内容一起消失**（[`collage`](#布局与交互22-种) 例外，它退化为展开的普通图片）。这不是"去掉装饰、保留正文"；若需要只去外壳、保留正文，再加 `stripContainerChrome:true`（默认关）。
 - `chat`、`scr` 另有独立开关，关掉时对应容器同样输出空。
 
 #### 修饰符
@@ -2053,6 +2076,7 @@ H1 不编号；H2–H6 从 1 开始，深层级在下级标题出现时归零。
 - `<scheme:…>`：scheme 必须字母开头、总长 2–32，内部不能有空格或 `<>`。所以不只是 http，`ftp:`、`mailto:`、`ssh:` 都能成链。  
 - `<local@domain>`：输出 `mailto:`。local 部分允许 ``A-Za-z0-9.!#$%&'*+/=?^_`{|}~-``，域名按 label 校验，每个 label 不超过 63 字符。
 - 尖括号形式**不受 `autolink` / `gfm` 开关影响**。`autolink:false` 只关裸链接，`<https://…>` 照旧渲染成链接。
+- `javascript:` / `vbscript:` / `data:` / `file:`（任意大小写）在尖括号形式里也不会成链，降级为纯文本；这条协议白名单与 `html` 开关无关。
 - 与 HTML 的优先级：`<div>` 命中 HTML 规则，`<https://…>` 命中自动链接规则，两者互不干扰。`html:false` 时 `<div>` 被转义成文本，`<https://…>` 仍是链接。
 - 括号内出现空格或换行即不成立：`<https://x.com/a b>` 整段按字面输出。
 - `www.` 不能塞进尖括号：`<www.x.com>` 原样输出，这是 CommonMark 的规定。
@@ -2154,6 +2178,8 @@ const c = 3; // [!code ++]
 | `--`                        | 删除行          |
 | `error` / `warning`         | 错误 / 警告行     |
 | `word:xxx`                  | 标记关键字        |
+
+AST 中这些行标记放在 `codeBlock.marks`，字段为 `{ '行号': { type: '_codeMark', mark: '标记名' } }`（用 `_codeMark` 与行内 `highlight` 节点区分）；渲染不会改写 AST。
 
 围栏 meta 还支持：
 
@@ -2288,7 +2314,7 @@ E=mc^2
 - 引用目标先过 `slugify` 再匹配，所以标题要按 slug 写（大小写、空格、标点都会被归一）。
 - 纯数字是最稳的写法：`::ref[fig:3]::`。
 - 单个区间可以写 `::ref[fig:2-4]::`，会展开成 2、3、4，并要求区间内每个编号都存在（缺一个就整体报 `ref-missing`）。
-- **逗号列表不支持**：`::ref[fig:1,3]::` 里的逗号会被 `slugify` 换成 `-`，实际查的是 `1-3`，也就是 1、2、3 三张图——看起来"能用"其实是巧合；`1,3-5` 会变成 `1-3-5`，直接匹配失败。要引用多张不连续的图，只能写多条 `::ref`。
+- **逗号列表不支持**：`::ref[fig:1,3]::` 现在会**原样输出指令文本**并产生 `ref-invalid-list` 警告（`validate()` 可见），不再静默变成图 1/2/3；`1,3-5` 同理。要引用多张不连续的图，只能写多条 `::ref`。
 - 找不到目标时输出带 `.md-*-missing` 的占位并产生 `ref-missing` 警告。
 - 标签文本来自 i18n 的 `fig.label/tbl.label/eq.label`。
 
@@ -2678,7 +2704,7 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 
 | 能力                       | 目标                         | 说明                      |
 | ------------------------ | -------------------------- | ----------------------- |
-| `::qr`                   | `api.qrserver.com`         | URL 会出现在第三方日志里；敏感链接不要用  |
+| `::qr`                   | `api.qrserver.com`         | URL 会出现在第三方日志里；含 token/api_key/secret 等参数时产生 `qr-sensitive-url` 警告 |
 | `:::ghr`                 | `api.github.com`           | 只发送仓库名；受 GitHub 速率限制    |
 | `:::link` / `:::game` 封面 | 图片原地址                      | 普通的 `<img>` 请求          |
 | 视频                       | YouTube / Bilibili / Vimeo | iframe 会加载对方的脚本与 Cookie |
@@ -2688,7 +2714,7 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 - 不做 DOM 消毒（没有 DOMPurify 之类的白名单过滤）。
 - 不限制 `iframe` / `video` 的来源（`!video` 只识别平台域名，但原始 HTML 里的 iframe 不受控）。
 - 不提供 CSP、SRI、nonce。
-- `validate()` 只做结构检查，不是安全工具。
+- `validate()` 只做结构检查（含上文列出的引用/二维码警告），不是安全工具；URL 与图片协议请用 `validateSecurity()`。
 
 如果内容来自最终用户，建议在 UpKram 输出之后再过一遍专业消毒器，或在严格 CSP 下运行。
 

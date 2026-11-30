@@ -176,7 +176,7 @@ const apiMatrix = {
   showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
 };
 
-// Explicit assertions for the nine user-reported issues (v1.0.2 list).
+// Explicit assertions for the nine user-reported issues (v1.0.2 list) plus newly found regressions.
 const issueRegressions = (() => {
   const R = (md, cfg) => UpKram.renderMarkdown(md, cfg);
   const check = {
@@ -191,7 +191,9 @@ const issueRegressions = (() => {
       const ast = UpKram.parseToAst('```js\n// [!code highlight]\n```');
       const marks = ast.children[0].marks || {};
       return Object.keys(marks).every((k) => marks[k].type === '_codeMark');
-    })()
+    })(),
+    'setext 标题首字符为链接': /^<h[12]\b/.test(R('[x](/u)\n---')) && /^<h[12]\b/.test(R('[x](/u)\n===')),
+    '嵌套列表不传染松紧': /<li>a\s*<ul>/.test(R('- a\n  - b\n  c\n\n    d')) && /<li>a\s*<ul>/.test(R('- a\n  - b\n\n  - c')) && /<li>A\s*<ul>/.test(R('- A\n  - b\n\n    c\n\n    d'))
   };
   // ISSUE-4 is a documentation correction: ni code-block ids are stable.
   const cb = '```js\n// [!code ++]\n```';
