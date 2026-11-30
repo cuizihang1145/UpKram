@@ -33,9 +33,9 @@ function conformanceTable(data) {
     const s = data.summary[n];
     return `<tr><td class="pname">${dot(n)}${esc(label(n))}</td>
       <td class="main">${bar(s.relaxedRate, color(n))}<b>${pct(s.relaxedRate)}</b></td>
-      <td>${pct(s.exactRate)}</td><td>${pct(s.textRate)}</td><td class="num">${s.relaxed} / ${s.total}</td><td class="num">${s.crashes}</td></tr>`;
+      <td>${pct(s.domRate)}</td><td>${pct(s.exactRate)}</td><td>${pct(s.textRate)}</td><td class="num">${s.relaxed} / ${s.total}</td><td class="num">${s.crashes}</td></tr>`;
   }).join('');
-  return `<div class="table-scroll"><table class="tbl"><colgroup><col style="width:22%"><col style="width:22%"><col style="width:17%"><col style="width:17%"><col style="width:13%"><col style="width:9%"></colgroup><thead><tr><th>解析器</th><th>增强感知一致率</th><th class="num">HTML 字节一致率</th><th class="num">可见文本一致率</th><th class="num">通过 / 总数</th><th class="num">崩溃</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  return `<div class="table-scroll"><table class="tbl"><colgroup><col style="width:20%"><col style="width:20%"><col style="width:13%"><col style="width:13%"><col style="width:13%"><col style="width:12%"><col style="width:9%"></colgroup><thead><tr><th>解析器</th><th>增强感知一致率</th><th class="num">普通 DOM 一致率</th><th class="num">HTML 字节一致率</th><th class="num">可见文本一致率</th><th class="num">通过 / 总数</th><th class="num">崩溃</th></tr></thead><tbody>${rows}</tbody></table></div>`;
 }
 
 function dualChart() {
@@ -218,8 +218,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 
 <section id="summary"><h2>结论速览</h2>
 <div class="cards">
-<div class="card"><div class="k">CommonMark 0.30</div><div class="v">${pct(cm.relaxedRate)}</div><div class="s">${cm.relaxed} / ${cm.total} 例 · 增强感知口径</div></div>
-<div class="card"><div class="k">GFM</div><div class="v">${pct(gf.relaxedRate)}</div><div class="s">${gf.relaxed} / ${gf.total} 例 · 增强感知口径</div></div>
+<div class="card"><div class="k">CommonMark 0.30</div><div class="v">${pct(cm.relaxedRate)}</div><div class="s">${cm.relaxed} / ${cm.total} 例 · 增强感知口径</div><div class="s">普通 DOM ${pct(cm.domRate)} · 字节 ${pct(cm.exactRate)}</div></div>
+<div class="card"><div class="k">GFM</div><div class="v">${pct(gf.relaxedRate)}</div><div class="s">${gf.relaxed} / ${gf.total} 例 · 增强感知口径</div><div class="s">普通 DOM ${pct(gf.domRate)} · 字节 ${pct(gf.exactRate)}</div></div>
 <div class="card"><div class="k">语法能力覆盖</div><div class="v">${featureCount} / ${extra.features.length}</div><div class="s">${extra.features.length} 项探针，${names.length} 款中最多</div></div>
 <div class="card"><div class="k">安全样本通过</div><div class="v">${safeCount} / ${extra.safety.length}</div><div class="s">各库安全配置，未接消毒器</div></div>
 </div>
@@ -229,7 +229,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 <span class="badge">CommonMark 最高：<b>${esc(label(cmBest))}</b></span>
 <span class="badge">GFM 最高：<b>${esc(label(gfBest))}</b></span>
 </div>
-<div class="note"><b>一句话结论：</b>在增强感知口径下 UpKram 两套官方规范均为 ${pct(cm.relaxedRate)}；这个数字比较的是语义 DOM，不是字节级 HTML。UpKram 的增强结构（代码块 UI、图片壳、锚点按钮、外链图标等）仍在，源码默认行为与既有可配置项默认值均未因测试而改动。语法能力 ${featureCount}/${extra.features.length}，安全配置下 ${safeCount}/${extra.safety.length}，输出确定。</div>
+<div class="note"><b>一句话结论：</b>在增强感知口径下 UpKram 两套官方规范均为 ${pct(cm.relaxedRate)}；<code>preset</code> 下输出已是标准 HTML（无自定义 id / target / rel / 懒加载壳 / 代码块富容器），因此第三方 DOM 对比工具直接测得普通 DOM ${pct(cm.domRate)}（CommonMark）与 ${pct(gf.domRate)}（GFM），纯文本 ${pct(cm.textRate)} / ${pct(gf.textRate)}，字节级 ${pct(cm.exactRate)} / ${pct(gf.exactRate)}——剩余差异是软换行与块间换行的空白格式，以及规范中个别本身畸形的期望 HTML，不是语义失败。源码默认配置与既有可配置项默认值均未因测试而改动。语法能力 ${featureCount}/${extra.features.length}，安全配置下 ${safeCount}/${extra.safety.length}，输出确定。</div>
 </section>
 
 ${verdictSection()}

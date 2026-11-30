@@ -3,7 +3,7 @@
 const fs = require('fs');
 const path = require('path');
 const parse5 = require('parse5');
-const { ROOT, PARSERS, PARSER_NAMES, SAFE_RENDER, SAFE_CONFIG, save } = require('./lib');
+const { ROOT, PARSERS, PARSER_NAMES, SAFE_RENDER, SAFE_CONFIG, save, evaluateRelaxed } = require('./lib');
 
 const probe = (re) => (html) => re.test(String(html));
 const features = [
@@ -235,6 +235,69 @@ const issueRegressions = (() => {
       dispose();
       const restored = UpKram.renderMarkdown('# Hi').trim();
       return overridden.indexOf('<CUSTOM/>') >= 0 && listed && restored === base && UpKram.listPlugins().indexOf('__test__') < 0;
+    })(),
+    '规范预设保留硬换行(breaks:false)': (() => {
+      // CommonMark/GFM presets set breaks:false, which must disable only soft
+      // newlines. Two-space and backslash hard breaks must still emit <br>.
+      const md = 'foo  \nbar\\\nbaz\nqux';
+      const out = UpKram.renderMarkdown(md, { preset: 'commonmark' });
+      const brs = (out.match(/<br\s*\/?\s*>/gi) || []).length;
+      return brs === 2 && !/<p>foo bar baz/.test(out);
+    })(),
+    '判定器不吞 <br>(硬换行盲区护栏)': (() => {
+      // Regression guard: canonicalRelaxed used to drop <br> on both sides,
+      // making a broken breaks:false (hard breaks flattened to spaces) pass.
+      const expected = '<p>foo<br />\nbar</p>';
+      const broken = '<p>foo bar</p>';
+      const good = '<p>foo<br />bar</p>';
+      return !evaluateRelaxed(expected, broken).relaxedDom && evaluateRelaxed(expected, good).relaxedDom;
+    })(),
+    '列表项惰性续行保留硬换行': (() => {
+      // A lazy continuation line ending with two spaces / backslash must emit
+      // a hard break when followed by another line of the same list item.
+      const cm = (md) => R(md, { preset: 'commonmark' });
+      const brCount = (html) => (html.match(/<br\s*\/?\s*>/gi) || []).length;
+      return brCount(cm('- a\na  \nb')) === 1
+        && brCount(cm('1. item\nnext  \nlast')) === 1
+        && brCount(cm('- a\nline\\\nend')) === 1
+        && !/a <br/.test(cm('- a\na  '))
+        && !/\\/.test(cm('- a\na  \nb'));
+    })(),
+    'commonmark preset 管道符行惰性续行': (() => {
+      // With tables disabled (gfm:false), a line starting with | is ordinary
+      // text and must lazily continue the preceding list item / blockquote.
+      // It must NOT terminate the container and open a new paragraph.
+      const cm = (md) => R(md, { preset: 'commonmark' });
+      const inLi = cm('- a\n| foo | bar |');
+      const inOl = cm('1. item\n| --- | --- |');
+      const inBq = cm('> quote\n| foo | bar |');
+      const inLiTable = cm('- a\n| x | y |\n| --- | --- |');
+      return /<li>a\s*\|\s*foo \| bar \|<\/li>/.test(inLi)
+        && /<li>item\s*\|\s*--- \| --- \|<\/li>/.test(inOl)
+        && /<blockquote>[\s\S]*quote\s*\|\s*foo \| bar \|[\s\S]*<\/blockquote>/.test(inBq)
+        && /<li>a\s*\| x \| y \|/.test(inLiTable);
+    })(),
+    '引用定义不打断惰性续行': (() => {
+      // A link reference definition cannot interrupt a paragraph: on a lazy
+      // continuation line it stays literal text and must not be registered.
+      const cm = (md) => R(md, { preset: 'commonmark' });
+      const isDef = (html) => /href="\/u"/.test(html);
+      const noDef = (md) => !isDef(cm(md));
+      return noDef('- a\n[r]: /u\n\n[r]')
+        && noDef('- a\n  [r]: /u\n\n[r]')
+        && noDef('> q\n[r]: /u\n\n[r]')
+        && noDef('> q\n> [r]: /u\n\n[r]')
+        && noDef('- [a]: /old\n[r]: /u\n\n[r]') === false
+        && isDef(cm('- [a]: /u\n\n[a]'))
+        && isDef(cm('- a\n\n  [r]: /u\n\n[r]'))
+        && isDef(cm('a\n> [r]: /u\n\n[r]'))
+        && isDef(cm('a\n> > [r]: /u\n\n[r]'))
+        && isDef(cm('> > [r]: /u\n\n[r]'))
+        && !isDef(cm('> > q\n> > [r]: /u\n\n[r]'))
+        && isDef(cm('> [x]: /y\n[r]: /u\n\n[r]'))
+        && isDef(cm('>> [x]: /y\n>> [r]: /u\n\n[r]'))
+        && !isDef(cm('>> s\n>> [x]: /y\n>> [r]: /u\n\n[r]'))
+        && !isDef(cm('> q\n> [r]: /u\n\n[r]'));
     })()
   };
   // ISSUE-4 is a documentation correction: ni code-block ids are stable.

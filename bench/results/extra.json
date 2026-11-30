@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-30T10:28:09.091Z",
+  "generatedAt": "2026-11-30T13:35:00.223Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 877.5,
+      "installedKB": 883.9,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -845,6 +845,11 @@
     "Lint 新增规则命中": true,
     "Lint 规则筛选与级别覆盖": true,
     "插件注册覆盖与卸载恢复": true,
+    "规范预设保留硬换行(breaks:false)": true,
+    "判定器不吞 <br>(硬换行盲区护栏)": true,
+    "列表项惰性续行保留硬换行": true,
+    "commonmark preset 管道符行惰性续行": true,
+    "引用定义不打断惰性续行": true,
     "ISSUE-4 ni 代码块 ID 稳定": true
   },
   "errors": {

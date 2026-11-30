@@ -549,6 +549,16 @@ renderMarkdown(md, {
 | `langattr`         | `false` | 给顶层元素加 `lang` 属性；文档含多语言 `:::cfg` 时自动开启                                                          |
 | `codeblocktrim`    | `true`  | 裁剪围栏代码块首尾空行以贴合标准语义；传 `false` 保留首尾空行。两个构建版本行为一致                                                  |
 | `gfmsingletilde`   | `false` | 单波浪线删除线 `~文本~`。默认关闭，传 `true` 按 GFM 规范开启                                                         |
+| `directives`       | `true`  | `::name[…]::` 行内指令总开关。`false` 时 `::color[…]::`、`::upper[…]::`、`::qr[…]::` 等按普通文本解析                      |
+| `mark`             | `true`  | `==高亮==`                                                                                        |
+| `subsup`           | `true`  | `H~2~O` 下标与 `x^2^` 上标（GFM 的 `~文本~` 删除线优先）                                                        |
+| `hrtext`           | `true`  | `--- 文本 ---` / `*** 文本 ***` 带字分隔线                                                              |
+| `callout`          | `true`  | `> [!NOTE]` 引用块标注框                                                                               |
+| `deflist`          | `true`  | `术语` 换行 `: 定义` 定义列表                                                                             |
+| `headingid`        | `true`  | 标题是否输出 `id`。`false` 时 `<h1>` 无 `id`（目录内部仍可计算锚点）                                                  |
+| `linkattrs`        | `true`  | 外链是否追加 `target="_blank" rel="noopener"`。`false` 时只保留 `href` / `title`                             |
+| `imgwidget`        | `true`  | 图片是否包 `.img-placeholder` 壳并加 `loading="lazy"`。`false` 时输出裸 `<img src alt title />`                    |
+| `codewidget`       | `true`  | 围栏代码块是否用富容器（头部、行号、复制按钮）。`false` 时输出标准 `<pre><code class="language-x">`                        |
 
 
 ### 规范测试开关
@@ -591,7 +601,7 @@ renderMarkdown(md, { preset: 'gfm-core' });   // GFM 核心章节（不含扩展
 renderMarkdown(md, { preset: 'gfm' });        // GFM 完整口径（含扩展章节）
 ```
 
-三个预设在关闭页面增强（智能标点、软换行 `<br>`、锚点按钮、目录、灯箱、代码 wrapper、表情、装饰等）的基础上，直接把规范语义开关设到位：**`lazycontinuation:true`、`wikilink:false`**；不同点只在：
+三个预设把规范语义开关和**输出纯净度**一起设到位：`lazycontinuation:true`、`wikilink:false`，并关闭所有非标准语法与渲染增强（见下表）。不同点只在：
 
 | 预设             | `gfm`  | `autolink` | `gfmsingletilde` | `disallowedhtml` | 用途                     |
 | -------------- | ------ | ---------- | ---------------- | ---------------- | ---------------------- |
@@ -599,7 +609,14 @@ renderMarkdown(md, { preset: 'gfm' });        // GFM 完整口径（含扩展章
 | `'gfm-core'`   | 默认    | `false`    | `true`           | 默认                | GFM 核心章节（编号 < 622）   |
 | `'gfm'`        | 默认    | `true`     | `true`           | `true`           | GFM 全部 677 例          |
 
-`gfm:false` 会联动关掉表格、任务列表、删除线、裸链接；`commonmark` 预设因此是纯 CommonMark 语义。`html` 保持默认（`true`）——规范里的原始 HTML 例子必须原样保留，关掉会挂规范测试；其余页面增强由预设统一关掉。
+预设额外把这些键设为 `false`，所以输出是**标准 HTML**，不依赖任何自定义判定器：
+
+| 类别 | 键 | 关闭后 |
+| --- | --- | --- |
+| 非标准语法 | `containers`、`directives`、`math`、`footnote`、`mark`、`subsup`、`hrtext`、`callout`、`deflist` | `:::tip`、`$x$`、`[^1]`、`==x==`、`H~2~O`、`--- 标题 ---`、`> [!NOTE]`、定义列表全部按普通文本解析 |
+| 渲染增强 | `headingid`、`linkattrs`、`imgwidget`、`codewidget` | 标题无 `id`、链接无 `target`/`rel`、图片无懒加载壳、代码块为标准 `<pre><code class="language-x">` |
+
+`commonmark` 预设另把 `strike`、`tasklist` 设为 `false`（CommonMark 没有删除线和任务列表）；`gfm-core` / `gfm` 保留这两项，因为它们属于 GFM 规范。`gfm:false` 会联动关掉表格、任务列表、删除线、裸链接。`html` 保持默认（`true`）——规范里的原始 HTML 例子必须原样保留，关掉会挂规范测试。
 
 预设的语义由**源码内置**，不新增也不修改任何配置项默认值；不传 `preset` 时渲染结果与旧版逐字节一致。规范套件的适配层现在只传 `{preset:'commonmark'}` 与 `{preset:'gfm-core'/'gfm'}`，即可复现[兼容性](#兼容性)一节的 100%。需要更细粒度时仍可显式传配置覆盖预设里的单个键。
 
@@ -2913,12 +2930,16 @@ function renderNode(node, ctx) {
 
 ### 标准符合度
 
-| 规范              | 官方套件  | 结果                | 判定口径       |
-| --------------- | ----- | ----------------- | ---------- |
-| CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 增强感知语义 DOM |
-| GFM             | 677 例 | 677 / 677（100.0%） | 增强感知语义 DOM |
+| 规范              | 官方套件  | 增强感知语义 DOM | 普通 DOM 对比 | 纯文本 | 字节级 |
+| --------------- | ----- | ---------- | --------- | --- | --- |
+| CommonMark 0.30 | 652 例 | 652 / 652（100.0%） | 651 / 652（99.8%） | 100.0% | 73.8% |
+| GFM             | 677 例 | 677 / 677（100.0%） | 667 / 677（98.5%） | 100.0% | 72.8% |
 
-「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。字节级一致率约 44.5%（CommonMark）/ 43.1%（GFM，均在一键 preset 口径下），差值来自增强 DOM 与智能标点，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 404/404 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
+「增强感知」先把被测输出里 UpKram 有意保留的增强结构中和：代码块 UI 还原为标准 `<pre><code>`、去掉按钮与图标、`<br>` 视为换行边界、表格包装层透明化、智能标点还原，再与官方期望 HTML 做语义 DOM 比较。
+
+**preset 下输出就是标准 HTML**（无自定义 `id`、无 `target`/`rel`、无懒加载壳、无代码块富容器），所以用任何第三方 DOM 对比工具都能直接得到上表「普通 DOM 对比」一列：CommonMark 99.8%、GFM 98.5%。剩余差异只有两类：一是规范里个别「期望 HTML」本身是畸形结构（如例 148 的 parse5 foster-parenting 伪影），二是纯空白格式（软换行输出空格而非换行、块级元素间的换行符数量）——都不改变 DOM 结构与文本内容，纯文本一致率 100%。
+
+字节级一致率 73.8%（CommonMark）/ 72.8%（GFM，均在一键 preset 口径下），差值来自上述空白格式，不是语义失败。逐例结果与横向数据见仓库内的 `UpKram_Benchmark_Report.html` 和 `bench/results/*.json`。此外还有 427/427 固定差分护栏（含 all/ni 语义一致、AST / Token 一致、往返、确定性与 API 崩溃检查）。
 
 规范测试现在直接用内置 preset，**源码既有配置默认值一律未改**：
 
@@ -2974,7 +2995,7 @@ function renderNode(node, ctx) {
 
 ### 输出保真度
 
-1. **字节级 HTML 不与官方期望完全一致**：按增强感知语义口径两套官方规范均为 100%，但 UpKram 默认会输出增强 DOM；默认配置下的行为取舍见[与 CommonMark 的差异](#与-commonmark-的差异)，实测口径见[兼容性](#兼容性)。
+1. **字节级 HTML 与官方期望存在空白差异**：`preset` 下输出已是标准 HTML（无自定义 `id`、`target`/`rel`、懒加载壳、代码块富容器），普通 DOM 对比为 99.8% / 98.5%，纯文本 100%；未对齐的部分是软换行与块间换行的空白格式，以及规范中个别本身畸形的「期望 HTML」。默认配置下仍会输出增强 DOM，行为取舍见[与 CommonMark 的差异](#与-commonmark-的差异)，实测口径见[兼容性](#兼容性)。
 2. **`simpleHtmlToMarkdown()` 不保证往返一致**：自定义 class、内联样式、`data-*`、事件属性都会丢，只能还原语义结构。
 3. **`markdownToPlainText()` 是有损转换**：链接只留文字，图片只留 alt，列表层级被压平，表格压成单元格文本。
 

@@ -142,8 +142,31 @@ for (const md of [
   '![fig:1](a.png)\n\n![fig:2](b.png)\n\n::ref[fig:1,3]::',
   '<img src="javascript:alert(1)">',
   '```js\n// [!code highlight]\n// [!code focus:2]\n// [!code ++]\n```',
-  '::qr[https://secret.example/token?api_key=abc]::'
+  '::qr[https://secret.example/token?api_key=abc]::',
+  // Regression cases: pipe-start lines must lazily continue containers under
+  // commonmark preset (tables disabled), not terminate them.
+  '- a\n| foo | bar |',
+  '1. item\n| --- | --- |',
+  '> quote\n| foo | bar |',
+  '- a\n| x | y |\n| --- | --- |'
 ]) cases.push({ kind: 'edge', md, cfg: undefined });
+for (const md of ['- a\n| foo | bar |', '1. item\n| --- | --- |', '> quote\n| foo | bar |']) {
+  cases.push({ kind: 'edge', md, cfg: { preset: 'commonmark' } });
+}
+// Regression cases: hard breaks on lazy continuation lines inside list items.
+for (const md of ['- a\nlazy  \nend', '1. a\nlazy\\\nend', '- a\nlazy  ', '- a\nlazy\\\nend  \ntail']) {
+  cases.push({ kind: 'edge', md, cfg: { preset: 'commonmark' } });
+}
+// Regression cases: reference definitions must not interrupt paragraphs on
+// lazy continuation lines; genuine definitions must still register.
+for (const md of [
+  '- a\n[r]: /u\n\n[r]', '- a\n  [r]: /u\n\n[r]', '> q\n[r]: /u\n\n[r]',
+  '> q\n> [r]: /u\n\n[r]', '- [a]: /old\n[r]: /u\n\n[r]',
+  '- [a]: /u\n\n[a]', '- a\n\n  [r]: /u\n\n[r]', 'a\n> [r]: /u\n\n[r]',
+  'a\n> > [r]: /u\n\n[r]', '> > [r]: /u\n\n[r]', '> > q\n> > [r]: /u\n\n[r]', '- > [r]: /u\n\n[r]'
+]) {
+  cases.push({ kind: 'edge', md, cfg: { preset: 'commonmark' } });
+}
 for (const c of [
   { md: ':::tip 提示\n重要正文\n:::', cfg: { containers: false, stripContainerChrome: true } },
   { md: '<img src="x">', cfg: { html: false, smartypants: true } },

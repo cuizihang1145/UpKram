@@ -243,10 +243,12 @@ function canonicalRelaxed(html) {
       parts.push('</code>', '</pre>');
       return;
     }
-    // UpKram turns source newlines into visible <br>. Drop it on both sides
-    // and let adjacent text tokens merge, so a source newline and a <br>
-    // become equivalent without penalizing parsers that emit real <br>.
-    if (n.tagName === 'br') return;
+    // A hard line break is semantic (<br />) and must be preserved. Dropping
+    // it on both sides used to let a broken breaks:false (which flattened hard
+    // breaks into spaces) be judged as a pass against expected <br />. Keep a
+    // canonical <br> marker instead; soft newlines are already normalized to
+    // spaces in text nodes above, so only genuine hard breaks reach here.
+    if (n.tagName === 'br') { parts.push('<br>'); return; }
     const attrs = (n.attrs || [])
       .map((a) => {
         if (a.name === 'style') {
