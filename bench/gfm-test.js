@@ -5,10 +5,14 @@ const fs = require('fs');
 const path = require('path');
 const parse5 = require('parse5');
 const { ROOT, PARSERS, PARSER_NAMES, evaluate, evaluateRelaxed, save, setUpKramSpecConfig } = require('./lib');
-// Test-adapter-only: lazy continuation per CommonMark. GFM enables the
-// extended autolink extension only from section 6.9 (example 622) onward;
-// core examples must keep the plain autolink semantics.
-setUpKramSpecConfig({ lazycontinuation: true });
+// The published GFM spec merges two test contexts into one document:
+// base chapter examples are written with extensions off (cmark-gfm runs
+// test/spec.txt with no extensions), while examples from section 6.9 on
+// are written with GitHub's extensions on (cmark-gfm runs test/extensions.txt
+// with table/strikethrough/autolink/tagfilter/footnotes/tasklist enabled).
+// Mirror that split by preset: <622 -> gfm-core, >=622 -> gfm. Presets carry
+// the complete standard config (including lazy continuation), so no extra
+// adapter options are needed.
 
 const doc = parse5.parse(fs.readFileSync(path.join(ROOT, 'gfm-spec.html'), 'utf8'));
 function walk(n, fn) {

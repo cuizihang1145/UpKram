@@ -218,7 +218,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
 
 <section id="summary"><h2>结论速览</h2>
 <div class="cards">
-<div class="card"><div class="k">CommonMark 0.30</div><div class="v">${pct(cm.relaxedRate)}</div><div class="s">${cm.relaxed} / ${cm.total} 例 · 增强感知口径</div><div class="s">普通 DOM ${pct(cm.domRate)} · 字节 ${pct(cm.exactRate)}</div></div>
+<div class="card"><div class="k">CommonMark 0.31.2</div><div class="v">${pct(cm.relaxedRate)}</div><div class="s">${cm.relaxed} / ${cm.total} 例 · 增强感知口径</div><div class="s">普通 DOM ${pct(cm.domRate)} · 字节 ${pct(cm.exactRate)}</div></div>
 <div class="card"><div class="k">GFM</div><div class="v">${pct(gf.relaxedRate)}</div><div class="s">${gf.relaxed} / ${gf.total} 例 · 增强感知口径</div><div class="s">普通 DOM ${pct(gf.domRate)} · 字节 ${pct(gf.exactRate)}</div></div>
 <div class="card"><div class="k">语法能力覆盖</div><div class="v">${featureCount} / ${extra.features.length}</div><div class="s">${extra.features.length} 项探针，${names.length} 款中最多</div></div>
 <div class="card"><div class="k">安全样本通过</div><div class="v">${safeCount} / ${extra.safety.length}</div><div class="s">各库安全配置，未接消毒器</div></div>
@@ -237,7 +237,7 @@ ${verdictSection()}
 <section id="method-config"><h2>测试口径与配置</h2>
 <p class="desc">所有数字来自 <code>bench/results/</code> 下当前的结果文件；报告本身不重新跑测试，也不含历史快照。</p>
 <div class="grid2">
-<div class="tile"><h4>语料</h4><p>官方 CommonMark 0.30 <code>spec.txt</code> 652 例；官方 GFM 规范页面 677 例。两套套件逐例独立渲染。</p></div>
+<div class="tile"><h4>语料</h4><p>官方 CommonMark 0.31.2 <code>spec.txt</code> 652 例；官方 GFM 规范页面 677 例。两套套件逐例独立渲染。</p></div>
 <div class="tile"><h4>判定</h4><p>parse5 解析为 DOM 后比较语义：折叠空白，忽略 <code>class/style/id/data-*</code>，保留 <code>href/src/alt/title</code>。</p></div>
 <div class="tile"><h4>增强感知</h4><p>仅对被测输出套用白名单中和：代码块 UI 还原为标准 <code>pre/code</code>，去按钮与图标，<code>&lt;br&gt;</code> 视作换行边界，表格壳透明化，智能标点还原。</p></div>
 <div class="tile"><h4>配置分离</h4><p>规范测试按标准语义在测试适配器传参（<code>breaks:false</code>、<code>lazycontinuation:true</code>、<code>autolink:false</code> 等）；安全测试另用安全配置。源码默认值不变。</p></div>
@@ -246,7 +246,7 @@ ${verdictSection()}
 </section>
 
 <section id="spec"><h2>一、官方规范符合度</h2>
-<h3>1.1 CommonMark 0.30（${spec.exampleCount} 例）</h3>${conformanceTable(spec)}
+<h3>1.1 CommonMark 0.31.2（${spec.exampleCount} 例）</h3>${conformanceTable(spec)}
 <h3>1.2 GFM（${gfm.exampleCount} 例）</h3>${conformanceTable(gfm)}
 <h3>1.3 双套件对照</h3>${dualChart()}
 <h3>1.4 章节覆盖</h3>${sectionCoverage()}
@@ -273,8 +273,7 @@ ${overviewTable()}
 <div class="note">UpKram 的组件 ID 由内容哈希生成；可通过 <code>{seed:'my-seed'}</code> 指定前缀，满足缓存、SSR hydration 与快照测试需求。</div>
 <h3>4.3 UpKram 元信息与校验实测</h3>
 <ul>
-<li>导出 API（${extra.upExtras.exportedApi.length} 项）：${esc(extra.upExtras.exportedApi.join('、'))}</li>
-<li>渲染器种类：<b>${extra.upExtras.rendererCount}</b></li>
+<li>导出 API（${extra.upExtras.apiCount} 项）：${esc(extra.upExtras.exportedApi.join('、'))}</li>
 <li><code>renderMarkdownWithMeta()</code>：<code>:::meta</code> → <code>${esc(JSON.stringify(extra.upExtras.metaWithDirective))}</code>；YAML front matter → <code>${esc(JSON.stringify(extra.upExtras.metaWithFrontMatter))}</code></li>
 <li><code>validate()</code>：<code>:::meta</code> → <code>${esc(JSON.stringify(extra.upExtras.warningsMetaDirective))}</code>；未闭合容器 → <code>${esc(JSON.stringify(extra.upExtras.warningsUnclosed))}</code></li>
 <li><code>countWords('中文 hello world **bold**')</code> = <b>${extra.upExtras.wordCount}</b>；<code>markdownToPlainText()</code> → <code>${esc(extra.upExtras.plainText)}</code></li>

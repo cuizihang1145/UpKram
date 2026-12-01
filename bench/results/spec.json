@@ -1,28 +1,28 @@
 {
-  "spec": "CommonMark 0.30",
+  "spec": "CommonMark 0.31.2",
   "exampleCount": 652,
-  "generatedAt": "2026-11-30T23:35:51.465Z",
+  "generatedAt": "2026-12-01T11:43:38.071Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "version": "main@ee3fca3",
       "total": 652,
-      "exact": 481,
+      "exact": 652,
       "dom": 652,
       "text": 652,
       "relaxed": 652,
       "crashes": 0,
-      "exactRate": 0.7377300613496932,
+      "exactRate": 1,
       "domRate": 1,
       "relaxedRate": 1,
       "textRate": 1,
       "avgSim": 1,
-      "totalMs": 120.82500000000019,
+      "totalMs": 126.45129999999999,
       "sections": {
         "Tabs": {
           "total": 11,
           "dom": 11,
-          "exact": 3,
+          "exact": 11,
           "text": 11,
           "relaxed": 11,
           "rate": 1,
@@ -32,7 +32,7 @@
         "Backslash escapes": {
           "total": 13,
           "dom": 13,
-          "exact": 8,
+          "exact": 13,
           "text": 13,
           "relaxed": 13,
           "rate": 1,
@@ -42,7 +42,7 @@
         "Entity and numeric character references": {
           "total": 17,
           "dom": 17,
-          "exact": 12,
+          "exact": 17,
           "text": 17,
           "relaxed": 17,
           "rate": 1,
@@ -62,7 +62,7 @@
         "Thematic breaks": {
           "total": 19,
           "dom": 19,
-          "exact": 16,
+          "exact": 19,
           "text": 19,
           "relaxed": 19,
           "rate": 1,
@@ -72,7 +72,7 @@
         "ATX headings": {
           "total": 18,
           "dom": 18,
-          "exact": 16,
+          "exact": 18,
           "text": 18,
           "relaxed": 18,
           "rate": 1,
@@ -82,7 +82,7 @@
         "Setext headings": {
           "total": 27,
           "dom": 27,
-          "exact": 16,
+          "exact": 27,
           "text": 27,
           "relaxed": 27,
           "rate": 1,
@@ -92,7 +92,7 @@
         "Indented code blocks": {
           "total": 12,
           "dom": 12,
-          "exact": 7,
+          "exact": 12,
           "text": 12,
           "relaxed": 12,
           "rate": 1,
@@ -102,7 +102,7 @@
         "Fenced code blocks": {
           "total": 29,
           "dom": 29,
-          "exact": 19,
+          "exact": 29,
           "text": 29,
           "relaxed": 29,
           "rate": 1,
@@ -112,7 +112,7 @@
         "HTML blocks": {
           "total": 44,
           "dom": 44,
-          "exact": 40,
+          "exact": 44,
           "text": 44,
           "relaxed": 44,
           "rate": 1,
@@ -122,7 +122,7 @@
         "Link reference definitions": {
           "total": 27,
           "dom": 27,
-          "exact": 21,
+          "exact": 27,
           "text": 27,
           "relaxed": 27,
           "rate": 1,
@@ -132,7 +132,7 @@
         "Paragraphs": {
           "total": 8,
           "dom": 8,
-          "exact": 3,
+          "exact": 8,
           "text": 8,
           "relaxed": 8,
           "rate": 1,
@@ -152,7 +152,7 @@
         "Block quotes": {
           "total": 25,
           "dom": 25,
-          "exact": 1,
+          "exact": 25,
           "text": 25,
           "relaxed": 25,
           "rate": 1,
@@ -162,7 +162,7 @@
         "List items": {
           "total": 48,
           "dom": 48,
-          "exact": 20,
+          "exact": 48,
           "text": 48,
           "relaxed": 48,
           "rate": 1,
@@ -172,7 +172,7 @@
         "Lists": {
           "total": 27,
           "dom": 27,
-          "exact": 8,
+          "exact": 27,
           "text": 27,
           "relaxed": 27,
           "rate": 1,
@@ -182,7 +182,7 @@
         "Code spans": {
           "total": 22,
           "dom": 22,
-          "exact": 21,
+          "exact": 22,
           "text": 22,
           "relaxed": 22,
           "rate": 1,
@@ -190,11 +190,11 @@
           "avgSim": 1
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
-          "dom": 131,
-          "exact": 125,
-          "text": 131,
-          "relaxed": 131,
+          "total": 132,
+          "dom": 132,
+          "exact": 132,
+          "text": 132,
+          "relaxed": 132,
           "rate": 1,
           "relaxedRate": 1,
           "avgSim": 1
@@ -202,7 +202,7 @@
         "Links": {
           "total": 90,
           "dom": 90,
-          "exact": 83,
+          "exact": 90,
           "text": 90,
           "relaxed": 90,
           "rate": 1,
@@ -212,7 +212,7 @@
         "Images": {
           "total": 22,
           "dom": 22,
-          "exact": 21,
+          "exact": 22,
           "text": 22,
           "relaxed": 22,
           "rate": 1,
@@ -222,7 +222,7 @@
         "Autolinks": {
           "total": 19,
           "dom": 19,
-          "exact": 18,
+          "exact": 19,
           "text": 19,
           "relaxed": 19,
           "rate": 1,
@@ -230,11 +230,11 @@
           "avgSim": 1
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 21,
-          "exact": 15,
-          "text": 21,
-          "relaxed": 21,
+          "total": 20,
+          "dom": 20,
+          "exact": 20,
+          "text": 20,
+          "relaxed": 20,
           "rate": 1,
           "relaxedRate": 1,
           "avgSim": 1
@@ -242,7 +242,7 @@
         "Hard line breaks": {
           "total": 15,
           "dom": 15,
-          "exact": 4,
+          "exact": 15,
           "text": 15,
           "relaxed": 15,
           "rate": 1,
@@ -252,7 +252,7 @@
         "Soft line breaks": {
           "total": 2,
           "dom": 2,
-          "exact": 0,
+          "exact": 2,
           "text": 2,
           "relaxed": 2,
           "rate": 1,
@@ -262,7 +262,7 @@
         "Textual content": {
           "total": 3,
           "dom": 3,
-          "exact": 2,
+          "exact": 3,
           "text": 3,
           "relaxed": 3,
           "rate": 1,
@@ -276,17 +276,17 @@
       "label": "markdown-it",
       "version": "15.0.3",
       "total": 652,
-      "exact": 586,
-      "dom": 637,
-      "text": 650,
-      "relaxed": 650,
+      "exact": 588,
+      "dom": 639,
+      "text": 652,
+      "relaxed": 652,
       "crashes": 0,
-      "exactRate": 0.8987730061349694,
-      "domRate": 0.9769938650306749,
-      "relaxedRate": 0.9969325153374233,
-      "textRate": 0.9969325153374233,
-      "avgSim": 0.9932661408121526,
-      "totalMs": 52.91040000000002,
+      "exactRate": 0.901840490797546,
+      "domRate": 0.9800613496932515,
+      "relaxedRate": 1,
+      "textRate": 1,
+      "avgSim": 0.9944347063978961,
+      "totalMs": 51.37370000000006,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -459,14 +459,14 @@
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
-          "dom": 129,
-          "exact": 131,
-          "text": 131,
-          "relaxed": 131,
-          "rate": 0.9847328244274809,
+          "total": 132,
+          "dom": 130,
+          "exact": 132,
+          "text": 132,
+          "relaxed": 132,
+          "rate": 0.9848484848484849,
           "relaxedRate": 1,
-          "avgSim": 0.9956379498364231
+          "avgSim": 0.9956709956709956
         },
         "Links": {
           "total": 90,
@@ -499,14 +499,14 @@
           "avgSim": 1
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 13,
-          "exact": 19,
-          "text": 19,
-          "relaxed": 19,
-          "rate": 0.6190476190476191,
-          "relaxedRate": 0.9047619047619048,
-          "avgSim": 0.8873015873015873
+          "total": 20,
+          "dom": 14,
+          "exact": 20,
+          "text": 20,
+          "relaxed": 20,
+          "rate": 0.7,
+          "relaxedRate": 1,
+          "avgSim": 0.9197619047619048
         },
         "Hard line breaks": {
           "total": 15,
@@ -539,40 +539,23 @@
           "avgSim": 1
         }
       },
-      "failures": [
-        {
-          "n": 625,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n",
-          "md": "foo <!-- not a comment -- two hyphens -->",
-          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>"
-        },
-        {
-          "n": 626,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
-          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
-          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
-        }
-      ]
+      "failures": []
     },
     "marked": {
       "label": "marked",
       "version": "18.3.0",
       "total": 652,
-      "exact": 497,
-      "dom": 630,
-      "text": 649,
-      "relaxed": 643,
+      "exact": 499,
+      "dom": 632,
+      "text": 651,
+      "relaxed": 645,
       "crashes": 0,
-      "exactRate": 0.7622699386503068,
-      "domRate": 0.9662576687116564,
-      "relaxedRate": 0.9861963190184049,
-      "textRate": 0.995398773006135,
-      "avgSim": 0.9889278410750801,
-      "totalMs": 85.72319999999993,
+      "exactRate": 0.7653374233128835,
+      "domRate": 0.9693251533742331,
+      "relaxedRate": 0.9892638036809815,
+      "textRate": 0.9984662576687117,
+      "avgSim": 0.9900964066608238,
+      "totalMs": 82.32740000000004,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -745,14 +728,14 @@
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
-          "dom": 129,
-          "exact": 131,
-          "text": 131,
-          "relaxed": 131,
-          "rate": 0.9847328244274809,
+          "total": 132,
+          "dom": 130,
+          "exact": 132,
+          "text": 132,
+          "relaxed": 132,
+          "rate": 0.9848484848484849,
           "relaxedRate": 1,
-          "avgSim": 0.9956379498364231
+          "avgSim": 0.9956709956709956
         },
         "Links": {
           "total": 90,
@@ -785,14 +768,14 @@
           "avgSim": 0.8827067669172934
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 13,
-          "exact": 17,
-          "text": 19,
-          "relaxed": 19,
-          "rate": 0.6190476190476191,
-          "relaxedRate": 0.9047619047619048,
-          "avgSim": 0.8873015873015873
+          "total": 20,
+          "dom": 14,
+          "exact": 18,
+          "text": 20,
+          "relaxed": 20,
+          "rate": 0.7,
+          "relaxedRate": 1,
+          "avgSim": 0.9197619047619048
         },
         "Hard line breaks": {
           "total": 15,
@@ -843,7 +826,7 @@
           "expected": "<p><a href=\"/f%C3%B6%C3%B6\" title=\"föö\">foo</a></p>"
         },
         {
-          "n": 502,
+          "n": 503,
           "section": "Links",
           "error": null,
           "actual": "<p><a href=\"foo%20b&auml;\">link</a></p>\n",
@@ -851,52 +834,36 @@
           "expected": "<p><a href=\"foo%20b%C3%A4\">link</a></p>"
         },
         {
-          "n": 601,
+          "n": 602,
           "section": "Autolinks",
           "error": null,
-          "actual": "<p>&lt;<a href=\"http://foo.bar/baz\">http://foo.bar/baz</a> bim&gt;</p>\n",
-          "md": "<http://foo.bar/baz bim>",
-          "expected": "<p>&lt;http://foo.bar/baz bim&gt;</p>"
+          "actual": "<p>&lt;<a href=\"https://foo.bar/baz\">https://foo.bar/baz</a> bim&gt;</p>\n",
+          "md": "<https://foo.bar/baz bim>",
+          "expected": "<p>&lt;https://foo.bar/baz bim&gt;</p>"
         },
         {
-          "n": 607,
+          "n": 608,
           "section": "Autolinks",
           "error": null,
-          "actual": "<p>&lt; <a href=\"http://foo.bar\">http://foo.bar</a> &gt;</p>\n",
-          "md": "< http://foo.bar >",
-          "expected": "<p>&lt; http://foo.bar &gt;</p>"
-        },
-        {
-          "n": 610,
-          "section": "Autolinks",
-          "error": null,
-          "actual": "<p><a href=\"http://example.com\">http://example.com</a></p>\n",
-          "md": "http://example.com",
-          "expected": "<p>http://example.com</p>"
+          "actual": "<p>&lt; <a href=\"https://foo.bar\">https://foo.bar</a> &gt;</p>\n",
+          "md": "< https://foo.bar >",
+          "expected": "<p>&lt; https://foo.bar &gt;</p>"
         },
         {
           "n": 611,
           "section": "Autolinks",
           "error": null,
+          "actual": "<p><a href=\"https://example.com\">https://example.com</a></p>\n",
+          "md": "https://example.com",
+          "expected": "<p>https://example.com</p>"
+        },
+        {
+          "n": 612,
+          "section": "Autolinks",
+          "error": null,
           "actual": "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n",
           "md": "foo@bar.example.com",
           "expected": "<p>foo@bar.example.com</p>"
-        },
-        {
-          "n": 625,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n",
-          "md": "foo <!-- not a comment -- two hyphens -->",
-          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>"
-        },
-        {
-          "n": 626,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
-          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
-          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
         }
       ]
     },
@@ -904,17 +871,17 @@
       "label": "commonmark (JS reference)",
       "version": "unknown",
       "total": 652,
-      "exact": 650,
-      "dom": 637,
-      "text": 650,
-      "relaxed": 650,
+      "exact": 652,
+      "dom": 639,
+      "text": 652,
+      "relaxed": 652,
       "crashes": 0,
-      "exactRate": 0.9969325153374233,
-      "domRate": 0.9769938650306749,
-      "relaxedRate": 0.9969325153374233,
-      "textRate": 0.9969325153374233,
-      "avgSim": 0.9932661408121526,
-      "totalMs": 39.06710000000001,
+      "exactRate": 1,
+      "domRate": 0.9800613496932515,
+      "relaxedRate": 1,
+      "textRate": 1,
+      "avgSim": 0.9944347063978961,
+      "totalMs": 38.70109999999999,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1087,14 +1054,14 @@
           "avgSim": 0.987012987012987
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
-          "dom": 129,
-          "exact": 131,
-          "text": 131,
-          "relaxed": 131,
-          "rate": 0.9847328244274809,
+          "total": 132,
+          "dom": 130,
+          "exact": 132,
+          "text": 132,
+          "relaxed": 132,
+          "rate": 0.9848484848484849,
           "relaxedRate": 1,
-          "avgSim": 0.9956379498364231
+          "avgSim": 0.9956709956709956
         },
         "Links": {
           "total": 90,
@@ -1127,14 +1094,14 @@
           "avgSim": 1
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 13,
-          "exact": 19,
-          "text": 19,
-          "relaxed": 19,
-          "rate": 0.6190476190476191,
-          "relaxedRate": 0.9047619047619048,
-          "avgSim": 0.8873015873015873
+          "total": 20,
+          "dom": 14,
+          "exact": 20,
+          "text": 20,
+          "relaxed": 20,
+          "rate": 0.7,
+          "relaxedRate": 1,
+          "avgSim": 0.9197619047619048
         },
         "Hard line breaks": {
           "total": 15,
@@ -1167,40 +1134,23 @@
           "avgSim": 1
         }
       },
-      "failures": [
-        {
-          "n": 625,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>\n",
-          "md": "foo <!-- not a comment -- two hyphens -->",
-          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>"
-        },
-        {
-          "n": 626,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>\n",
-          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
-          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
-        }
-      ]
+      "failures": []
     },
     "micromark": {
       "label": "micromark",
       "version": "unknown",
       "total": 652,
-      "exact": 646,
-      "dom": 646,
-      "text": 650,
-      "relaxed": 646,
+      "exact": 648,
+      "dom": 648,
+      "text": 652,
+      "relaxed": 648,
       "crashes": 0,
-      "exactRate": 0.99079754601227,
-      "domRate": 0.99079754601227,
-      "relaxedRate": 0.99079754601227,
-      "textRate": 0.9969325153374233,
-      "avgSim": 0.9976044405492255,
-      "totalMs": 159.72860000000006,
+      "exactRate": 0.9938650306748467,
+      "domRate": 0.9938650306748467,
+      "relaxedRate": 0.9938650306748467,
+      "textRate": 1,
+      "avgSim": 0.998773006134969,
+      "totalMs": 145.8772,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1373,11 +1323,11 @@
           "avgSim": 1
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
-          "dom": 131,
-          "exact": 131,
-          "text": 131,
-          "relaxed": 131,
+          "total": 132,
+          "dom": 132,
+          "exact": 132,
+          "text": 132,
+          "relaxed": 132,
           "rate": 1,
           "relaxedRate": 1,
           "avgSim": 1
@@ -1413,14 +1363,14 @@
           "avgSim": 0.9684210526315788
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 19,
-          "exact": 19,
-          "text": 19,
-          "relaxed": 19,
-          "rate": 0.9047619047619048,
-          "relaxedRate": 0.9047619047619048,
-          "avgSim": 0.9637188208616779
+          "total": 20,
+          "dom": 20,
+          "exact": 20,
+          "text": 20,
+          "relaxed": 20,
+          "rate": 1,
+          "relaxedRate": 1,
+          "avgSim": 1
         },
         "Hard line breaks": {
           "total": 15,
@@ -1455,7 +1405,7 @@
       },
       "failures": [
         {
-          "n": 499,
+          "n": 500,
           "section": "Links",
           "error": null,
           "actual": "<p><a href=\"\">link</a></p>",
@@ -1463,7 +1413,7 @@
           "expected": "<p><a href=\"foo):\">link</a></p>"
         },
         {
-          "n": 597,
+          "n": 598,
           "section": "Autolinks",
           "error": null,
           "actual": "<p><a href=\"\">a+b+c:d</a></p>",
@@ -1471,7 +1421,7 @@
           "expected": "<p><a href=\"a+b+c:d\">a+b+c:d</a></p>"
         },
         {
-          "n": 598,
+          "n": 599,
           "section": "Autolinks",
           "error": null,
           "actual": "<p><a href=\"\">made-up-scheme://foo,bar</a></p>",
@@ -1479,28 +1429,12 @@
           "expected": "<p><a href=\"made-up-scheme://foo,bar\">made-up-scheme://foo,bar</a></p>"
         },
         {
-          "n": 600,
+          "n": 601,
           "section": "Autolinks",
           "error": null,
           "actual": "<p><a href=\"\">localhost:5001/foo</a></p>",
           "md": "<localhost:5001/foo>",
           "expected": "<p><a href=\"localhost:5001/foo\">localhost:5001/foo</a></p>"
-        },
-        {
-          "n": 625,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!-- not a comment -- two hyphens --></p>",
-          "md": "foo <!-- not a comment -- two hyphens -->",
-          "expected": "<p>foo &lt;!-- not a comment -- two hyphens --&gt;</p>"
-        },
-        {
-          "n": 626,
-          "section": "Raw HTML",
-          "error": null,
-          "actual": "<p>foo <!--> foo --&gt;</p>\n<p>foo <!-- foo---></p>",
-          "md": "foo <!--> foo -->\n\nfoo <!-- foo--->",
-          "expected": "<p>foo &lt;!--&gt; foo --&gt;</p>\n<p>foo &lt;!-- foo---&gt;</p>"
         }
       ]
     },
@@ -1508,17 +1442,17 @@
       "label": "showdown",
       "version": "2.1.0",
       "total": 652,
-      "exact": 213,
-      "dom": 342,
-      "text": 456,
-      "relaxed": 343,
+      "exact": 214,
+      "dom": 343,
+      "text": 457,
+      "relaxed": 344,
       "crashes": 0,
-      "exactRate": 0.3266871165644172,
-      "domRate": 0.5245398773006135,
-      "relaxedRate": 0.5260736196319018,
-      "textRate": 0.6993865030674846,
-      "avgSim": 0.7469405843062505,
-      "totalMs": 116.64409999999994,
+      "exactRate": 0.3282208588957055,
+      "domRate": 0.5260736196319018,
+      "relaxedRate": 0.5276073619631901,
+      "textRate": 0.700920245398773,
+      "avgSim": 0.7470866550044685,
+      "totalMs": 108.18460000000009,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1691,14 +1625,14 @@
           "avgSim": 0.8828282828282827
         },
         "Emphasis and strong emphasis": {
-          "total": 131,
+          "total": 132,
           "dom": 79,
           "exact": 74,
           "text": 90,
           "relaxed": 79,
-          "rate": 0.6030534351145038,
-          "relaxedRate": 0.6030534351145038,
-          "avgSim": 0.787879952956289
+          "rate": 0.5984848484848485,
+          "relaxedRate": 0.5984848484848485,
+          "avgSim": 0.7844364179591453
         },
         "Links": {
           "total": 90,
@@ -1731,14 +1665,14 @@
           "avgSim": 0.5984962406015037
         },
         "Raw HTML": {
-          "total": 21,
-          "dom": 13,
-          "exact": 11,
-          "text": 13,
-          "relaxed": 12,
-          "rate": 0.6190476190476191,
-          "relaxedRate": 0.5714285714285714,
-          "avgSim": 0.8235071806500377
+          "total": 20,
+          "dom": 14,
+          "exact": 12,
+          "text": 14,
+          "relaxed": 13,
+          "rate": 0.7,
+          "relaxedRate": 0.65,
+          "avgSim": 0.8527777777777779
         },
         "Hard line breaks": {
           "total": 15,
@@ -1816,9 +1750,9 @@
           "n": 20,
           "section": "Backslash escapes",
           "error": null,
-          "actual": "<p><a href=\"http://example.com?find=*\">http://example.com?find=*</a></p>",
-          "md": "<http://example.com?find=\\*>",
-          "expected": "<p><a href=\"http://example.com?find=%5C*\">http://example.com?find=\\*</a></p>"
+          "actual": "<p><a href=\"https://example.com?find=*\">https://example.com?find=*</a></p>",
+          "md": "<https://example.com?find=\\*>",
+          "expected": "<p><a href=\"https://example.com?find=%5C*\">https://example.com?find=\\*</a></p>"
         },
         {
           "n": 21,
@@ -6501,7 +6435,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6585,7 +6519,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6597,7 +6531,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6645,7 +6579,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6681,7 +6615,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6693,7 +6627,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6705,7 +6639,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6717,7 +6651,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6729,7 +6663,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6741,7 +6675,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6753,7 +6687,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6801,7 +6735,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6813,7 +6747,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6837,7 +6771,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6861,7 +6795,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6897,7 +6831,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6921,7 +6855,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -6945,7 +6879,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -6957,7 +6891,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7005,7 +6939,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7017,7 +6951,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7053,7 +6987,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7065,7 +6999,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7125,7 +7059,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7161,7 +7095,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7185,7 +7119,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7209,7 +7143,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7233,7 +7167,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7281,7 +7215,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7341,7 +7275,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7377,7 +7311,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7425,7 +7359,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7437,7 +7371,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7461,7 +7395,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7473,7 +7407,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7509,7 +7443,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7521,7 +7455,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7569,7 +7503,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7581,7 +7515,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7617,7 +7551,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7629,7 +7563,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7653,7 +7587,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7665,7 +7599,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7689,7 +7623,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7761,7 +7695,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7809,7 +7743,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -7941,7 +7875,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -7949,9 +7883,9 @@
       "section": "Emphasis and strong emphasis",
       "pass": {
         "UpKram": true,
-        "markdown-it": false,
-        "marked": false,
-        "commonmark": false,
+        "markdown-it": true,
+        "marked": true,
+        "commonmark": true,
         "micromark": true,
         "showdown": true
       }
@@ -7973,9 +7907,9 @@
       "section": "Emphasis and strong emphasis",
       "pass": {
         "UpKram": true,
-        "markdown-it": true,
-        "marked": true,
-        "commonmark": true,
+        "markdown-it": false,
+        "marked": false,
+        "commonmark": false,
         "micromark": true,
         "showdown": true
       }
@@ -8018,7 +7952,7 @@
     },
     {
       "n": 481,
-      "section": "Links",
+      "section": "Emphasis and strong emphasis",
       "pass": {
         "UpKram": true,
         "markdown-it": true,
@@ -8061,7 +7995,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8073,7 +8007,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8085,7 +8019,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8097,7 +8031,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8109,7 +8043,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8145,7 +8079,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8157,11 +8091,23 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
       "n": 493,
+      "section": "Links",
+      "pass": {
+        "UpKram": true,
+        "markdown-it": true,
+        "marked": true,
+        "commonmark": true,
+        "micromark": true,
+        "showdown": false
+      }
+    },
+    {
+      "n": 494,
       "section": "Links",
       "pass": {
         "UpKram": true,
@@ -8173,18 +8119,6 @@
       }
     },
     {
-      "n": 494,
-      "section": "Links",
-      "pass": {
-        "UpKram": true,
-        "markdown-it": true,
-        "marked": true,
-        "commonmark": true,
-        "micromark": true,
-        "showdown": true
-      }
-    },
-    {
       "n": 495,
       "section": "Links",
       "pass": {
@@ -8193,7 +8127,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8217,7 +8151,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8240,7 +8174,7 @@
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
-        "micromark": false,
+        "micromark": true,
         "showdown": true
       }
     },
@@ -8252,7 +8186,7 @@
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
-        "micromark": true,
+        "micromark": false,
         "showdown": true
       }
     },
@@ -8265,7 +8199,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8274,7 +8208,7 @@
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": false,
+        "marked": true,
         "commonmark": true,
         "micromark": true,
         "showdown": false
@@ -8286,7 +8220,7 @@
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": true,
+        "marked": false,
         "commonmark": true,
         "micromark": true,
         "showdown": false
@@ -8337,7 +8271,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8349,7 +8283,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8397,7 +8331,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8457,7 +8391,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8505,7 +8439,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8529,7 +8463,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8541,7 +8475,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8553,7 +8487,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8565,7 +8499,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8577,7 +8511,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8589,7 +8523,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8625,7 +8559,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8685,7 +8619,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8697,7 +8631,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8709,7 +8643,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8721,7 +8655,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8805,7 +8739,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8829,7 +8763,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8853,7 +8787,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8865,7 +8799,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8877,7 +8811,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -8913,7 +8847,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -8925,7 +8859,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9009,7 +8943,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9021,7 +8955,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9045,7 +8979,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9057,7 +8991,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9069,7 +9003,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9081,7 +9015,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9093,19 +9027,19 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
       "n": 571,
-      "section": "Images",
+      "section": "Links",
       "pass": {
         "UpKram": true,
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9117,7 +9051,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9177,7 +9111,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9189,7 +9123,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9201,7 +9135,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9261,7 +9195,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9273,7 +9207,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9285,7 +9219,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9297,7 +9231,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9309,7 +9243,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9321,7 +9255,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9362,7 +9296,7 @@
     },
     {
       "n": 593,
-      "section": "Autolinks",
+      "section": "Images",
       "pass": {
         "UpKram": true,
         "markdown-it": true,
@@ -9393,7 +9327,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9416,7 +9350,7 @@
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
-        "micromark": false,
+        "micromark": true,
         "showdown": false
       }
     },
@@ -9440,12 +9374,24 @@
         "markdown-it": true,
         "marked": true,
         "commonmark": true,
+        "micromark": false,
+        "showdown": false
+      }
+    },
+    {
+      "n": 600,
+      "section": "Autolinks",
+      "pass": {
+        "UpKram": true,
+        "markdown-it": true,
+        "marked": true,
+        "commonmark": true,
         "micromark": true,
         "showdown": true
       }
     },
     {
-      "n": 600,
+      "n": 601,
       "section": "Autolinks",
       "pass": {
         "UpKram": true,
@@ -9457,24 +9403,12 @@
       }
     },
     {
-      "n": 601,
-      "section": "Autolinks",
-      "pass": {
-        "UpKram": true,
-        "markdown-it": true,
-        "marked": false,
-        "commonmark": true,
-        "micromark": true,
-        "showdown": false
-      }
-    },
-    {
       "n": 602,
       "section": "Autolinks",
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": true,
+        "marked": false,
         "commonmark": true,
         "micromark": true,
         "showdown": false
@@ -9489,7 +9423,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9501,7 +9435,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9525,7 +9459,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9534,10 +9468,10 @@
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": false,
+        "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9546,7 +9480,7 @@
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": true,
+        "marked": false,
         "commonmark": true,
         "micromark": true,
         "showdown": false
@@ -9570,7 +9504,7 @@
       "pass": {
         "UpKram": true,
         "markdown-it": true,
-        "marked": false,
+        "marked": true,
         "commonmark": true,
         "micromark": true,
         "showdown": false
@@ -9590,14 +9524,14 @@
     },
     {
       "n": 612,
-      "section": "Raw HTML",
+      "section": "Autolinks",
       "pass": {
         "UpKram": true,
-        "markdown-it": false,
+        "markdown-it": true,
         "marked": false,
-        "commonmark": false,
+        "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9641,9 +9575,9 @@
       "section": "Raw HTML",
       "pass": {
         "UpKram": true,
-        "markdown-it": true,
-        "marked": true,
-        "commonmark": true,
+        "markdown-it": false,
+        "marked": false,
+        "commonmark": false,
         "micromark": true,
         "showdown": true
       }
@@ -9669,7 +9603,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9717,7 +9651,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9729,7 +9663,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": false
+        "showdown": true
       }
     },
     {
@@ -9741,7 +9675,7 @@
         "marked": true,
         "commonmark": true,
         "micromark": true,
-        "showdown": true
+        "showdown": false
       }
     },
     {
@@ -9749,11 +9683,11 @@
       "section": "Raw HTML",
       "pass": {
         "UpKram": true,
-        "markdown-it": false,
-        "marked": false,
-        "commonmark": false,
-        "micromark": false,
-        "showdown": false
+        "markdown-it": true,
+        "marked": true,
+        "commonmark": true,
+        "micromark": true,
+        "showdown": true
       }
     },
     {
@@ -9761,11 +9695,11 @@
       "section": "Raw HTML",
       "pass": {
         "UpKram": true,
-        "markdown-it": false,
-        "marked": false,
-        "commonmark": false,
-        "micromark": false,
-        "showdown": false
+        "markdown-it": true,
+        "marked": true,
+        "commonmark": true,
+        "micromark": true,
+        "showdown": true
       }
     },
     {

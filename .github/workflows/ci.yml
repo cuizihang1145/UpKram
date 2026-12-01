@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 引擎本身支持 Node >= 14（零依赖），但基准测试依赖 marked@18 要求 >= 20
+        node-version: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Install test dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Fetch pinned official spec suites
+        run: npm run spec:fetch
+
+      - name: Version consistency
+        run: npm run version:check
+
+      - name: Full test suite (one command)
+        run: npm test
+
+      - name: Typecheck public declarations
+        run: npm run test:types

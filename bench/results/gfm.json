@@ -1,17 +1,17 @@
 {
   "spec": "GFM (github.github.com/gfm)",
   "exampleCount": 677,
-  "generatedAt": "2026-11-30T23:35:52.999Z",
+  "generatedAt": "2026-12-01T11:43:39.567Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
       "total": 677,
-      "exact": 494,
+      "exact": 677,
       "dom": 677,
       "text": 677,
       "relaxed": 677,
       "crashes": 0,
-      "exactRate": 0.7296898079763663,
+      "exactRate": 1,
       "domRate": 1,
       "relaxedRate": 1,
       "textRate": 1,

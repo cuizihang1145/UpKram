@@ -164,7 +164,7 @@ const upExtras = {
       return !!(Array.isArray(tokens) && tokens.length > 0 && Object.isFrozen(tokens));
     } catch (e) { return false; }
   })(),
-  rendererCount: +(fs.readFileSync(path.join(ROOT, 'upkram-all.js'), 'utf8').match(/RENDERERS\.[A-Za-z0-9_]+=/g) || []).length
+  apiCount: Object.keys(UpKram).length
 };
 
 const apiMatrix = {
@@ -387,6 +387,7 @@ const issueRegressions = (() => {
       return pkg.bin && pkg.bin.upkram === './bin/cli.js'
         && pkg.engines && pkg.engines.node === '>=14.0.0'
         && pkg.files.indexOf('bin/cli.js') >= 0
+        && pkg.exports && pkg.exports['./package.json'] === './package.json'
         && /^#!\/usr\/bin\/env node/.test(src);
     })(),
     'CLI 读文件/stdin 并输出 HTML': (() => {
@@ -427,4 +428,4 @@ for (const name of PARSER_NAMES) {
 }
 console.log('UpKram meta (:::meta):', JSON.stringify(upExtras.metaWithDirective));
 console.log('UpKram meta warnings:', JSON.stringify(upExtras.warningsMetaDirective));
-console.log('UpKram renderers:', upExtras.rendererCount);
+console.log('UpKram API keys:', upExtras.apiCount);

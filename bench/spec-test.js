@@ -1,5 +1,5 @@
 'use strict';
-// Official CommonMark 0.30 conformance suite (652 examples).
+// Official CommonMark 0.31.2 conformance suite (652 examples).
 const { PARSERS, PARSER_NAMES, evaluate, evaluateRelaxed, loadSpec, save, setUpKramSpecConfig } = require('./lib');
 // One-switch standard semantics via the shipped preset (source defaults untouched).
 setUpKramSpecConfig({ preset: 'commonmark' });
@@ -65,7 +65,7 @@ for (const name of PARSER_NAMES) {
 }
 
 const out = {
-  spec: 'CommonMark 0.30', exampleCount: examples.length,
+  spec: 'CommonMark 0.31.2', exampleCount: examples.length,
   generatedAt: new Date().toISOString(), summary,
   passMatrix: examples.map((ex, i) => ({
     n: ex.n, section: ex.section,

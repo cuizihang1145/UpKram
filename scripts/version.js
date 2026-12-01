@@ -24,10 +24,12 @@ var PKG = path.join(ROOT, 'package.json');
 
 /** Files that carry a generated copy of the version. */
 var TARGETS = [
-  { file: 'upkram-all.js', re: /(var VERSION=")([^"]*)(")/, why: 'full build' },
-  { file: 'upkram-ni.js', re: /(const VERSION=")([^"]*)(")/, why: 'no-interaction build' },
-  { file: 'README.md', re: /(import \{ VERSION \} from 'upkram';\s*\/\/ ')([^']*)(')/, why: 'README example' },
-  { file: 'README.md', re: /(window\.KSMarkdown\.VERSION;\s*\/\/ ')([^']*)(')/, why: 'README example' },
+  { file: 'upkram-all.js', re: /(\/\*!upkram-version=")([^"]*)("\*\/)/, why: 'full build version marker' },
+  { file: 'upkram-ni.js', re: /(\/\*!upkram-version=")([^"]*)("\*\/)/, why: 'no-interaction build version marker' },
+  { file: 'upkram-all.js', re: /(VERSION:")([^"]*)(")/, why: 'full build runtime VERSION' },
+  { file: 'upkram-ni.js', re: /(VERSION:")([^"]*)(")/, why: 'no-interaction build runtime VERSION' },
+  { file: 'docs/manual/api.md', re: /(import \{ VERSION \} from 'upkram';\s*\/\/ ')([^']*)(')/, why: 'API doc example' },
+  { file: 'docs/manual/api.md', re: /(window\.KSMarkdown\.VERSION;\s*\/\/ ')([^']*)(')/, why: 'API doc example' },
   { file: 'upkram.d.ts', re: /(Engine version, e\.g\. `")([^"]*)("`)/, why: 'type declaration doc' }
 ];
 

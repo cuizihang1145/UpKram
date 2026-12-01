@@ -5,6 +5,8 @@
  *   upkram input.md > out.html
  *   cat input.md | upkram > out.html
  *   upkram input.md --preset gfm -o out.html
+ *   upkram lint input.md [--rules r1,r2] [--json] [--quiet]
+ *   upkram input.md --check          # render + lint; exit 1 on error findings
  *
  * Zero dependencies. Requires Node.js >= 14.
  */
@@ -20,10 +22,8 @@ var HELP = [
   'UpKram ' + VERSION + ' — Markdown / GFM renderer',
   '',
   'Usage',
-  '  upkram [options] [file]',
-  '',
-  '  Reads Markdown from <file>, or from stdin when <file> is omitted or "-",',
-  '  and writes rendered HTML to stdout.',
+  '  upkram [options] [file]          Render Markdown to HTML (stdin when no file)',
+  '  upkram lint [options] <file>     Lint a Markdown file',
   '',
   'Options',
   '  -o, --output <file>     Write to <file> instead of stdout',
@@ -33,13 +33,38 @@ var HELP = [
   '  -s, --standalone        Wrap the fragment in a complete HTML document',
   '      --title <text>      <title> for --standalone (default: input file name)',
   '      --css <href>        Stylesheet link for --standalone',
+  '      --check             Also lint; exit 1 when any error-level finding appears',
   '  -h, --help              Show this help',
   '  -v, --version           Print the version',
+  '',
+  'Lint subcommand options',
+  '      --rules <list>      Comma-separated rule ids to run (default: all)',
+  '      --json              Print diagnostics as JSON',
+  '      --quiet             Suppress output; exit code still reflects findings',
   '',
   'Examples',
   '  upkram README.md > README.html',
   '  upkram post.md --preset gfm -s --title "Post" --css upkram-all.css -o post.html',
   '  echo "# hi" | upkram --preset commonmark',
+  '  upkram lint README.md --rules ref-invalid-list,qr-sensitive-url',
+  '  upkram README.md --check > /dev/null   # pre-commit gate',
+  ''
+].join('\n');
+
+var LINT_HELP = [
+  'UpKram ' + VERSION + ' — Markdown linter',
+  '',
+  'Usage',
+  '  upkram lint [options] <file>',
+  '',
+  '  Reads Markdown from <file> (or stdin with "-") and prints lint findings.',
+  '  Exits 1 when any error-level finding exists, 0 otherwise.',
+  '',
+  'Options',
+  '      --rules <list>      Comma-separated rule ids (default: all)',
+  '      --json              Print diagnostics as JSON',
+  '      --quiet             Suppress output; exit code still reflects findings',
+  '  -h, --help              Show this help',
   ''
 ].join('\n');
 
@@ -55,7 +80,8 @@ function parseArgs(argv) {
     preset: null,
     standalone: false,
     title: null,
-    css: null
+    css: null,
+    check: false
   };
   var rest = [];
 
@@ -68,6 +94,8 @@ function parseArgs(argv) {
       opts.version = true;
     } else if (arg === '-s' || arg === '--standalone') {
       opts.standalone = true;
+    } else if (arg === '--check') {
+      opts.check = true;
     } else if (arg === '--gfm') {
       opts.preset = 'gfm';
     } else if (arg === '--commonmark') {
@@ -153,7 +181,65 @@ function standalone(body, opts, sourceName) {
   ].join('\n');
 }
 
+/** Run error-diagnostic gate; write findings to stderr so stdout stays clean HTML. */
+function checkMarkdown(markdown) {
+  if (typeof upkram.lintMarkdown !== 'function') return 0;
+  var diags;
+  try { diags = upkram.lintMarkdown(markdown, {}) || []; }
+  catch (e) { process.stderr.write('upkram: lint failed: ' + e.message + '\n'); return 1; }
+  var errors = diags.filter(function (d) { return d && d.severity === 'error'; });
+  errors.forEach(function (d) {
+    var loc = d.position ? d.position.start.line + ':' + d.position.start.column : '-';
+    process.stderr.write(loc + '\terror\t' + d.rule + '\t' + d.message + '\n');
+  });
+  return errors.length ? 1 : 0;
+}
+
+/** `upkram lint <file>` — lint diagnostics with exit-code gate. */
+function lintMain(argv) {
+  var opts = { file: null, rules: null, json: false, quiet: false, help: false };
+  for (var i = 0; i < argv.length; i++) {
+    var a = argv[i];
+    if (a === '-h' || a === '--help') opts.help = true;
+    else if (a === '--json') opts.json = true;
+    else if (a === '--quiet') opts.quiet = true;
+    else if (a === '-') opts.file = '-';
+    else if (a.indexOf('--rules=') === 0) opts.rules = a.slice(8).split(',').filter(Boolean);
+    else if (a === '--rules') {
+      var v = argv[++i];
+      if (v === undefined) { fail('missing value for --rules'); return; }
+      opts.rules = v.split(',').filter(Boolean);
+    } else if (a.charAt(0) === '-') { fail('unknown lint option ' + a); process.stderr.write('\n' + LINT_HELP); return; }
+    else if (opts.file === null) opts.file = a;
+    else { fail('expected at most one input file, got ' + a); return; }
+  }
+
+  if (opts.help) { process.stdout.write(LINT_HELP); return; }
+  if (!opts.file) { process.stderr.write(LINT_HELP); process.exitCode = 2; return; }
+
+  var markdown;
+  try { markdown = readInput(opts.file); }
+  catch (err) { fail(err.message); return; }
+
+  var diags;
+  try {
+    diags = upkram.lintMarkdown(markdown, {}, opts.rules ? { rules: opts.rules } : undefined) || [];
+  } catch (err) { fail('lint failed: ' + err.message); return; }
+
+  if (opts.json) console.log(JSON.stringify(diags, null, 2));
+  else if (!opts.quiet) {
+    diags.forEach(function (d) {
+      var loc = d.position ? d.position.start.line + ':' + d.position.start.column : '-';
+      console.log(loc + '\t' + d.severity + '\t' + d.rule + '\t' + d.message);
+    });
+    if (!diags.length) console.log('OK: no lint findings');
+  }
+  process.exitCode = diags.some(function (d) { return d && d.severity === 'error'; }) ? 1 : 0;
+}
+
 function main(argv) {
+  // 子命令分流：不触碰原有渲染参数解析，保证渲染行为零回归。
+  if (argv[0] === 'lint') { lintMain(argv.slice(1)); return; }
   var opts;
   try {
     opts = parseArgs(argv);
@@ -203,6 +289,10 @@ function main(argv) {
   }
 
   process.stdout.write(html);
+  if (opts.check) {
+    var rc = checkMarkdown(markdown);
+    if (rc) process.exitCode = 1;
+  }
 }
 
 if (require.main === module) {
@@ -213,4 +303,4 @@ if (require.main === module) {
   main(process.argv.slice(2));
 }
 
-module.exports = { main: main, parseArgs: parseArgs, VERSION: VERSION };
+module.exports = { main: main, lintMain: lintMain, parseArgs: parseArgs, VERSION: VERSION };
