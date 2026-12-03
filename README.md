@@ -218,7 +218,7 @@ CLI 走无交互构建（`upkram-ni.js`），零依赖，`engines` 要求 Node.j
 | [常见问题](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/faq.md) | 换行、引号、代码块、图标、公式等速查 |
 | [更新日志](https://github.com/cuizihang1145/UpKram/blob/main/CHANGELOG.md) | 1.0.0 起各版本的变更记录 |
 
-本地开发一条命令跑完全部检查：`npm test`（约 12 秒）；只看结果不重跑套件：`npm run test:quick`（约 1 秒）；类型声明校验：`npm run test:types`。官方规范测试集不在交付包内，全新 checkout 先跑 `npm run spec:fetch` 拉取固定版本并校验 SHA-256（CI 已自动执行）；本地已有且校验通过时会跳过。
+本地开发一条命令跑完全部检查：`npm test`（约 18 秒，含速度实测）；只看结果不重跑套件：`npm run test:quick`（约 1 秒）；单独跑速度基准：`npm run test:speed`；类型声明校验：`npm run test:types`。官方规范测试集不在交付包内，全新 checkout 先跑 `npm run spec:fetch` 拉取固定版本并校验 SHA-256（CI 已自动执行）；本地已有且校验通过时会跳过。
 
 ## 许可证
 

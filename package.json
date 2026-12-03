@@ -1,6 +1,6 @@
 {
   "name": "upkram",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "A serious Markdown/GFM engine with 100% CommonMark and GFM conformance, plugin API, lint engine and source-positioned AST.",
   "license": "MIT",
   "main": "./upkram-ni.js",
@@ -86,6 +86,7 @@
     "test:determinism": "node bench/determinism.js",
     "test:extra": "node bench/extra.js",
     "test:diff": "node bench/differential.js",
+    "test:speed": "node bench/speed.js",
     "report": "node bench/report.js",
     "version": "node scripts/version.js --write --stage",
     "version:check": "node scripts/version.js",

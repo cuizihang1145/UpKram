@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T11:43:43.579Z",
+  "generatedAt": "2026-12-03T10:36:58.851Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 877.5,
+      "installedKB": 885.7,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -691,98 +691,32 @@
     "UpKram": {
       "render": true,
       "ast": true,
-      "tokens": true,
-      "validate": true,
-      "wordCount": true,
-      "plainText": true,
-      "meta": true,
-      "plugins": true,
-      "lint": true,
-      "browserWidgets": true,
-      "htmlToMarkdown": true,
-      "i18n": true,
-      "preset": true,
-      "ssrBuild": true
+      "tokens": true
     },
     "markdown-it": {
       "render": true,
       "ast": true,
-      "tokens": true,
-      "validate": false,
-      "wordCount": false,
-      "plainText": false,
-      "meta": false,
-      "plugins": true,
-      "lint": false,
-      "browserWidgets": false,
-      "htmlToMarkdown": false,
-      "i18n": false,
-      "preset": false,
-      "ssrBuild": false
+      "tokens": true
     },
     "marked": {
       "render": true,
       "ast": true,
-      "tokens": true,
-      "validate": false,
-      "wordCount": false,
-      "plainText": false,
-      "meta": false,
-      "plugins": true,
-      "lint": false,
-      "browserWidgets": false,
-      "htmlToMarkdown": false,
-      "i18n": false,
-      "preset": false,
-      "ssrBuild": false
+      "tokens": true
     },
     "commonmark": {
       "render": true,
       "ast": true,
-      "tokens": false,
-      "validate": false,
-      "wordCount": false,
-      "plainText": false,
-      "meta": false,
-      "plugins": false,
-      "lint": false,
-      "browserWidgets": false,
-      "htmlToMarkdown": false,
-      "i18n": false,
-      "preset": false,
-      "ssrBuild": false
+      "tokens": false
     },
     "micromark": {
       "render": true,
       "ast": true,
-      "tokens": true,
-      "validate": false,
-      "wordCount": false,
-      "plainText": false,
-      "meta": false,
-      "plugins": false,
-      "lint": false,
-      "browserWidgets": false,
-      "htmlToMarkdown": false,
-      "i18n": false,
-      "preset": false,
-      "ssrBuild": false
+      "tokens": true
     },
     "showdown": {
       "render": true,
       "ast": false,
-      "tokens": false,
-      "validate": false,
-      "wordCount": false,
-      "plainText": false,
-      "meta": false,
-      "plugins": true,
-      "lint": false,
-      "browserWidgets": false,
-      "htmlToMarkdown": false,
-      "i18n": false,
-      "preset": false,
-      "ssrBuild": false
+      "tokens": false
     }
   },
   "upExtras": {

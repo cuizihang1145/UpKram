@@ -11,3 +11,8 @@ gfm-spec.md
 
 # 生成的过程报告（非交付物）
 UpKram_Fix_Report.html
+
+# 本地备份与临时验证目录（不进版本库）
+.backup*/
+.tmp-*/
+.release-body-*

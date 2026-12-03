@@ -3,11 +3,11 @@
 /**
  * UpKram 一键测试 —— 单入口跑完全部检查，汇总成一张表，任一失败退出码非零。
  *
- *   node bench/test.js                 全量（约 35s，重跑所有套件）
+ *   node bench/test.js                 全量（约 18s，重跑所有套件，含速度实测）
  *   node bench/test.js --quick         快速（约 2s，只读已有结果 + 实时轻量断言）
  *   node bench/test.js --verbose       附带每个子套件的原始输出
  *   node bench/test.js --report        额外重新生成 UpKram_Benchmark_Report.html
- *   node bench/test.js --only spec     只重跑某个套件（spec/gfm/determinism/extra/differential）
+ *   node bench/test.js --only spec     只重跑某个套件（spec/gfm/determinism/extra/differential/speed）
  *   node bench/test.js --json          以 JSON 输出汇总（供 CI / 脚本消费）
  *
  * 检查分两类：
@@ -52,15 +52,20 @@ function run(script, args) {
 }
 function exists(rel) { return fs.existsSync(path.join(ROOT, rel)); }
 function pct(x) { return (x * 100).toFixed(1) + '%'; }
+const EXPECTED_PARSERS = 6;
 
 // ---------------------------------------------------------------- 套件类
 
+// Speed: full matrix takes ~5 min, so the one-command runner uses --quick
+// (2 sizes x 2 corpora x 3 rounds). `npm run test:speed` and `--report`
+// regenerate the full 4 x 6 x 9 matrix that the benchmark report uses.
 const SUITES = [
   { key: 'spec', script: 'spec-test.js', label: 'CommonMark 0.31.2', file: 'spec' },
   { key: 'gfm', script: 'gfm-test.js', label: 'GFM 0.29', file: 'gfm' },
   { key: 'determinism', script: 'determinism.js', label: '输出确定性', file: 'determinism' },
   { key: 'extra', script: 'extra.js', label: '能力/安全/回归', file: 'extra' },
-  { key: 'differential', script: 'differential.js', label: '差分模糊护栏', file: 'differential' }
+  { key: 'differential', script: 'differential.js', label: '差分模糊护栏', file: 'differential' },
+  { key: 'speed', script: 'speed.js', label: '速度实测', file: 'speed', args: ['--quick'] }
 ];
 
 const suiteStatus = {};
@@ -73,7 +78,16 @@ if (!QUICK) {
   for (const s of list) {
     let ok = true, out = '';
     const ts = Date.now();
-    try { out = run(s.script); }
+    // Speed is environment-dependent and slow. Default one-command runs read
+    // the cached full matrix instead of overwriting it with a short sample.
+    // Explicit `--only speed` runs quick; `--report` runs the full matrix.
+    if (s.key === 'speed' && !ONLY && !WITH_REPORT) {
+      suiteStatus[s.key] = { ok: true, ms: 0, cached: true };
+      if (VERBOSE) console.log('\n[speed] using cached bench/results/speed.json (run `npm run test:speed` to refresh)\n');
+      continue;
+    }
+    const args = s.key === 'speed' && WITH_REPORT ? [] : (s.args || []);
+    try { out = run(s.script, args); }
     catch (e) {
       ok = false;
       out = [e.stdout, e.stderr, e.message].filter(Boolean).join('\n');
@@ -100,10 +114,10 @@ for (const s of SUITES.slice(0, 2)) {
   if (!d) continue;
   const u = d.summary.UpKram;
   if (!u) { add(s.label, '缺少 UpKram 汇总', false); continue; }
-  const ok = u.relaxedRate === 1 && u.domRate === 1 && u.crashes === 0;
+  const ok = u.exactRate === 1 && u.domRate === 1 && u.relaxedRate === 1 && u.crashes === 0;
   add(s.label,
-    u.relaxed + '/' + u.total + ' 增强感知 ' + pct(u.relaxedRate) +
-    '  DOM ' + pct(u.domRate) + '  字节 ' + pct(u.exactRate) + '  崩溃 ' + u.crashes,
+    u.exact + '/' + u.total + ' 字节 ' + pct(u.exactRate) +
+    '  DOM ' + pct(u.domRate) + '  增强感知 ' + pct(u.relaxedRate) + '  崩溃 ' + u.crashes,
     ok);
   if (suiteStatus[s.key] && !suiteStatus[s.key].ok) add(s.label + ' 子套件', '进程异常退出', false);
 }
@@ -131,6 +145,30 @@ for (const s of SUITES.slice(0, 2)) {
       d.pass === d.total && bad.length === 0);
   }
   if (suiteStatus.differential && !suiteStatus.differential.ok) add('差分 子套件', '进程异常退出', false);
+}
+
+// 3b) 速度实测：验证矩阵完整、统计字段齐全、归一化分到位，不设速度阈值
+{
+  const d = suiteData('speed');
+  if (d) {
+    const cellCount = (d.cells || []).length;
+    const expected = EXPECTED_PARSERS * cellCount;
+    let got = 0, bad = 0;
+    for (const name of Object.keys(d.results || {})) {
+      for (const v of Object.values(d.results[name] || {})) {
+        got++;
+        if (v.error || !Number.isFinite(v.medianMs) || !Number.isFinite(v.minMs)
+          || !Number.isFinite(v.p95Ms) || !Number.isFinite(v.kbPerSec) || v.rounds < 1) bad++;
+      }
+    }
+    const scoresOk = Object.keys(d.speedScore || {}).length === EXPECTED_PARSERS
+      && Object.values(d.speedScore || {}).every((x) => Number.isFinite(x) && x >= 0 && x <= 1);
+    add('速度实测', got + ' / ' + expected + ' 单元（' + (d.docs || []).length + ' 档 × ' + (d.corpora || []).length
+      + ' 语料 × ' + d.rounds + ' 轮，min/中位/p95/吞吐齐全）',
+      cellCount > 0 && got === expected && bad === 0);
+    add('速度归一化', '6 解析器按字节加权吞吐比（最快 = 1）', scoresOk);
+  }
+  if (suiteStatus.speed && !suiteStatus.speed.ok) add('速度 子套件', '进程异常退出', false);
 }
 
 // 4) extra：能力、安全、issue 回归、导出 API

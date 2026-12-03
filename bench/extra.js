@@ -167,13 +167,16 @@ const upExtras = {
   apiCount: Object.keys(UpKram).length
 };
 
+// Scored API surface is deliberately minimal: three universal, comparable
+// capabilities. Engine-specific extras remain visible through exportedApi but
+// are not part of the 3-item matrix.
 const apiMatrix = {
-  UpKram: { render: true, ast: upExtras.astAccess, tokens: upExtras.tokenAccess, validate: true, wordCount: true, plainText: true, meta: true, plugins: typeof UpKram.usePlugin === 'function', lint: typeof UpKram.lintMarkdown === 'function', browserWidgets: true, htmlToMarkdown: true, i18n: true, preset: true, ssrBuild: true },
-  'markdown-it': { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  marked: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  commonmark: { render: true, ast: true, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  micromark: { render: true, ast: true, tokens: true, validate: false, wordCount: false, plainText: false, meta: false, plugins: false, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false },
-  showdown: { render: true, ast: false, tokens: false, validate: false, wordCount: false, plainText: false, meta: false, plugins: true, lint: false, browserWidgets: false, htmlToMarkdown: false, i18n: false, preset: false, ssrBuild: false }
+  UpKram: { render: true, ast: upExtras.astAccess, tokens: upExtras.tokenAccess },
+  'markdown-it': { render: true, ast: true, tokens: true },
+  marked: { render: true, ast: true, tokens: true },
+  commonmark: { render: true, ast: true, tokens: false },
+  micromark: { render: true, ast: true, tokens: true },
+  showdown: { render: true, ast: false, tokens: false }
 };
 
 // Explicit assertions for the nine user-reported issues (v1.0.2 list) plus newly found regressions.
