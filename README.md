@@ -14,13 +14,77 @@
 
 <p align="center">一个“直接出成品页面”的 Markdown 解析器</p>
 
-解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
+解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。内置几十种**方言容器与行内指令**——聊天、看板、标签页、测验、时间线、文件树、闪卡、键位、复制、变量与交叉引用——标准 Markdown 里没有这些，通用解析器也没有对应实现（见[方言容器与行内指令](#方言容器与行内指令)）。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
 
-渲染效果见 [docs/manual/getting-started.md](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/getting-started.md#渲染效果)。
+## 渲染效果
+
+<p align="center">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/01-writing.png" alt="技术写作渲染效果：标题、提示块、表格、进度条、代码外壳、引用" width="720">  
+</p>
+
+<p align="center">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/02-components.png" alt="交互组件渲染效果：聊天、投票、测验、看板" width="720">  
+</p>
+
+<p align="center">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/03-diagrams.png" alt="图表与数学渲染效果：KaTeX 公式、柱状图、文件树、Mermaid 流程图" width="720">  
+</p>
+
+<p align="center">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/04-structure.png" alt="文档结构渲染效果：折叠标题、锚点、任务列表、定义列表、可排序表格、脚注" width="720">  
+</p>
+
+<p align="center">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
+</p>
+
+> 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
+
+## 方言容器与行内指令
+
+**方言**是 UpKram 相对标准 Markdown 独有的一套语法：`:::类型名` 开容器、`::指令[内容]::` 走行内，无需插件即可渲染出成品组件。这是本项目最核心的差异化能力，通用 Markdown 解析器没有对应实现。
+
+| 类别 | 写法 | 渲染结果 |
+| --- | --- | --- |
+| 聊天 | `:::chat` + `:::msg` | 头像、气泡、时间戳、未读回执 |
+| 看板 | `:::kanban` + `:::col` | 多列卡片，列色与计数自动生成 |
+| 标签页 | `:::tabs` + `:::tab` | 浏览器端切换，可带果冻指示器 |
+| 测验 | `:::mcq` | 单选/多选，选项 `* A.` / `- B.`（也兼容 `- [x]` / `- [ ]`） |
+| 时间线 | `:::timeline` | 日期/标题/描述/颜色四段式，支持彩虹配色 |
+| 文件树 | `:::tree` | 按路径前缀推导层级，文件与目录自动区分 |
+| 进度条 | `:::pbar` | 百分比、上限、堆叠分段 |
+| 对比卡 | `:::compare` + `:::col` | 左右双栏，颜色参数直接生效 |
+| 闪卡 | `:::flashcard` | 正反面翻转 |
+| 键位与复制 | `:::key` / `:::copy` | 键帽块、多行复制块（标题悬挂、不进剪贴板） |
+| 变量与引用 | `:::let` / `::var[]::` / `:::fig` / `::ref[]::` | 变量替换、图表自动编号、交叉引用跳转 |
+| 文本装饰 | `::hei[]::` / `::kbd[]::` / `::ruby[][]{pos=under}` | 遮挡、链式键位、注音 |
+
+一个完整例子：
+
+```markdown
+:::chat 项目群
+:::msg 张三 left 10:30
+报告我今晚发
+:::
+:::msg 李四 right 10:31 "已读"
+收到，我先看性能
+:::
+:::
+
+:::mcq+ 第 1 题 · 单选
+title: 哪个解析器双规范字节 100%？
+* A. UpKram
+- B. 其他引擎
+^: 只有 UpKram 同时通过 CommonMark 与 GFM 的逐字节比对。
+:::
+```
+
+方言容器共 87 种白名单类型，另有几十条行内指令；完整清单与全部参数见 [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md)，浏览器端由 `mountMarkdown()` 现场绑定交互。
 
 ## 特性
 
 - **双构建**：`upkram-all.js` 自带浏览器交互；`upkram-ni.js` 只做解析与渲染，适合 SSR 与静态站点。
+- **方言语法**：87 种 `:::容器` 与几十种 `::行内指令` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内指令](#方言容器与行内指令)）。
 - **零打包依赖**：仓库不 require/import 任何第三方包；KaTeX、Mermaid、highlight.js、EmojiConvertor 都是**可选**的浏览器全局对象，缺失时自动降级（见[安装](#安装)）。
 - **语义化输出**：标题/段落/列表/表格使用标准标签，增强组件用 `.md-*` / `.chat-*` 命名空间，不污染业务 class。
 - **确定性 ID**：不传 `seed` 时按文档内容做 FNV-1a 哈希，同一输入永远得到同一份 HTML，SSR 与客户端不会错位。
@@ -35,7 +99,7 @@
 
 ### 直接引入
 
-资源文件只有三个，复制到项目里即可：
+浏览器端只需两个文件——一份 CSS、一份 JS，复制到项目里即可：
 
 ```html
 <link rel="stylesheet" href="/assets/upkram-all.css">
@@ -67,7 +131,7 @@ const { renderMarkdown, validate } = require('./upkram-ni.js');
 
 ### npm / CDN
 
-已发布到 npm：`npm install upkram`。默认入口是无交互版 `upkram-ni.js`（`require('upkram')` / `import 'upkram'`），完整版走 `upkram/all`；附 TypeScript 类型声明，CSS 走 `upkram/upkram-all.css`（另有 `upkram-fa.css`、`upkram-nofa.css`）。要求 Node.js ≥ 14（`engines` 已声明）；装包后带 `upkram` 命令，见[命令行](#命令行)。
+已发布到 npm：`npm install upkram`。默认入口是无交互版 `upkram-ni.js`（`require('upkram')` / `import 'upkram'`），完整版走 `upkram/all`；附 TypeScript 类型声明，CSS 走 `upkram/upkram-all.css`（已内联裁剪字体，单文件即可；另有 `upkram-fa.css`、`upkram-nofa.css`）。要求 Node.js ≥ 14（`engines` 已声明）；装包后带 `upkram` 命令，见[命令行](#命令行)。
 
 不用 npm 时还有两种做法：
 
@@ -84,7 +148,7 @@ const { renderMarkdown, validate } = require('./upkram-ni.js');
 | 数学公式       | `KaTeX`（全局 `katex`）               | 输出 `<span class="math-inline" data-tex="…">`，页面显示 `$…$` 原文；`initMath` 也不会生效 |
 | Mermaid 图表 | `mermaid`（全局 `mermaid`）           | 输出 `<div class="mermaid">`，内部是源码文本                                          |
 | Emoji 短代码  | `emoji-js`（全局 `EmojiConvertor`）   | `:smile:` 保持字面量，不转换                                                         |
-| 图标         | Font Awesome 6/7（`.fas` / `.fab`） | `<i>` 为空，图标不显示；文字与布局不受影响                                                    |
+| 图标         | `upkram-all.css` 已内联裁剪字体；`upkram-nofa.css` 需自行提供 FA6 字体 | 用 `all.css` 时图标正常；只用 `nofa.css` 且未提供字体时 `<i>` 为空，文字与布局不受影响                                                    |
 | 字体         | Inter、JetBrains Mono              | 回退到系统字体栈，排版仍然可用                                                             |
 | GitHub 仓库卡 | 浏览器 `fetch` + `api.github.com`    | 显示"无数据"静态卡片，链接仍可点                                                           |
 | 二维码        | `api.qrserver.com`                | 图片裂开（`::qr` 不内置编码器）                                                         |
@@ -212,7 +276,7 @@ CLI 走无交互构建（`upkram-ni.js`），零依赖，`engines` 要求 Node.j
 | [快速上手与构建](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/getting-started.md) | 三种接入方式、两版差异、运行环境、渲染效果截图 |
 | [API、配置与内部实现](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/api.md) | 全部函数、完整配置表、`preset`、Lint、插件、渲染器 |
 | [语法（一）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-basic.md) | 解析流程、标准语法、标题、媒体、扩展语法 |
-| [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md) | 容器指令、行内指令、变量与编号引用 |
+| [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md) | 方言容器（聊天/看板/测验/时间线/闪卡等）、行内指令、变量与编号引用 |
 | [输出与呈现](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/rendering.md) | 输出结构、浏览器交互、样式、国际化 |
 | [安全、确定性与限制](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/security.md) | 安全边界、确定性、性能实测、已知限制 |
 | [常见问题](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/faq.md) | 换行、引号、代码块、图标、公式等速查 |
