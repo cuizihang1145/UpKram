@@ -1,7 +1,7 @@
 {
   "spec": "CommonMark 0.31.2",
   "exampleCount": 652,
-  "generatedAt": "2026-12-03T10:36:54.190Z",
+  "generatedAt": "2026-12-03T11:50:13.480Z",
   "summary": {
     "UpKram": {
       "label": "UpKram",
@@ -17,7 +17,7 @@
       "relaxedRate": 1,
       "textRate": 1,
       "avgSim": 1,
-      "totalMs": 89.46800000000009,
+      "totalMs": 113.7441,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -286,7 +286,7 @@
       "relaxedRate": 1,
       "textRate": 1,
       "avgSim": 0.9944347063978961,
-      "totalMs": 44.54819999999997,
+      "totalMs": 56.610900000000015,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -555,7 +555,7 @@
       "relaxedRate": 0.9892638036809815,
       "textRate": 0.9984662576687117,
       "avgSim": 0.9900964066608238,
-      "totalMs": 72.21269999999998,
+      "totalMs": 89.06520000000003,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -881,7 +881,7 @@
       "relaxedRate": 1,
       "textRate": 1,
       "avgSim": 0.9944347063978961,
-      "totalMs": 33.35410000000001,
+      "totalMs": 44.00090000000011,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1150,7 +1150,7 @@
       "relaxedRate": 0.9938650306748467,
       "textRate": 1,
       "avgSim": 0.998773006134969,
-      "totalMs": 134.98420000000021,
+      "totalMs": 163.58810000000017,
       "sections": {
         "Tabs": {
           "total": 11,
@@ -1452,7 +1452,7 @@
       "relaxedRate": 0.5276073619631901,
       "textRate": 0.700920245398773,
       "avgSim": 0.7470866550044685,
-      "totalMs": 96.07340000000009,
+      "totalMs": 122.71580000000013,
       "sections": {
         "Tabs": {
           "total": 11,

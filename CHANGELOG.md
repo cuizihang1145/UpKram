@@ -4,6 +4,13 @@
 `scripts/version.js` 负责把版本打进两个构建文件的版本标记、类型声明与文档示例，
 `npm prepack` 会自动校验一致性。
 
+## 1.0.10（2026-12-03）
+
+- **修复 FA 图标方块**：`upkram-all.css` 的 `.fas` 只声明了字体族、漏掉 `font-weight:900`，按文档只引 `all.css` 时 solid 图标会掉到默认 400 字重而渲染成方块（基准报告因同时引了 `fa.css` 才一直正常）。补齐字重后，只引 `upkram-all.css` 一个文件即可正常显示所有内置图标。`upkram-fa.css` 同步修复，避免它外链的 `@font-face` 覆盖内联定义。
+- **字体子集化并内联**：原 woff2 是官方完整字形集（solid 1403 / brands 544 个字形），CSS 实际只用 123 个码点；按实际码点裁剪后 solid 158 KB → 9 KB、brands 119 KB → 6.5 KB，未被引用的 regular 字体移除。裁剪字体以 base64 内联进 `all.css` / `fa.css`：`all.css` 175.4 → 196.0 KB、`fa.css` 11.7 → 32.2 KB，但不再需要合计 295 KB 的 `webfonts/` 文件夹，`nofa.css` 保持 163.0 KB 不变。
+- **包结构精简**：`package.json` 的 `exports` / `files` 移除 `webfonts/*`，npm 包与 Release 附件不再单独附带 woff2；CSS 已自带字体，无需单独分发。
+- **验证**：`npm test` 17/17 PASS，CommonMark 652/652、GFM 677/677 字节 100%，差分 1245/1245；浏览器实测移走 `webfonts/` 文件夹后字体检查为 true、227 个 `fa-*` 类逐字形测宽无缺字，截图确认图标正常显示。
+
 ## 1.0.9（2026-12-03）
 
 - **报告口径客观化**：规范符合度主指标为 **HTML 字节一致率**（`trim()` 后逐字节比较），DOM / 增强感知 / 可见文本 / 速度 / 专项 API 实测作参照。综合权重规范 50 / 速度 20 / 语法 12 / 安全 15 / 附加 API 3，逐项判定用同一客观模板，移除主观评语。

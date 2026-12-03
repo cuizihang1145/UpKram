@@ -1,6 +1,6 @@
 {
   "name": "upkram",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "A serious Markdown/GFM engine with 100% CommonMark and GFM conformance, plugin API, lint engine and source-positioned AST.",
   "license": "MIT",
   "main": "./upkram-ni.js",
@@ -25,8 +25,7 @@
     },
     "./upkram-all.css": "./upkram-all.css",
     "./upkram-fa.css": "./upkram-fa.css",
-    "./upkram-nofa.css": "./upkram-nofa.css",
-    "./webfonts/*": "./webfonts/*"
+    "./upkram-nofa.css": "./upkram-nofa.css"
   },
   "files": [
     "bin/cli.js",
@@ -35,9 +34,6 @@
     "upkram-all.css",
     "upkram-fa.css",
     "upkram-nofa.css",
-    "webfonts/fa-solid-900.woff2",
-    "webfonts/fa-brands-400.woff2",
-    "webfonts/fa-regular-400.woff2",
     "upkram.mjs",
     "upkram-ni.mjs",
     "upkram-all.mjs",
