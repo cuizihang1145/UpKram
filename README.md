@@ -14,7 +14,7 @@
 
 <p align="center">一个“直接出成品页面”的 Markdown 解析器</p>
 
-解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。内置几十种**方言容器与行内指令**——聊天、看板、标签页、测验、时间线、文件树、闪卡、键位、复制、变量与交叉引用——标准 Markdown 里没有这些，通用解析器也没有对应实现（见[方言容器与行内指令](#方言容器与行内指令)）。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
+解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。内置几十种**方言容器与行内语法**——聊天、看板、标签页、测验、时间线、文件树、闪卡、键位、复制、变量与交叉引用——标准 Markdown 里没有这些，通用解析器也没有对应实现（见[方言容器与行内语法](#方言容器与行内语法)）。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
 
 ## 渲染效果
 
@@ -35,14 +35,14 @@
 </p>
 
 <p align="center">  
-  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内指令、彩虹时间线、可翻转闪卡" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内语法、彩虹时间线、可翻转闪卡" width="720">  
 </p>
 
 > 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
 
-## 方言容器与行内指令
+## 方言容器与行内语法
 
-**方言**是 UpKram 相对标准 Markdown 独有的一套语法：`:::类型名` 开容器、`::指令[内容]::` 走行内，无需插件即可渲染出成品组件。这是本项目最核心的差异化能力，通用 Markdown 解析器没有对应实现。
+**方言**是 UpKram 相对标准 Markdown 独有的一套语法：`:::类型名` 开容器、`::` 前缀的行内扩展走行内（写法因名字而异，见下），无需插件即可渲染出成品组件。这是本项目最核心的差异化能力，通用 Markdown 解析器没有对应实现。
 
 | 类别 | 写法 | 渲染结果 |
 | --- | --- | --- |
@@ -79,12 +79,12 @@ title: 哪个解析器双规范字节 100%？
 :::
 ```
 
-方言容器共 87 种白名单类型，另有几十条行内指令；完整清单与全部参数见 [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md)，浏览器端由 `mountMarkdown()` 现场绑定交互。
+方言容器共 87 种白名单类型，另有几十条行内语法（方括号式、空格式、圆括号式等，写法见语法二）；完整清单与全部参数见 [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md)，浏览器端由 `mountMarkdown()` 现场绑定交互。
 
 ## 特性
 
 - **双构建**：`upkram-all.js` 自带浏览器交互；`upkram-ni.js` 只做解析与渲染，适合 SSR 与静态站点。
-- **方言语法**：87 种 `:::容器` 与几十种 `::行内指令` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内指令](#方言容器与行内指令)）。
+- **方言语法**：87 种 `:::容器` 与几十种 `::行内扩展` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内语法](#方言容器与行内语法)）。
 - **零打包依赖**：仓库不 require/import 任何第三方包；KaTeX、Mermaid、highlight.js、EmojiConvertor 都是**可选**的浏览器全局对象，缺失时自动降级（见[安装](#安装)）。
 - **语义化输出**：标题/段落/列表/表格使用标准标签，增强组件用 `.md-*` / `.chat-*` 命名空间，不污染业务 class。
 - **确定性 ID**：不传 `seed` 时按文档内容做 FNV-1a 哈希，同一输入永远得到同一份 HTML，SSR 与客户端不会错位。
@@ -276,7 +276,7 @@ CLI 走无交互构建（`upkram-ni.js`），零依赖，`engines` 要求 Node.j
 | [快速上手与构建](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/getting-started.md) | 三种接入方式、两版差异、运行环境、渲染效果截图 |
 | [API、配置与内部实现](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/api.md) | 全部函数、完整配置表、`preset`、Lint、插件、渲染器 |
 | [语法（一）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-basic.md) | 解析流程、标准语法、标题、媒体、扩展语法 |
-| [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md) | 方言容器（聊天/看板/测验/时间线/闪卡等）、行内指令、变量与编号引用 |
+| [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md) | 方言容器（聊天/看板/测验/时间线/闪卡等）、行内语法、变量与编号引用 |
 | [输出与呈现](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/rendering.md) | 输出结构、浏览器交互、样式、国际化 |
 | [安全、确定性与限制](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/security.md) | 安全边界、确定性、性能实测、已知限制 |
 | [常见问题](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/faq.md) | 换行、引号、代码块、图标、公式等速查 |

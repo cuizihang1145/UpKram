@@ -7,8 +7,8 @@
 ### `VERSION`
 
 ```js
-import { VERSION } from 'upkram';   // '1.0.10'
-window.KSMarkdown.VERSION;          // '1.0.10'
+import { VERSION } from 'upkram';   // '1.0.11'
+window.KSMarkdown.VERSION;          // '1.0.11'
 ```
 
 引擎版本号，与 `package.json` 的 `version` 保持一致。CJS 导出、ESM 命名导出、浏览器全局 `window.KSMarkdown` 以及 `upkram.d.ts` 的 `export const VERSION: string` 里都能取到；两版构建同值。
@@ -69,7 +69,7 @@ const ast = parseToAst('# Hi\n\n**bold** [x](/u)');
 // ast.children[0] => { type: 'heading', depth: 1, id: 'hi', children: [{ type: 'text', value: 'Hi' }] }
 ```
 
-节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内指令等 UpKram 扩展语法也会出现在树里。每个节点还带一个 `position: { start, end }`，其中 `start` / `end` 都是 `{ line, column, offset }`（行号与列号从 1 起、offset 从 0 起）；区间覆盖完整语法标记（标题含 `#`、强调含 `**`、引用含 `>`、围栏代码块含首尾围栏），`root` 从 `1:1 / offset 0` 到文末，可直接用于编辑器选区与 Source Map。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
+节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内扩展等 UpKram 语法也会出现在树里。每个节点还带一个 `position: { start, end }`，其中 `start` / `end` 都是 `{ line, column, offset }`（行号与列号从 1 起、offset 从 0 起）；区间覆盖完整语法标记（标题含 `#`、强调含 `**`、引用含 `>`、围栏代码块含首尾围栏），`root` 从 `1:1 / offset 0` 到文末，可直接用于编辑器选区与 Source Map。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
 
 ```js
 parseToAst('# Hi').children[0].position
@@ -107,7 +107,7 @@ validate(':::tip\n未闭合');
 | `ref-missing`       | 图/表/公式引用找不到目标                           | `kind`、`key`               |
 | `dl-hash-invalid`   | 校验和不是十六进制                               | `algo`、`value`             |
 | `dl-hash-length`    | 校验和长度与算法不匹配                             | `algo`、`expected`、`actual` |
-| `ref-invalid-list`  | `::ref` 使用了逗号列表（如 `fig:1,3`），指令原样输出      | `kind`、`key`               |
+| `ref-invalid-list`  | `::ref` 使用了逗号列表（如 `fig:1,3`），语法原样输出      | `kind`、`key`               |
 | `qr-sensitive-url`  | `::qr` 的 URL 含 token / api_key 等敏感参数         | `value`                    |
 | `locked`            | 文章内 `:::cfg` 试图修改宿主锁定的键                 | `key`                      |
 | `parse-error`       | 解析或渲染抛异常                                | `message`                  |
@@ -330,7 +330,7 @@ renderMarkdown(md, {
 | `footnote`         | `true`  | `[^id]` 与行内脚注 `^[内容]`                                                                           |
 | `abbr`             | `true`  | `*[缩写]: 说明`                                                                                     |
 | `toc`              | `true`  | `[[toc]]`                                                                                       |
-| `decorations`      | `true`  | 14 种动态文字效果（其余行内指令不受此键控制）                                                                        |
+| `decorations`      | `true`  | 14 种动态文字效果（其余行内语法不受此键控制）                                                                        |
 | `containers`       | `true`  | 大部分 `:::` 容器的总开关；`collage` 关闭时退化为展开内容                                                           |
 | `stripContainerChrome` | `false` | 与 `containers:false` 同用时只去掉容器外壳、保留正文（默认关，保持原有整段吞掉的行为）                                            |
 | `chat`             | `true`  | `:::chat` 及其子容器                                                                                 |
@@ -351,7 +351,7 @@ renderMarkdown(md, {
 | `langattr`         | `false` | 给顶层元素加 `lang` 属性；文档含多语言 `:::cfg` 时自动开启                                                          |
 | `codeblocktrim`    | `true`  | 裁剪围栏代码块首尾空行以贴合标准语义；传 `false` 保留首尾空行。两个构建版本行为一致                                                  |
 | `gfmsingletilde`   | `false` | 单波浪线删除线 `~文本~`。默认关闭，传 `true` 按 GFM 规范开启                                                         |
-| `directives`       | `true`  | `::name[…]::` 行内指令总开关。`false` 时 `::color[…]::`、`::upper[…]::`、`::qr[…]::` 等按普通文本解析                      |
+| `directives`       | `true`  | `::` 行内语法总开关。`false` 时 `::color[…]::`、`::upper[…]::`、`::qr(…)` 等按普通文本解析                      |
 | `mark`             | `true`  | `==高亮==`                                                                                        |
 | `subsup`           | `true`  | `H~2~O` 下标与 `x^2^` 上标（GFM 的 `~文本~` 删除线优先）                                                        |
 | `hrtext`           | `true`  | `--- 文本 ---` / `*** 文本 ***` 带字分隔线                                                              |
@@ -530,7 +530,7 @@ function renderNode(node, ctx) {
            shake criticAdd criticDel criticReplace criticHighlight criticComment
 ```
 
-分组只是阅读方便，是"可写语法"的归类，合计 16 + 26 + 6 + 4 + 6 + 3 + 21 + 45 = 127 种节点形态。代码里的 `RENDERERS` 平表只有 **33 个函数**（`root`、`paragraph`、`heading`、`table`、`callout`、`tabs`、`mcq` …），其余形态由容器/指令解析后复用这些渲染器，行内部分另走 `INLINE_RULES`。
+分组只是阅读方便，是"可写语法"的归类，合计 16 + 26 + 6 + 4 + 6 + 3 + 21 + 45 = 127 种节点形态。代码里的 `RENDERERS` 平表只有 **33 个函数**（`root`、`paragraph`、`heading`、`table`、`callout`、`tabs`、`mcq` …），其余形态由容器/行内语法解析后复用这些渲染器，行内部分另走 `INLINE_RULES`。
 
 ### 扩展点
 
