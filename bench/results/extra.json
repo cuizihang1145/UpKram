@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T13:59:20.827Z",
+  "generatedAt": "2026-12-05T03:44:45.489Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 906.3,
+      "installedKB": 916.7,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },

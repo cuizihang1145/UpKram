@@ -139,7 +139,7 @@ export interface MetaResult {
   meta: Record<string, unknown>;
 }
 
-/** Engine version, e.g. `"1.0.11"`. Mirrors `package.json` `version`. */
+/** Engine version, e.g. `"1.0.12"`. Mirrors `package.json` `version`. */
 export const VERSION: string;
 
 /** Render Markdown to HTML (SSR / no-interaction build). */
