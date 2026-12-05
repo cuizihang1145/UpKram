@@ -508,7 +508,7 @@ CSS 不读取 `prefers-color-scheme`，只认 class：
 
 ## 国际化
 
-内置 10 种界面语言：
+内置界面语言：
 
 `zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`
 
@@ -518,7 +518,7 @@ renderMarkdown(md, { lang: 'EN' });        // 不区分大小写
 renderMarkdown(md, { i18n: { 'code.copy': 'COPY' } });
 ```
 
-每种语言 103 条词条，覆盖目录、代码复制、选择题、闪卡、聊天、红包、投票、音频字幕、Mermaid、GitHub 卡、表格导出、交叉引用、相对时间等。两个构建用同一张表，可以逐条覆盖：`renderMarkdown(md, { i18n: { 'code.copy': 'COPY' } })`。
+每种语言提供覆盖目录、代码复制、选择题、闪卡、行内填空、聊天、红包、投票、音频字幕、Mermaid、GitHub 卡、表格导出、交叉引用、相对时间等界面文案的词条。两个构建用同一张表，可以逐条覆盖：`renderMarkdown(md, { i18n: { 'code.copy': 'COPY' } })`。
 
 复数规则：
 

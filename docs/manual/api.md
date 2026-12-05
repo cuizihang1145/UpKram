@@ -330,7 +330,7 @@ renderMarkdown(md, {
 | `footnote`         | `true`  | `[^id]` 与行内脚注 `^[内容]`                                                                           |
 | `abbr`             | `true`  | `*[缩写]: 说明`                                                                                     |
 | `toc`              | `true`  | `[[toc]]`                                                                                       |
-| `decorations`      | `true`  | 14 种动态文字效果（其余行内语法不受此键控制）                                                                        |
+| `decorations`      | `true`  | 动态文字效果（其余行内语法不受此键控制）                                                                        |
 | `containers`       | `true`  | 大部分 `:::` 容器的总开关；`collage` 关闭时退化为展开内容                                                           |
 | `stripContainerChrome` | `false` | 与 `containers:false` 同用时只去掉容器外壳、保留正文（默认关，保持原有整段吞掉的行为）                                            |
 | `chat`             | `true`  | `:::chat` 及其子容器                                                                                 |
@@ -477,7 +477,7 @@ headnumsep: .
 
 ### 渲染器分发
 
-`RENDERERS` 是一张 127 项的表：键是 AST 节点类型，值是 `(node, ctx) => string`。
+`RENDERERS` 是一张覆盖各类节点的表：键是 AST 节点类型，值是 `(node, ctx) => string`。
 
 ```js
 function renderNode(node, ctx) {
@@ -530,7 +530,7 @@ function renderNode(node, ctx) {
            shake criticAdd criticDel criticReplace criticHighlight criticComment
 ```
 
-分组只是阅读方便，是"可写语法"的归类，合计 16 + 26 + 6 + 4 + 6 + 3 + 21 + 45 = 127 种节点形态。代码里的 `RENDERERS` 平表只有 **33 个函数**（`root`、`paragraph`、`heading`、`table`、`callout`、`tabs`、`mcq` …），其余形态由容器/行内语法解析后复用这些渲染器，行内部分另走 `INLINE_RULES`。
+分组只是阅读方便，是"可写语法"的归类，合计覆盖各类节点形态。代码里的 `RENDERERS` 平表只有少量渲染函数（`root`、`paragraph`、`heading`、`table`、`callout`、`tabs`、`mcq` …），其余形态由容器/行内语法解析后复用这些渲染器，行内部分另走 `INLINE_RULES`。
 
 ### 扩展点
 

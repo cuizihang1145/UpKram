@@ -203,9 +203,10 @@ function extensionShowcase() {
     { key: '抽认卡', tag: '方言容器', desc: ':::flashcard 正反面翻转，正/背面用「标签: 内容」字段（标签可任意）。', md: ':::flashcard flip=y\n正面: CommonMark 0.31.2 通过率？\n背面: 652 / 652，字节 100%\n:::' },
     { key: '键位与复制', tag: '方言容器', desc: ':::key 键帽块 + :::copy 多行复制块。', md: ':::key\nCtrl + P\n:::\n\n:::copy\nnpm install upkram\n:::' },
     { key: '复制块悬挂说明', tag: '方言容器', desc: ':::copy 标题 的标题会作为左上角悬挂卡片显示，复制内容仍只有正文。', md: ':::copy npm install\nnpm install upkram\n:::' },
-    { key: '变量与宏', tag: '方言/宏', desc: ':::let 定义变量，::var 行内替换；:::macro / :::use 可复用。', md: ':::let\nname=世界\nversion=1.0.8\n:::\n\n你好 ::var[name]::，当前版本 ::var[version]::。' },
+    { key: '变量与宏', tag: '方言/宏', desc: ':::let 定义变量，::var 行内替换；:::macro / :::use 可复用。', md: ':::let\nname=世界\nversion=' + U.VERSION + '\n:::\n\n你好 ::var[name]::，当前版本 ::var[version]::。' },
     { key: '图表编号引用', tag: '方言/引用', desc: ':::fig 自动编号，::ref 交叉引用跳锚点。', md: ':::fig 系统架构图\n```text\nclient -> server -> db\n```\n:::\n\n见 ::ref[fig:1]::，编号与锚点自动生成。' },
-    { key: '方括号式行内指令', tag: '方言指令', desc: 'hei / key / kbd / copy / center / right / ruby 同时支持空格式与方括号式；key/kbd 支持链式组合 ::key[Ctrl]+[Shift]+[P]::。', md: '::hei[遮挡文本]::\n\n::key[Ctrl + P]:: 与 ::kbd[Ctrl]+[Shift]+[P]::\n\n::copy[npm i upkram]::\n\n::center[居中]:: · ::right[右对齐]::\n\n::ruby[漢字](かんじ){pos=under}::' }
+    { key: '方括号式行内指令', tag: '方言指令', desc: 'hei / key / kbd / copy / center / right / ruby 同时支持空格式与方括号式；key/kbd 支持链式组合 ::key[Ctrl]+[Shift]+[P]::。', md: '::hei[遮挡文本]::\n\n::key[Ctrl + P]:: 与 ::kbd[Ctrl]+[Shift]+[P]::\n\n::copy[npm i upkram]::\n\n::center[居中]:: · ::right[右对齐]::\n\n::ruby[漢字](かんじ){pos=under}::' },
+    { key: '行内填空', tag: '方言指令', desc: '::fill[标准答案|别名]{提示}:: 行内输入框；回车或按钮判定，提交后小眼睛看答案，提示可省略。', md: '::fill[北京|北京市|Beijing]{一个字，有很多胡同}::\n\n::fill[H2O|水]{由氢和氧两种元素组成}::' }
   ];
   const tiles = picks.map((p) => {
     const out = U.renderMarkdown(p.md).trim();
@@ -217,7 +218,7 @@ function extensionShowcase() {
 <div class="ex-preview" data-md="${esc(p.md)}"></div></div>`;
   }).join('');
   const more = `<div class="ex-tile ex-more"><div class="ex-head"><h4>还有更多…</h4><span class="ex-badge">方言语法</span></div>
-<p class="ex-desc">上面展示的只是 UpKram <b>方言容器与行内指令</b>的一小部分。还有 <code>:::chat</code> 聊天气泡、<code>:::kanban</code> 看板、<code>:::ghr</code> GitHub 卡片、<code>:::vote</code> 投票、<code>:::flashcards</code> 卡堆、<code>!audio</code> 音频卡、<code>:::detail</code> 折叠块、<code>:::link</code> 链接卡、<code>:::box</code> 形状卡、<code>:::swipe</code> 滑动卡、<code>::cursor</code> 打字机、<code>:::scr</code> 刮刮卡、<code>::var</code> 变量、<code>::ref</code> 交叉引用……几十种方言一页放不下。</p>
+<p class="ex-desc">上面展示的只是 UpKram <b>方言容器与行内指令</b>的一小部分。还有 <code>:::chat</code> 聊天气泡、<code>:::kanban</code> 看板、<code>:::ghr</code> GitHub 卡片、<code>:::vote</code> 投票、<code>:::flashcards</code> 卡堆、<code>!audio</code> 音频卡、<code>:::detail</code> 折叠块、<code>:::link</code> 链接卡、<code>:::box</code> 形状卡、<code>:::swipe</code> 滑动卡、<code>::cursor</code> 打字机、<code>:::scr</code> 刮刮卡、<code>::var</code> 变量、<code>::ref</code> 交叉引用……更多方言一页放不下。</p>
 <p class="ex-desc">完整方言清单见仓库 <code>docs/manual/syntax-blocks.md</code>；上面每一项都能用 <code>KSMarkdown.mountMarkdown()</code> 现场挂载，开箱即用。这些容器是 UpKram 独有的方言，通用 Markdown 解析器没有对应实现。</p></div>`;
   return `<div class="ex-grid">${tiles}${more}</div>`;
 }

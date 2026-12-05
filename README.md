@@ -14,7 +14,7 @@
 
 <p align="center">一个“直接出成品页面”的 Markdown 解析器</p>
 
-解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。内置几十种**方言容器与行内语法**——聊天、看板、标签页、测验、时间线、文件树、闪卡、键位、复制、变量与交叉引用——标准 Markdown 里没有这些，通用解析器也没有对应实现（见[方言容器与行内语法](#方言容器与行内语法)）。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
+解析核心**零第三方运行时依赖**，一次渲染就能得到带目录、提示块、代码高亮外壳、图表、脚注、数学公式与交互组件的 HTML。内置**方言容器与行内语法**——聊天、看板、标签页、测验、时间线、文件树、闪卡、键位、复制、变量与交叉引用、行内填空——标准 Markdown 里没有这些，通用解析器也没有对应实现（见[方言容器与行内语法](#方言容器与行内语法)）。需要标准、干净的输出时，`preset: 'commonmark' | 'gfm-core' | 'gfm'` 一键切换，逐字节对齐官方规范（见[兼容性](#兼容性)）。
 
 ## 渲染效果
 
@@ -35,7 +35,7 @@
 </p>
 
 <p align="center">  
-  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内语法、彩虹时间线、可翻转闪卡" width="720">  
+  <img src="https://gcore.jsdelivr.net/gh/cuizihang1145/UpKram@main/docs/screenshots/05-extensions.png" alt="扩展语法渲染效果：提示块、行内填空、彩虹时间线、可翻转闪卡" width="720">  
 </p>
 
 > 以上五张图均由真实的 `upkram-all.js` + `upkram-all.css` 渲染，并加载了 Font Awesome、highlight.js、KaTeX、Mermaid、emoji-js 等全部可选依赖；生成脚本见 `docs/showcase-01.html` ～ `docs/showcase-05.html`。
@@ -58,6 +58,7 @@
 | 键位与复制 | `:::key` / `:::copy` | 键帽块、多行复制块（标题悬挂、不进剪贴板） |
 | 变量与引用 | `:::let` / `::var[]::` / `:::fig` / `::ref[]::` | 变量替换、图表自动编号、交叉引用跳转 |
 | 文本装饰 | `::hei[]::` / `::kbd[]::` / `::ruby[][]{pos=under}` | 遮挡、链式键位、注音 |
+| 行内填空 | `::fill[标准答案\|别名]{提示}::`（提示可省略） | 行内输入框，回车或按钮判定，提交后小眼睛看答案 |
 
 一个完整例子：
 
@@ -79,17 +80,17 @@ title: 哪个解析器双规范字节 100%？
 :::
 ```
 
-方言容器共 87 种白名单类型，另有几十条行内语法（方括号式、空格式、圆括号式等，写法见语法二）；完整清单与全部参数见 [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md)，浏览器端由 `mountMarkdown()` 现场绑定交互。
+方言容器与行内语法均开箱即用（方括号式、空格式、圆括号式等，写法见语法二）；完整清单与全部参数见 [语法（二）](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/syntax-blocks.md)，浏览器端由 `mountMarkdown()` 现场绑定交互。
 
 ## 特性
 
 - **双构建**：`upkram-all.js` 自带浏览器交互；`upkram-ni.js` 只做解析与渲染，适合 SSR 与静态站点。
-- **方言语法**：87 种 `:::容器` 与几十种 `::行内扩展` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内语法](#方言容器与行内语法)）。
+- **方言语法**：`:::容器` 与 `::行内扩展` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内语法](#方言容器与行内语法)）。
 - **零打包依赖**：仓库不 require/import 任何第三方包；KaTeX、Mermaid、highlight.js、EmojiConvertor 都是**可选**的浏览器全局对象，缺失时自动降级（见[安装](#安装)）。
 - **语义化输出**：标题/段落/列表/表格使用标准标签，增强组件用 `.md-*` / `.chat-*` 命名空间，不污染业务 class。
 - **确定性 ID**：不传 `seed` 时按文档内容做 FNV-1a 哈希，同一输入永远得到同一份 HTML，SSR 与客户端不会错位。
 - **文章级配置**：`:::cfg` 可以在文档内部改配置，`locked` 可以禁止文章改宿主关心的键。
-- **10 种界面语言**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，每种 103 条词条，支持复数规则与逐条覆盖。
+- **多语言界面**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，界面文案支持复数规则与逐条覆盖。
 - **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告；`validateSecurity()` 额外检查不安全 URL、图片地址与二维码隐私风险。
 - **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，节点带源码位置；`lintMarkdown()` 基于它做写作质量检查，`usePlugin()` 允许覆盖渲染器。
 - **npm 包**：`import`/`require` 均可用，附 TypeScript 类型声明；默认走无交互版，`upkram/all` 走完整版。
