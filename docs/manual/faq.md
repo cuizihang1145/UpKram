@@ -73,5 +73,5 @@ const unclosed = warnings.filter(w => w.type === 'unclosed');
 
 ## 两个版本选哪个？
 
-- 服务端渲染、静态站点、只要 HTML → `upkram-ni.js`。
-- 需要折叠、锚点、灯箱、代码高亮、Mermaid、测验、看板 → `upkram-all.js` + `upkram-all.css`。
+- **SSR / 静态站点（需要交互）** → `upkram-all.js` + `upkram-all.css`：服务端用它的 `renderMarkdown()` 预渲染，浏览器引入后调 `hydrateMarkdown()` 补交互。这是有交互需求的页面的唯一正确选择。
+- RSS、邮件正文、搜索快照等**只要纯 HTML、不需要任何交互** → `upkram-ni.js`。它不注册交互，代码块是裸 `<pre>`、表格无包装层，测验/闪卡/标签页等控件是死的；拿它做 SSR 会得到"看起来有控件、点什么都没反应"的页面。

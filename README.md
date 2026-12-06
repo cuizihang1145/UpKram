@@ -84,7 +84,7 @@ title: 哪个解析器双规范字节 100%？
 
 ## 特性
 
-- **双构建**：`upkram-all.js` 自带浏览器交互；`upkram-ni.js` 只做解析与渲染，适合 SSR 与静态站点。
+- **双构建**：`upkram-all.js` 自带浏览器交互，**SSR 与静态站点也用它**（服务端 `renderMarkdown()` 预渲染，浏览器 `hydrateMarkdown()` 补交互）；`upkram-ni.js` 只输出纯静态 HTML，仅适合 RSS、邮件、搜索快照等不需要交互的狭义用途。
 - **方言语法**：`:::容器` 与 `::行内扩展` 开箱即用，聊天、看板、测验、时间线、闪卡、键位、复制、变量与引用全都有现成渲染和交互（见[方言容器与行内语法](#方言容器与行内语法)）。
 - **零打包依赖**：仓库不 require/import 任何第三方包；KaTeX、Mermaid、highlight.js、EmojiConvertor 都是**可选**的浏览器全局对象，缺失时自动降级（见[安装](#安装)）。
 - **语义化输出**：标题/段落/列表/表格使用标准标签，增强组件用 `.md-*` / `.chat-*` 命名空间，不污染业务 class。
@@ -114,6 +114,14 @@ title: 哪个解析器双规范字节 100%？
 
 `mountMarkdown(root, markdown, config?)` 会**先渲染再绑定交互**，并给 `root` 加上 `markdown-body` class。这是浏览器端最省事、也最不容易出错的用法。
 
+内容已经由服务端渲染好时，用 `hydrateMarkdown(root)` 只绑定交互、不重绘容器：
+
+```js
+KSMarkdown.hydrateMarkdown(document.getElementById('doc'));
+```
+
+服务端用 `upkram-all.js` 的 `renderMarkdown()` 预渲染，浏览器引入 `upkram-all.js` 后调一次 `hydrateMarkdown()`，即可省掉客户端解析又保留完整交互。
+
 ### Node.js
 
 ```js
@@ -122,11 +130,13 @@ const UpKram = require('./upkram-all.js');
 const html = UpKram.renderMarkdown('# 标题\n\n段落。');
 ```
 
-只做服务端渲染时用无交互版：
+只要纯 HTML（RSS、邮件、搜索快照等不需要交互的场景）时用无交互版：
 
 ```js
 const { renderMarkdown, validate } = require('./upkram-ni.js');
 ```
+
+注意它不注册任何交互：代码块是裸 `<pre>`、表格没有包装层，测验/闪卡/标签页等控件点不动。做 SSR 请用 `upkram-all.js` 渲染 + `hydrateMarkdown()` 补交互，见上文。
 
 两个文件都是 IIFE + CommonJS 导出：`module.exports` 可用，浏览器里挂到 `window.KSMarkdown`。另外提供 ESM 包装（`upkram.mjs`、`upkram-ni.mjs`、`upkram-all.mjs`），`"type": "module"` 的项目可直接 `import`。
 
@@ -205,10 +215,10 @@ const { renderMarkdown, validate } = require('./upkram-ni.js');
 </script>
 ```
 
-Node.js / SSR 里只要 HTML：
+Node.js 里只输出纯 HTML（RSS / 邮件 / 快照）：
 
 ```js
-const { renderMarkdown } = require('upkram');
+const { renderMarkdown } = require('upkram-ni');
 
 const html = renderMarkdown(md, {
   html: false,        // 不可信内容必须关
@@ -217,7 +227,7 @@ const html = renderMarkdown(md, {
 });
 ```
 
-服务端已生成 HTML、只想绑定交互，或要构建纯静态站点时，见 [快速上手](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/getting-started.md#快速上手)。
+做 SSR（服务端预渲染 + 浏览器交互）请用 `upkram-all.js` 的 `renderMarkdown()`，浏览器引 all.js 后调 `hydrateMarkdown()`；详见 [快速上手](https://github.com/cuizihang1145/UpKram/blob/main/docs/manual/getting-started.md#快速上手)。
 
 ---
 

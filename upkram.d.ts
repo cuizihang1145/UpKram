@@ -139,7 +139,7 @@ export interface MetaResult {
   meta: Record<string, unknown>;
 }
 
-/** Engine version, e.g. `"1.0.12"`. Mirrors `package.json` `version`. */
+/** Engine version, e.g. `"1.0.13"`. Mirrors `package.json` `version`. */
 export const VERSION: string;
 
 /** Render Markdown to HTML (SSR / no-interaction build). */
@@ -191,6 +191,8 @@ export const lintRules: Record<string, LintRuleMeta>;
 
 /** Full interactive build only. */
 export function mountMarkdown(...args: unknown[]): unknown;
+/** Full interactive build only. Bind interactions to server-rendered HTML without re-rendering it. */
+export function hydrateMarkdown(...args: unknown[]): unknown;
 export function openLightbox(...args: unknown[]): unknown;
 export function initImageLazyLoad(...args: unknown[]): unknown;
 export function initVideoLazyLoad(...args: unknown[]): unknown;
@@ -220,6 +222,7 @@ declare const api: {
   clearPluginErrors: typeof clearPluginErrors;
   initScrollFade: typeof initScrollFade;
   mountMarkdown?: typeof mountMarkdown;
+  hydrateMarkdown?: typeof hydrateMarkdown;
   openLightbox?: typeof openLightbox;
   initImageLazyLoad?: typeof initImageLazyLoad;
   initVideoLazyLoad?: typeof initVideoLazyLoad;

@@ -7,8 +7,8 @@
 ### `VERSION`
 
 ```js
-import { VERSION } from 'upkram';   // '1.0.12'
-window.KSMarkdown.VERSION;          // '1.0.12'
+import { VERSION } from 'upkram';   // '1.0.13'
+window.KSMarkdown.VERSION;          // '1.0.13'
 ```
 
 引擎版本号，与 `package.json` 的 `version` 保持一致。CJS 导出、ESM 命名导出、浏览器全局 `window.KSMarkdown` 以及 `upkram.d.ts` 的 `export const VERSION: string` 里都能取到；两版构建同值。
@@ -272,6 +272,7 @@ markdownToPlainText('# Hi\n\n**bold** and [link](http://a.com)')
 | API                                       | 说明                                   |
 | ----------------------------------------- | ------------------------------------ |
 | `mountMarkdown(root, markdown?, config?)` | 渲染 + 绑定全部交互，并加 `markdown-body` class |
+| `hydrateMarkdown(root)`                   | 只给已渲染的 HTML 绑定全部交互，不重绘容器内容      |
 | `initImageLazyLoad(root)`                 | 图片占位、加载态、canvas 缓存                   |
 | `initVideoLazyLoad(root)`                 | 视频 iframe 的加载遮罩与超时                   |
 | `initCodeHighlight(root)`                 | 代码高亮、语言标签、行号、统计                      |

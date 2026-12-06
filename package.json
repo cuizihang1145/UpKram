@@ -1,6 +1,6 @@
 {
   "name": "upkram",
-  "version": "1.0.12",
+  "version": "1.0.13",
   "description": "A serious Markdown/GFM engine with 100% CommonMark and GFM conformance, plugin API, lint engine and source-positioned AST.",
   "license": "MIT",
   "main": "./upkram-ni.js",

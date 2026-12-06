@@ -22,25 +22,32 @@
 
 ### 浏览器：手动渲染 + 绑定
 
-内容已经由服务端生成时，不要再调用 `mountMarkdown()`——它会**重新渲染并覆盖**容器内容。正确做法是渲染后手动初始化：
+内容已经由服务端生成时，不要再调用 `mountMarkdown()`——它会**重新渲染并覆盖**容器内容。用 `hydrateMarkdown(el)` 给现成的 HTML 绑定全部交互，不重绘：
 
 ```js
 const el = document.getElementById('doc');
 el.innerHTML = htmlFromServer;
 el.classList.add('markdown-body');
+KSMarkdown.hydrateMarkdown(el);
+```
 
+`hydrateMarkdown(el)` 与 `mountMarkdown(el, md)` 绑定的是同一套交互（tabs / mcq / 闪卡 / 折叠 / 灯箱 / 代码复制 / 数学 / Mermaid 等），区别只是前者跳过渲染、直接绑定已有 DOM。服务端用 `upkram-all.js` 的 `renderMarkdown()` 预渲染，浏览器再引入 `upkram-all.js` 调一次 `hydrateMarkdown()`，就能既省掉客户端解析又拿到完整交互。
+
+也可以按需只初始化部分能力（不会绑定 tabs / mcq / 闪卡的交互）：
+
+```js
 KSMarkdown.initImageLazyLoad(el);
 KSMarkdown.initCodeHighlight(el);
 KSMarkdown.initMath(el);
 KSMarkdown.initMermaid(el);
 ```
 
-完整版没有导出"只绑定标题折叠"的公开 API；需要折叠与目录联动时，直接用 `mountMarkdown(el, md)`。
-
 ### Node.js / SSR
 
+服务端渲染用 **`upkram-all.js`**，不要用 `upkram-ni.js`：
+
 ```js
-const { renderMarkdown } = require('./upkram-ni.js');
+const { renderMarkdown } = require('./upkram-all.js');
 
 const html = renderMarkdown(md, {
   html: false,        // 不可信内容必须关
@@ -49,18 +56,31 @@ const html = renderMarkdown(md, {
 });
 ```
 
-在 `html:false` 下输出不含任何 `<script>`（原始 HTML 被转义成文本）；默认 `html:true` 时源文档里的 `<script>` 会原样输出，SSR 场景务必显式关闭。交互由客户端接管。
+浏览器引入 `upkram-all.js` 后调一次 `hydrateMarkdown(el)` 即补上全部交互（见上一节）。`upkram-ni.js` 不能用于 SSR：它输出的 HTML 里测验、闪卡、标签页、代码复制等控件全是死的，点不动。
+
+在 `html:false` 下输出不含任何 `<script>`（原始 HTML 被转义成文本）；默认 `html:true` 时源文档里的 `<script>` 会原样输出，SSR 场景务必显式关闭。
+
+### 只输出纯 HTML（RSS / 邮件 / 快照）
+
+只有不需要任何交互的场合才用 `upkram-ni.js`：
+
+```js
+const { renderMarkdown } = require('./upkram-ni.js');
+const html = renderMarkdown(md, { html: false });
+```
+
+它不注册交互、不产出包装层，适合塞进 RSS、邮件正文或搜索索引。不要把它当作 SSR 的省资源版。
 
 ### 静态站点
 
-构建时调用 `renderMarkdown()`，把 HTML 写进模板；运行时不加载 `upkram-all.js`，只保留 CSS。前提是页面不需要标题折叠、代码复制、灯箱这些交互。
+构建时用 `upkram-all.js` 的 `renderMarkdown()` 把 HTML 写进模板；运行时引 `upkram-all.js` 并调 `hydrateMarkdown()` 获得交互。若确实不需要标题折叠、代码复制、灯箱这些交互，改用 `upkram-ni.js` 并只保留 CSS。
 
 ## 文件与构建
 
 | 文件               | 名称   | 说明                             |
 | ---------------- | ---- | ------------------------------ |
 | `upkram-all.js`  | 完整版  | 解析 + 渲染 + 全部浏览器交互初始化           |
-| `upkram-ni.js`   | 无交互版 | 只解析与渲染；导出更少，体积更小               |
+| `upkram-ni.js`   | 无交互版 | 只解析与渲染；导出更少，体积更小；仅供 RSS / 邮件 / 快照等无交互用途，不做 SSR |
 | `upkram-all.css` | 样式表  | 两版共用，正文规则以 `.markdown-body` 为根 |
 
 ### 导出 API 差异
@@ -79,7 +99,7 @@ const html = renderMarkdown(md, {
 | `markdownToPlainText`                            |        ✓        |        ✓       |
 | `VERSION`                                        |        ✓        |        ✓       |
 | `initScrollFade`                                 |        ✓        |        ✓       |
-| `mountMarkdown`                                  |        ✓        |        —       |
+| `mountMarkdown` / `hydrateMarkdown`              |        ✓        |        —       |
 | `initImageLazyLoad` / `initVideoLazyLoad`        |        ✓        |        —       |
 | `initCodeHighlight` / `initMath` / `initMermaid` |        ✓        |        —       |
 | `openLightbox`                                   |        ✓        |        —       |
@@ -89,7 +109,7 @@ const html = renderMarkdown(md, {
 
 - 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`usePlugin`、`listPlugins`、`markdownToPlainText`、`countWords`、`initScrollFade`、`VERSION`。
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
-- 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
+- 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`hydrateMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
 
 
 ### 两版输出差异
@@ -107,10 +127,9 @@ const html = renderMarkdown(md, {
 
 以上差异同样只针对**默认配置**。走 `preset`（`commonmark` / `gfm` / `gfm-core`）时，完整版会把 `codewidget`、`imgwidget`、`tablewidget`、`taskwidget` 一并关掉，两版输出都回到标准 HTML。
 
-也就是说：`upkram-ni.js` 的输出**不能直接套用完整版的交互样式假设**——没有 `.table-wrapper` 就没有横向渐隐与导出按钮，没有 `.img-placeholder` 就没有灯箱入口。要做"服务端渲染 + 客户端增强"，两种做法：
+也就是说：`upkram-ni.js` 的输出**不能套用完整版的交互样式假设**——没有 `.table-wrapper` 就没有横向渐隐与导出按钮，没有 `.img-placeholder` 就没有灯箱入口，测验/闪卡/标签页更是完全点不动。
 
-1. 服务端也用 `upkram-all.js` 渲染（它同样导出 `renderMarkdown`），客户端拿到带包装层的 HTML 后逐个调用 `init*` 绑定交互。
-1. 服务端用 `upkram-ni.js`，接受没有包装层，只用纯 CSS 展示。
+要做"服务端渲染 + 客户端增强"，服务端用 `upkram-all.js` 的 `renderMarkdown()`（它同样导出该 API）生成带包装层的 HTML，浏览器引入后调 `hydrateMarkdown()` 绑定全部交互；按需只初始化部分能力时可以改调各个 `init*`。**不要把 `upkram-ni.js` 当作 SSR 的轻量替代品**——那只会得到满屏死控件。
 
 ## 兼容性与运行环境
 
@@ -138,7 +157,7 @@ const html = renderMarkdown(md, {
 
 preset 内置完整标准配置（`lazycontinuation:true`、`wikilink:false`、`codeblocktrim:false`、`expandtab:false` 等），不需要额外传选项；GFM 核心与扩展章节唯一的区别是扩展章节额外开启 `autolink` 与 `disallowedhtml`。这对应官方参考实现 cmark-gfm 的两套测试上下文：基础示例不带扩展、扩展示例带全部 GFM 扩展，并非规范自身冲突。
 
-`upkram-all.js`（完整版）与 `upkram-ni.js`（SSR / 无交互版）同步实现，语义抽样 8/8 一致；两者的代码块包装、图片壳等输出格式差异属于既有设计，不是符合度差异。[与 CommonMark 的差异](./syntax-basic.md)一节描述的是**源码默认配置**下的行为取舍，与上述测试口径不同。
+`upkram-all.js`（完整版）与 `upkram-ni.js`（无交互版）同步实现，语义抽样 8/8 一致；两者的代码块包装、图片壳等输出格式差异属于既有设计，不是符合度差异。[与 CommonMark 的差异](./syntax-basic.md)一节描述的是**源码默认配置**下的行为取舍，与上述测试口径不同。
 
 ### 运行环境
 
