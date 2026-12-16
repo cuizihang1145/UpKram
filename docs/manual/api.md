@@ -7,8 +7,8 @@
 ### `VERSION`
 
 ```js
-import { VERSION } from 'upkram';   // '1.0.13'
-window.KSMarkdown.VERSION;          // '1.0.13'
+import { VERSION } from 'upkram';   // '1.0.14'
+window.KSMarkdown.VERSION;          // '1.0.14'
 ```
 
 引擎版本号，与 `package.json` 的 `version` 保持一致。CJS 导出、ESM 命名导出、浏览器全局 `window.KSMarkdown` 以及 `upkram.d.ts` 的 `export const VERSION: string` 里都能取到；两版构建同值。
@@ -291,6 +291,8 @@ KSMarkdown.openLightbox([
 ], 0);
 ```
 
+灯箱提供以手势位置为锚点的缩放/平移、双击缩放、90° 左右旋转与一键还原、缩略图导航（边缘渐隐提示、可隐藏）、自动播放、全屏（进入时图标切 `fa-compress`）、下载原图、复制图片地址、新标签页打开、加载指示与失败重试、焦点陷阱；打开时对背景其余节点加 `inert`。键盘 `Esc` / `←` / `→` / `PageUp` / `PageDown` / `Home` / `End` / `+` / `-` / `0` / `Q` / `E` / `Space` / `F`。工具栏文案由渲染时的 `lang` 配置决定（10 语言）。同一时刻只允许一个灯箱实例。
+
 ### `simpleHtmlToMarkdown(html)`
 
 覆盖常见标签（标题、段落、列表、引用、表格、代码、图片、链接、音视频、`:::` 容器的一部分）。它面向"把渲染结果转回可编辑源码"，**不保证往返完全一致**：自定义 class、内联样式、事件属性都会丢失。
@@ -362,6 +364,9 @@ renderMarkdown(md, {
 | `linkattrs`        | `true`  | 外链是否追加 `target="_blank" rel="noopener"`。`false` 时只保留 `href` / `title`                             |
 | `imgwidget`        | `true`  | 图片是否包 `.img-placeholder` 壳并加 `loading="lazy"`。`false` 时直接输出裸 `<img src alt title />`，**优先于 `zoom`**：两者都为 `false` 时以它为准 |
 | `codewidget`       | `true`  | 围栏代码块是否用富容器（头部、行号、复制按钮）。`false` 时输出标准 `<pre><code class="language-x">`                        |
+| `lightboxdelay`    | `3000`  | 灯箱自动播放间隔（毫秒，需 > 0；非法值按默认 3000）                                                            |
+| `lightboxthumbs`   | `true`  | 灯箱初始是否显示底部缩略图栏；`false` 时默认隐藏（仍可用工具栏开关显示）                                                  |
+| `lightboxdownload` | `true`  | 灯箱是否显示「下载原图」按钮；`false` 时隐藏并禁用                                                           |
 
 
 ### 规范测试开关

@@ -4,6 +4,22 @@
 `scripts/version.js` 负责把版本打进两个构建文件的版本标记、类型声明与文档示例，
 `npm prepack` 会自动校验一致性。
 
+## 1.0.14（2026-12-16）
+
+- **图片灯箱增强（`upkram-all.js`）**：按 PhotoSwipe 风格重做变换坐标系（`translate3d(tx,ty,0) scale(sc) rotate(rot)`，位移是屏幕像素、不随缩放放大）；滚轮、双击、双指共用按手势位置为锚点的缩放（双指同时可平移），缩放范围 1–6 倍，位移按可视范围钳制并支持回弹。新增连续 ±90° 旋转（左转 −90°、右转 +90°，可连点累计）与一键还原初始。
+- **工具栏与快捷键**：工具栏含播放/暂停、放大、缩小、左转、右转、还原初始、全屏（进入后图标由 `fa-expand` 切为 `fa-compress`，退出切回）、下载原图、复制图片地址（成功短暂变对勾）、新标签页打开、缩略图开关；图标统一用内置 Font Awesome 并带 10 语言 `title` / `aria-label`。键盘新增 `Q` / `E` 旋转、`Space` 播放/暂停、`PageUp` / `PageDown` 翻页；`Esc` / `←` / `→` / `Home` / `End` / `+` / `-` / `0` / `F` 保留。
+- **缩略图栏与加载态**：缩略图栏支持触摸与滚轮横滑，切换主图时同步高亮并自动滚动居中，可横向滚动时左右边缘带与表格一致的渐隐羽化，工具栏开关可一键隐藏/显示；切图时显示加载指示，加载失败显示错误文案与「重试」按钮（强制重新加载），并预加载相邻两张。
+- **无障碍与配置**：打开灯箱时给背景其余节点加 `inert` 并在关闭时恢复；焦点陷阱、关闭后焦点归还触发图片，计数器 `aria-live="polite"`。新增配置项 `lightboxdelay`（自动播放间隔，默认 3000ms）、`lightboxthumbs`（默认 `true`）、`lightboxdownload`（默认 `true`）。
+- **样式与字体**：`.lightbox-overlay` 显式加 `box-sizing:border-box`，修复宿主页面没有全局 reset 时内容右偏 32px、窄屏右侧贴边溢出的问题；`≤420px` 工具栏下移居中并随视口收缩；字体子集仅补入 `fa-compress` 字形（95 → 96），仍内嵌在 `upkram-fa.css` / `upkram-all.css`，不引入完整 Font Awesome 文件。
+- **聊天隐藏头像/名字**：`:::users` 行与 `:::msg` 头部都支持 `avatar=no|n|yes|y`、`name=no|n|yes|y`（大小写不敏感；用户表为默认值，`msg` 覆盖，未写则继承，同选项以最后一个为准；引号包裹的 token 仍算状态文字）。隐藏头像时不输出 `.chat-avatar` 节点，消息带 `.chat-msg-noavatar` 且内容区 `max-width:100%` 不留空槽；隐藏名字时不输出 `.chat-name`，名字与时间都没有时整个 `.chat-meta` 不输出；引用块跟随隐藏被引用者名字；`data-author`、引用目标、红包 `giver` 等内部身份保留。`upkram-all.js` 与 `upkram-ni.js` 同步。
+- **文档**：`docs/manual/syntax-blocks.md`、`docs/manual/rendering.md`、`docs/manual/api.md` 同步以上行为与配置项；新增根目录演示页 `showcase-lightbox.html`、`showcase-chat.html`。
+- **验证**：`npm test` 17/17 PASS；CommonMark 652/652、GFM 677/677 字节 100%，差分护栏 1245/1245；灯箱与聊天专项浏览器实测通过。
+
+## 1.0.13（2026-12-06）
+
+- 新增 `hydrateMarkdown(root)`：仅给已有 DOM 绑定交互、不重新渲染，配合服务端 `renderMarkdown()` 实现“SSR 预渲染 + 客户端补交互”；公开 API 28 个。
+- 文档澄清 `upkram-ni.js` 不适合 SSR，仅用于 RSS、邮件、搜索快照等纯静态场景。
+
 ## 1.0.12（2026-12-05）
 
 - **新增行内填空 `::fill`**：`::fill[标准答案|别名1|别名2]{提示}::` 渲染为行内输入框；回车或点按钮判定，命中任意别名即算正确，答对变绿、答错变红。花括号提示可省略（`::fill[答案]::`），写了则复用 `term` 的 `data-tip` 提示框。

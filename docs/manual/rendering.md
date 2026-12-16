@@ -201,7 +201,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | `.md-vote` / `.md-vote-opt`                    | 投票         |
 | `.md-fc` / `.md-fcs`                           | 闪卡与卡片堆     |
 | `.md-kanban` / `.md-kanban-col`                | 看板         |
-| `.chat-wrapper` / `.chat-msg` / `.chat-bubble` | 聊天         |
+| `.chat-wrapper` / `.chat-msg` / `.chat-msg-noavatar` / `.chat-msg-noname` / `.chat-bubble` | 聊天         |
 | `.md-swipe` / `.swipe-card`                    | 滑动卡        |
 | `.md-scratch` / `.md-scratch-cover`            | 刮刮卡        |
 | `.md-blur` / `.md-hei`                         | 揭示类        |
@@ -368,10 +368,14 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 **灯箱**
 
 - 点击 `.img-placeholder img` 或 `.img-inline` 打开；被 `<a>` 包住的图片不绑定（尊重原链接）。
-- 打开时锁 `body.overflow`，显示计数器、alt 文本、上一张/下一张、播放按钮。
-- 键盘：`Esc` 关闭，`←` / `→` 切换（播放中禁用）。
-- 滚轮缩放 0.5–5 倍；拖动平移；触摸双指缩放；松开后把缩放钳制在 1–3 倍、位移超过 300px 归位。
-- 播放：每 3 秒切换一张，顶部进度条用 `requestAnimationFrame` 推进；到最后一张停止。
+- 打开时锁 `body.overflow`，显示计数器、alt 文本、上一张/下一张、播放按钮；带 `role="dialog"` / `aria-modal="true"`。
+- 键盘：`Esc` 关闭，`←` / `→` / `PageUp` / `PageDown` 切换（播放中禁用），`Home` / `End` 跳到首/末张，`+` / `-` 缩放、`0` 还原初始，`Q` / `E` 左右旋转 90°，`Space` 播放/暂停（焦点在按钮/输入控件上时不拦截），`F` 切换全屏。`Tab` / `Shift+Tab` 的焦点被限制在灯箱控件内循环。
+- **变换模型**采用 PhotoSwipe 风格：`transform: translate3d(tx,ty,0) scale(sc) rotate(rot)`。`tx` / `ty` 是屏幕像素、不随缩放放大，拖动为 1:1 跟手；缩放锚点固定在手势位置——滚轮、双击、双指张开都以指针/两指中点为不动点，双指同时可平移。缩放范围 1–6 倍，位移按图片可视尺寸钳制，松手回弹；双击在 1× / 2.6× 间切换。
+- **工具栏**（左上）：播放/暂停、放大、缩小、左转、右转、还原初始、全屏（进入全屏时图标由 `fa-expand` 切为 `fa-compress`，退出切回）、下载原图、复制图片地址、新标签页打开、缩略图开关；图标统一用内置的 Font Awesome（`<i class="fas fa-…">`），按钮带 10 语言 `title` / `aria-label`（跟随渲染时的 `lang` 配置）。复制成功时图标短暂变为对勾；`lightboxdownload:false` 时隐藏下载按钮。窄屏：`≤640px` 按钮缩到 `1.7rem`；`≤420px` 工具栏下移到关闭按钮下方居中，按钮与间距继续按视口收缩（按钮 `clamp(1.4rem,6.5vw,1.6rem)`、间距 `.05rem`），不与关闭按钮重叠也不溢出。旋转按 90° 连续过渡步进（左转 −90°、右转 +90°，不按 360° 取模，连点方向始终连贯）；「还原」把缩放、旋转、位移一次性清零。
+- **缩略图导航条**（底部）：多图时显示，支持触摸左右滑动 / 滚轮横向滚动，点击缩略图直接跳转；可横向滚动时左右边缘带与表格一致的渐隐羽化提示。切换主图（箭头、键盘、缩略图、自动播放）时当前张高亮与滚动位置同步更新。工具栏的缩略图开关可一键隐藏/显示该栏（10 语言文案；`lightboxthumbs:false` 时初始隐藏）。窗口 resize 时会重新钳制图片缩放/位移，避免图片贴死边缘。
+- **加载与失败**：切图时显示内置加载指示（`.lightbox-loading`），加载成功隐藏；失败显示文字提示与「重试」按钮；切换时预加载相邻的前后两张。
+- **无障碍**：打开时给页面其余子节点加 `inert`（关闭恢复），焦点落到对话框本身（`Tab` 进入第一个控件），关闭后焦点回到触发图片；`Tab` 焦点陷阱避免焦点跑到背后的页面；计数器 `aria-live="polite"` 播报；按钮有 `title` / `aria-label` 与可见的键盘焦点环。
+- 播放：每 3 秒切换一张（可由 `lightboxdelay` 配置修改，单位毫秒），底部进度条用 `requestAnimationFrame` 推进；到最后一张停止。
 
 ### 视频与音频
 
@@ -443,7 +447,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 已知缺口：
 
 - 折叠状态不持久化，刷新后回到文档声明的初始状态。
-- 灯箱没有焦点陷阱（Tab 可以跑到背后的页面）。
+- 灯箱打开时焦点被限制在遮罩内，但背景页面本身未做 `inert` 处理（屏幕阅读器的虚拟光标仍可能读到背景内容）。
 
 ## 样式与主题
 

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T03:59:46.015Z",
+  "generatedAt": "2026-12-16T07:15:04.847Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 916.7,
+      "installedKB": 975.5,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -736,6 +736,7 @@
       "renderMarkdown",
       "initScrollFade",
       "mountMarkdown",
+      "hydrateMarkdown",
       "markdownToPlainText",
       "countWords",
       "openLightbox",
@@ -766,7 +767,7 @@
     "plainText": "标题\n\n粗体 文本",
     "astAccess": true,
     "tokenAccess": true,
-    "apiCount": 27
+    "apiCount": 28
   },
   "issueRegressions": {
     "ISSUE-1 尖括号危险协议": true,

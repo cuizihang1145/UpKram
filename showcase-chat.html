@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 聊天</title>
+<link rel="stylesheet" href="upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 34px 40px; background: #f5f4fb;
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .sheet { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 14px;
+    padding: 24px 30px 34px; box-shadow: 0 10px 30px rgba(60,45,130,.08); }
+  .markdown-body { max-width: none; }
+  .tip { font-size: 13px; color: #7a7498; margin: 0 0 18px; line-height: 1.7; }
+  .tip code { background: #f1eefb; color: #5b4bb8; padding: 1px 6px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="sheet">
+  <div id="doc" class="markdown-body"></div>
+</div>
+
+<script type="text/plain" id="md">
+# 聊天：头像与名字开关
+
+<p class="tip">用户表与 <code>:::msg</code> 都支持 <code>avatar=no|n|yes|y</code> 和 <code>name=no|n|yes|y</code>。用户表是默认，msg 是单条覆盖。</p>
+
+:::chat 群聊 · 头像 / 名字演示
+:::users
+张三: color=#e74c6f avatar=https://picsum.photos/seed/upkram-avatar-1/120/120
+李四: color=#2563eb avatar=no
+王五: color=#10b981 avatar=n name=no
+赵六: color=#9333ea name=no
+:::
+
+:::msg 张三 left 10:30
+正常显示：带头像、带名字。
+:::
+
+:::msg 李四 left 10:31
+用户表 `avatar=no`：不显示头像，消息内容占满整行，不留空槽。
+:::
+
+:::msg 李四 left 10:32 avatar=yes
+单条 `avatar=yes` 覆盖用户表：头像又出现了（没有头像 URL，所以走名字首字色块）。
+:::
+
+:::msg 张三 left 10:33 avatar=no
+单条 `avatar=no` 覆盖用户表：头像隐藏，名字还在。
+:::
+
+:::msg 赵六 left 10:34
+用户表 `name=no`：不显示名字，头像照常显示。
+:::
+
+:::msg 赵六 left 10:35 name=yes
+单条 `name=yes` 覆盖：名字恢复了。
+:::
+
+:::msg 王五 left 10:36
+用户表 `name=no avatar=n`：无头像、无名字，只剩气泡（时间还在）。
+:::
+
+:::msg 张三 left avatar=no name=no
+无头像、无名字、也没有时间：整条 meta 都不输出，没有多余空行。
+:::
+
+:::msg 张三 right 10:37
+右侧正常消息：头像 + 名字。
+:::
+
+:::msg 李四 right 10:38
+右侧无头像：气泡仍贴右对齐，不会留下空白。
+:::
+
+:::msg 张三 left 10:39
+:::quote 赵六
+引用一个 `name=no` 的用户：引用头里也不显示名字。
+:::
+:::
+
+:::msg 张三 left 10:40 name=no
+:::quote 张三 id=m50
+引用一条单条 `name=no` 的消息：名字同样隐藏。
+:::
+:::
+
+:::msg 张三 left 10:41 id=m50 name=no
+被引用的无名消息。
+:::
+
+:::msg 李四 left 10:42
+:::redpacket amount=88 blessing=恭喜发财 winners=3
+:::
+:::
+
+:::msg 张三 left 10:43
+:::redpacket amount=5 blessing=小心意
+:::
+:::
+:::
+</script>
+
+<script src="upkram-all.js"></script>
+<script>
+KSMarkdown.mountMarkdown(document.getElementById('doc'), document.getElementById('md').textContent, { lang: 'zh-CN' });
+</script>
+</body>
+</html>

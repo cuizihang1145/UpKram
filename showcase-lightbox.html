@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>UpKram · 灯箱</title>
+<link rel="stylesheet" href="upkram-all.css">
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 34px 40px; background: #f5f4fb;
+    font-family: Inter, -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  .sheet { max-width: 860px; margin: 0 auto; background: #fff; border-radius: 14px;
+    padding: 24px 30px; box-shadow: 0 10px 30px rgba(60,45,130,.08); }
+  .markdown-body { max-width: none; }
+</style>
+</head>
+<body>
+<div class="sheet"><div id="doc" class="markdown-body"></div></div>
+
+<script type="text/plain" id="md">
+# 灯箱
+
+点下面任意一张图片打开灯箱。
+
+![山与湖](https://picsum.photos/seed/upkram-1/900/600)
+
+![海岸线](https://picsum.photos/seed/upkram-2/900/600)
+
+![城市夜景](https://picsum.photos/seed/upkram-3/900/600)
+
+![森林小径](https://picsum.photos/seed/upkram-4/900/600)
+
+![雪山](https://picsum.photos/seed/upkram-5/900/600)
+
+![落日](https://picsum.photos/seed/upkram-6/900/600)
+</script>
+
+<script src="upkram-all.js"></script>
+<script>
+KSMarkdown.mountMarkdown(document.getElementById('doc'), document.getElementById('md').textContent, { lang: 'zh-CN' });
+</script>
+</body>
+</html>
