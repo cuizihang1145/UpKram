@@ -415,6 +415,71 @@ const issueRegressions = (() => {
   // ISSUE-4 is a documentation correction: ni code-block ids are stable.
   const cb = '```js\n// [!code ++]\n```';
   check['ISSUE-4 ni 代码块 ID 稳定'] = require(path.join(ROOT, 'upkram-ni.js')).renderMarkdown(cb) === require(path.join(ROOT, 'upkram-ni.js')).renderMarkdown(cb);
+  const UpKramNi = require(path.join(ROOT, 'upkram-ni.js'));
+  check['REG-validate 不再漏报 ref-missing 与 let-override（all/ni 一致）'] = (() => {
+    const samples = ['::ref[fig:99]::', '::ref[tbl:5]::', '::ref[eq:2]::', ':::let\na=1\na=2\n:::'];
+    return samples.every((md) => {
+      const va = UpKram.validate(md), vn = UpKramNi.validate(md);
+      return va.length > 0 && JSON.stringify(va) === JSON.stringify(vn);
+    }) && UpKram.validate('::ref[fig:99]:: ::ref[fig:99]::').length === 1;
+  })();
+  check['REG-locked 包含 gfm 时 :::cfg gfm:false 不触发子键联动'] = [UpKram, UpKramNi].every((lib) => {
+    const md = ':::cfg\ngfm: false\n:::\n\n| a |\n| - |\n| 1 |\n\n~~del~~';
+    const cfg = { locked: ['gfm'], tablewidget: false, taskwidget: false };
+    const html = lib.renderMarkdown(md, cfg);
+    const w = lib.validate(md, { locked: ['gfm'] });
+    const unlockedHtml = lib.renderMarkdown(md, { tablewidget: false, taskwidget: false });
+    return html.indexOf('<table') >= 0 && html.indexOf('<del') >= 0 &&
+      w.length === 1 && w[0].type === 'locked' && w[0].key === 'gfm' &&
+      unlockedHtml.indexOf('<table') < 0;
+  });
+  check['REG-chartbar 普通与堆叠模式均支持千分位逗号（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const norm = lib.parseToAst(':::chartbar\nA: 1,000\nB: $1,234,567.5k\nC: ¥1,200.5万\n:::', {}).children[0];
+    const stk = lib.parseToAst(':::chartbar stack=yes T\nA: x=1,200 y=2,300.5\n:::', {}).children[0];
+    const vals = (norm.items || []).map((it) => it.value);
+    const svals = stk.stacked && stk.items && stk.items[0] ? stk.items[0].segments.map((s) => s.value) : [];
+    return vals.length === 3 && vals[0] === 1000 && vals[1] === 1234567500 && vals[2] === 12005000 &&
+      svals.length === 2 && svals[0] === 1200 && svals[1] === 2300.5;
+  });
+  check['REG-lint trailingSpace 诊断 offset 指向真实行尾空格而非写死 0（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const md = 'line1\r\nline2   \r\nline3\t\n';
+    const norm = md.replace(/\r\n?/g, '\n');
+    const ts = lib.lintMarkdown(md).filter((d) => d.rule === 'trailingSpace');
+    return ts.length === 2 && ts.every((d) => {
+      const sliced = norm.slice(d.position.start.offset, d.position.end.offset);
+      const expected = d.position.start.line === 2 ? '   ' : '\t';
+      return sliced === expected && d.position.end.offset - d.position.start.offset === expected.length;
+    });
+  });
+  check['REG-lint 禁止覆盖内置规则元数据且自定义同名栈按任意顺序卸载正确（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const beforeMeta = JSON.stringify(lib.listLintRules().imageAlt);
+    let threwBuiltin = false;
+    try { lib.registerLintRule('imageAlt', { message: 'clobber' }, () => {}); } catch (e) { threwBuiltin = e instanceof TypeError; }
+    const cleanReg = () => (ast, src, rep) => rep(null, {}, { tag: 1 });
+    const cleanReg2 = () => (ast, src, rep) => rep(null, {}, { tag: 2 });
+    const d1 = lib.registerLintRule('__benchStack', { message: 'v1' }, cleanReg());
+    const d2 = lib.registerLintRule('__benchStack', { message: 'v2' }, cleanReg2());
+    d1(); // non-LIFO: dispose older first, v2 must stay active
+    const during = lib.lintMarkdown('x', {}, { rules: ['__benchStack'] });
+    d2();
+    const afterAll = lib.listLintRules().__benchStack;
+    return threwBuiltin && JSON.stringify(lib.listLintRules().imageAlt) === beforeMeta &&
+      lib.lintMarkdown('![](x.png)')[0].message === '图片缺少 alt 文本' &&
+      during.length === 1 && during[0].tag === 2 && afterAll === undefined;
+  });
+  check['REG-SSR 完整版加载后不污染 Node 全局 window/document/KSMarkdown 且 initScrollFade 安全 no-op'] =
+    typeof globalThis.window === 'undefined' && typeof globalThis.document === 'undefined' &&
+    !('KSMarkdown' in globalThis) && typeof UpKram.initScrollFade === 'function' &&
+    UpKram.initScrollFade() === undefined && UpKram.initScrollFade(null) === undefined;
+  check['REG-罗马数字有序列表不被段落快速通道截胡（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const h1 = lib.renderMarkdown('i. a\nii) b'), h2 = lib.renderMarkdown('III. x\nIV. y');
+    return h1.includes('<ol type="i">') && h1.includes('<li>a</li>') && !h1.includes('start=') &&
+      (h1.match(/<li>/g) || []).length === 2 && h2.includes('<ol type="I">');
+  });
+  check['REG-hl 倒序区间 hl=5-3 在 all 与 ni 下都交换并高亮 3 行'] = [UpKram, UpKramNi].every((lib) => {
+    const h = lib.renderMarkdown('```js hl=5-3\na\nb\nc\nd\ne\n```', {});
+    return (h.match(/data-hl="1"/g) || []).length === 3;
+  });
   return check;
 })();
 

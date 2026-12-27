@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T07:15:04.847Z",
+  "generatedAt": "2026-12-27T07:11:03.753Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 975.5,
+      "installedKB": 977.6,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -800,7 +800,15 @@
     "版本号一致且与 package.json 同步": true,
     "package.json 声明 bin 与 engines": true,
     "CLI 读文件/stdin 并输出 HTML": true,
-    "ISSUE-4 ni 代码块 ID 稳定": true
+    "ISSUE-4 ni 代码块 ID 稳定": true,
+    "REG-validate 不再漏报 ref-missing 与 let-override（all/ni 一致）": true,
+    "REG-locked 包含 gfm 时 :::cfg gfm:false 不触发子键联动": true,
+    "REG-chartbar 普通与堆叠模式均支持千分位逗号（all/ni 一致）": true,
+    "REG-lint trailingSpace 诊断 offset 指向真实行尾空格而非写死 0（all/ni 一致）": true,
+    "REG-lint 禁止覆盖内置规则元数据且自定义同名栈按任意顺序卸载正确（all/ni 一致）": true,
+    "REG-SSR 完整版加载后不污染 Node 全局 window/document/KSMarkdown 且 initScrollFade 安全 no-op": true,
+    "REG-罗马数字有序列表不被段落快速通道截胡（all/ni 一致）": true,
+    "REG-hl 倒序区间 hl=5-3 在 all 与 ni 下都交换并高亮 3 行": true
   },
   "errors": {
     "UpKram": [],

@@ -21,8 +21,8 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 标题 id 由行内文本生成，规则依次是：
 
 1. 转小写、去首尾空白。
-1. 把空白与一批标点（`，。、！？；：""''《》【】·—…` 与 ASCII 标点）替换成 `-`。
-1. 丢弃剩下的"非 Unicode 字母、非数字、非组合符号、非 `_`、非 `-`"字符（`/[^\p{L}\p{N}\p{M}_-]/gu`）。表情符号、数学符号、装饰字符都会在这一步消失，但字母的附标（越南语、梵文等）作为 `\p{M}` 保留。
+1. 把空白与**固定正则里的那组标点**替换成 `-`：`/[\s，。、！？；：""''《》【】·—…,.!?;:'"()\[\]{}<>|\\\/]+/g`——即空白、中文标点 `，。、！？；：""''《》【】·—…` 以及 ASCII 的 `,` `.` `!` `?` `;` `:` `'` `"` `(` `)` `[` `]` `{` `}` `<` `>` `|` `\` `/`（连续一串只替换成一个 `-`）。注意它**不是任意 ASCII 标点都替换**：`-` 和 `_` 不在替换类里（`-` 保留、`_` 保留到第 3 步仍合法）。
+1. 丢弃剩下的"非 Unicode 字母、非数字、非组合符号、非 `_`、非 `-`"字符（`/[^\p{L}\p{N}\p{M}_-]/gu`）。表情符号、数学符号、以及没列进第 2 步的标点（如 `#`、`@`、`%`、`+`、`=`、`&`、`$`、`~`、反引号）都会在这一步**直接消失**（前后文字直接拼起来，不会补 `-`），但字母的附标（越南语、梵文等）作为 `\p{M}` 保留。
 1. 合并连续的 `-`，去掉首尾 `-`。
 1. 结果为空时用 `section`。
 1. 与已有 id 重名时追加 `-2`、`-3`，**显式 `{#id}` 也参与去重**。
@@ -42,14 +42,14 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 <h2 id="สวัสดี">สวัสดี</h2>
 ```
 
-纯符号标题（`## ---`、`## . . .`）在第 5 步落到 `section`；带显式 `{#id}` 时以显式值为准，只做去重。
+纯符号标题（`## ---`、`## . . .`）在第 5 步落到 `section`；带显式 `{#id}` 时：`id` 取 `i.id`（**不 slugify、保留大小写和空格/符号原样**），与已有 id 重名同样加 `-2`、`-3`；**但如果显式值里一个字母/数字/组合符号/下划线（`[\p{L}\p{N}\p{M}_]`）都没有**（例如 `{#---}` 或 `{#@}` 只有连字符/符号；而 `{#123}` 含数字 `\p{N}` 是合法保留的，实测输出 `id="123"`），会**弃用该显式值**，回退成 `h{depth}-{序号}`（序号取当前目录收集数组 `headings` 长度 + 1，实测第二个标题 `{#---}` 得到 `id="h2-2"`），同样只做重名去重。另外显式 `#id` token 按非空白字符匹配，写 `{#My ID}` 只会取到 `id="My"`，后面空格隔开的 `ID` 不会被并进 `id`。另外所有上述生成规则只在 `headingid` 开启时写进 `<hN id="…">`，`headingid:false` 下节点内部仍算好 `id`（供目录链接使用）但不输出属性。
 
 ### 增强包装
 
 | 原始结构                   | 输出                                                                                                                                  |
 | ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
 | 围栏代码块（`upkram-all.js`） | `<div class="code-block-wrapper">` + 语言标签、行列统计、换行/复制/折叠按钮 + `.code-block-body`                                                      |
-| 围栏代码块（`upkram-ni.js`）  | 默认是 `<pre data-meta="…"><code class="language-js">`；**只有带 `[!code …]` 行标记时才**升级成 wrapper（无按钮组，只有复制按钮）                               |
+| 围栏代码块（`upkram-ni.js`）  | 默认是裸 `<pre><code class="language-js">`（无语言时 `language-text`、`<code>` 末尾不带换行；有 `title=…` 等非高亮 meta 时带 `data-meta` 属性）；带 `[!code …]` 行标记、`hl=` 或 `{1,3}` 高亮时升级成简化 wrapper（无统计列），`diff` 语言默认升级成带行号/行数统计（1 项）/复制的 wrapper；`codewidget:false` 优先压回裸 `<pre>` |
 | 普通图片（完整版）              | `<span class="img-placeholder has-alt">` + 加载指示 + `<img loading="lazy">` + alt 文本                                                   |
 | 表格（完整版）                | `<div class="table-wrapper">` 包裹 `<table>`，可带导出按钮                                                                                   |
 | 提示容器                   | `<div class="md-callout md-callout-tip" data-callout="tip">`                                                                        |
@@ -95,13 +95,17 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 </div>
 ```
 
-代码块（`upkram-ni.js`，无 `[!code …]` 标记、也没有 `hl=` 时的默认形态）：
+代码块（`upkram-ni.js`，无 `[!code …]` 标记、没有 `hl=` 或 `{…}` 高亮、且非 `mermaid`/`diff` 时的默认形态——`<pre>` 上**没有 `data-meta`**，因为 `meta` 为空字符串）：
 
 ```html
-<pre data-meta="title=app.js"><code class="language-js">…</code></pre>
+<pre><code class="language-js">…</code></pre>
 ```
 
-同一份输入在无交互版里带 `[!code highlight]` 标记或写了 `hl=` 时，会变成上面那种 wrapper 的简化版：保留 `.lang-label` 与复制按钮，没有统计与换行/折叠按钮，`hl=` 的行照样带 `data-hl="1"`。
+（ni 默认裸 `<code>` 内的代码文本末尾不带换行，`</pre>` 后跟一个 `\n`；未标语言时 class 写 `language-text`。完整版 `codewidget:false` 的 `<code>` 则保留代码末尾 `\n` 且无语言时不写 `class`。）
+
+只有写了 `title=app.js` 之类不触发高亮升级的 meta 时，`<pre>` 才带上属性：`<pre data-meta="title=app.js"><code class="language-js">…</code></pre>`。
+
+同一份输入在无交互版里带 `[!code highlight]` 标记、`hl=` 或 `{1,3}` 高亮时，会升级成 wrapper 的简化版：保留 `.lang-label` 与复制按钮，没有统计与换行/折叠按钮，高亮行照样带 `data-hl="1"`。而 **`lang` 为 `diff` 的代码块在 ni 下默认就输出带 wrapper 分支**（实测含行号和 `.copy-btn` 复制按钮，`.code-stats` 统计区**只有“行数”一项**，不像完整版有行/列/字符三项），不是裸 `<pre>`；但显式传 `codewidget:false` 时两版都优先走裸 `<pre><code>`。
 
 > 以下包装层只在**默认配置**下存在。使用 `preset`（`commonmark` / `gfm` / `gfm-core`）时，`codewidget`、`imgwidget`、`tablewidget`、`taskwidget`、`headingid`、`linkattrs` 全部关闭，完整版也会输出标准 HTML：代码块是 `<pre><code>`、图片是裸 `<img>`、表格是裸 `<table>`、标题无 `id`。
 
@@ -110,7 +114,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 ```html
 <div class="table-wrapper">
   <table data-sortable="1">
-    <caption>月度统计</caption>   <!-- 源文档写作 "月度统计 {sort}"，{sort} 会被去掉 -->
+    <caption>月度统计</caption>   <!-- 源文档写作 "Table: 月度统计 {sort}"；Table: 前缀不区分大小写，末尾的 {sort} 会被剥掉 -->
     <thead><tr><th style="text-align:left;">A</th></tr></thead>
     <tbody><tr><td style="text-align:left;">1</td></tr></tbody>
   </table>
@@ -143,7 +147,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 
 | 属性                                         | 出现位置                             | 含义                      |
 | ------------------------------------------ | -------------------------------- | ----------------------- |
-| `data-lang`                                | 代码块、语言标签、日期、带 `langattr` 的顶层元素   | 语言标识                    |
+| `data-lang`                                | 代码块 wrapper、日期节点（`::date`），以及开启 `langattr` 后各 `St` 渲染节点的首标签（含嵌套元素） | 当前 `langKey` 语言标记                    |
 | `data-meta`                                | 代码块 wrapper / `<pre>`            | 原始围栏 meta 字符串           |
 | `data-nohl` †                              | 代码块 wrapper                      | `"1"` 表示跳过高亮            |
 | `data-hl` / `data-focus`                   | `.code-line`                     | 高亮行 / 聚焦行               |
@@ -170,8 +174,8 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | `data-unclosed-label` †                    | 未闭合容器                            | 本地化的「未闭合」徽标文字           |
 | `data-tab` / `data-panel`                  | 标签页                              | 按钮与面板的对应关系              |
 | `data-audio-subs` †                        | 音频卡                              | 字幕文件地址                  |
-| `data-flip`                                | 闪卡                               | 是否允许翻转                  |
-| `data-multi` / `data-sel` / `data-correct` | 选择题                              | 多选、已选、正确项               |
+| `data-flip`                                | 闪卡                               | **翻转轴**：`"x"`（水平，默认）或 `"y"`（`flip=y` 垂直），不是"是否允许翻转" |
+| `data-multi` / `data-sel` / `data-correct` | 选择题（前两个在 `.md-mcq` 根节点；**`data-correct` 在每个 `.md-mcq-opt` 选项上**，正确项为 `"1"`） | 多选、已选、正确项               |
 | `data-cur`                                 | 卡片堆                              | 当前索引                    |
 | `data-video-loading` †                     | 视频占位                             | 加载遮罩状态                  |
 | `data-processed` ※                         | Mermaid                          | 已渲染标记（由 mermaid 写入）     |
@@ -212,7 +216,7 @@ UpKram 的输出分三层：语义结构、增强包装、私有组件。
 | `.heading-anchor` / `.md-h-*`                  | 标题         |
 | `.lightbox-overlay` / `.svg-zoom-overlay`      | 灯箱与 SVG 缩放 |
 
-未闭合容器会输出 `data-unclosed="true"` 与 `data-unclosed-label`，并在 `validate()` 中产生 `unclosed` 警告。使用 `~` 修饰符可以静默。
+未闭合容器在完整版输出 `data-unclosed="true"` 与 `data-unclosed-label`（i18n `warn.unclosedBadge` 文案）；**无交互版只输出 `data-unclosed="true"`、没有 `data-unclosed-label`**（实测）。两版都会在 `validate()` 中产生 `unclosed` 警告（完整版还会在 `renderMarkdown()` 里 `console.warn` 一次计数），使用 `~` 修饰符可以全部静默。
 
 ## 浏览器交互
 
@@ -235,8 +239,8 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 - **它会清空容器**。服务端已经生成 HTML 时，不要再调用它。
 - **重复调用是安全的**：每次都会重新渲染，旧节点连同监听器一起被丢弃；重复绑定用 `dataset` 标记挡住。注意它**不是增量更新**——容器里原有的子元素（包括你插入的内容）会被整体清空重建，增量场景请自己 merge 后再调用。
-- **部分交互是文档级委托**，在脚本加载时就安装好了：代码复制/折叠/换行、`::copy`、`::alt`、`::goto`、`:::hei`、`:::blur`、选择题、脚注跳转。也就是说，只做 `innerHTML = renderMarkdown(...)` 也能用这些；但标题锚点/折叠、目录、标签页、灯箱、表格导出必须走 `mountMarkdown()` 或对应的 `init*`。
-- `mountMarkdown()` 会读取**最后一次渲染**写入的全局配置（如 `anchor`）。同一页面用不同配置渲染多份文档时，后渲染的配置会影响先挂载的锚点初始化。
+- **部分交互是文档级委托**，在脚本加载时就安装好了：代码复制/折叠/换行、`::copy`、`::alt`、`::goto`、`.hei`/`.md-blur`（行内/块级揭示）、选择题（`.mcq-*` 相关点击）、`.md-ref` / `.md-goto` 平滑滚动等。也就是说，只做 `innerHTML = renderMarkdown(...)` 也能用这些；但标题锚点/折叠、目录收起、标签页、灯箱、表格导出等必须走 `mountMarkdown()`、`hydrateMarkdown()` 或对应的 `init*`。
+- **`mountMarkdown()` / `hydrateMarkdown()` 与全局 `window.__upkramCfg` 的关系（原手册这一提醒是对的，附浏览器实测）**：`renderMarkdown`（内部 `Et`）每次执行完会把本次生效的 `config`、`i18n`、`meta` 写到**全局对象**的 `__upkramCfg`、`__upkramI18n`、`__upkramMeta` 上（`upkram-all.js` 是开启严格模式的 UMD 包 `!function(e){…}`，`e` 就是全局对象而非 `Et` 的字符串参数）。客户端锚点初始化检查的是 `window.__upkramCfg.anchor === false`，灯箱文案与播放间隔（`LBL()`、`Bt()`）也读这个全局 `window.__upkramCfg`。后果分两种场景（均已用无头 Edge 实测验证）：① `mountMarkdown(el, md, {anchor:false})` 内部先执行 `Et` 写入配置再跑绑定，因此**能正确关闭锚点按钮**（实测容器按钮数为 0）；② `hydrateMarkdown(el)` 跳过重渲染，直接对现成 HTML 绑定，它读的是**最近一次 `renderMarkdown`/`mountMarkdown` 留在全局的配置**——若你先对另一份文档渲染了 `{anchor:false}`，再对这份调 `hydrateMarkdown`，这份也会没有锚点按钮（实测按钮数为 0）；反之若整页只做纯服务端 HTML 注入、浏览器从未跑过 `Et`，`window.__upkramCfg` 为 `undefined` 则默认正常注入锚点。所以**同一页面用不同配置渲染多份文档时，后渲染的全局配置确实会影响后绑定/先绑定未注入节点的行为**，混用时请注意。
 
 ### 标题折叠
 
@@ -256,7 +260,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 对容器内**每一个** H1–H6（不只是带 `{fold}` 的）：
 
-1. 生成一个随机 key：`data-fold-key="upkram-fold-xxxxxxxx"`，并加 class `md-h-has-fold`。
+1. 生成一个随机 key：`data-fold-key="upkram-fold-" + Math.random().toString(36).slice(2,10)`，并加 class `md-h-has-fold`。**所有标题都会加**——哪怕它是父节点末尾最后一个标题、后面没有任何可折叠兄弟节点（折叠范围为空区间 `[p, p]`），也照样拿到 `md-h-has-fold` 与随机 key。
 1. 以**同一个父节点**为组，把标题按 DOM 顺序排列。
 1. 计算折叠范围：从标题的下一个兄弟节点开始，直到遇到第一个层级**小于或等于**它的标题为止（不含该标题）。范围只在同一父节点内，因此容器里的标题折叠不会影响容器外。
 1. 读取 `data-fold`：`"1"` 立即折叠，`"0"` 或缺失保持展开。
@@ -308,24 +312,24 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 ### 标题锚点
 
-`initHeadings()` 给每个标题追加：
+挂载流程里的标题锚点初始化步骤（内部 IIFE，**不是导出 API**——`KSMarkdown` 上并没有导出名为 `initHeadings` 的函数）会给容器内每个 `h1–h6` 加 `.has-anchor` class，并追加：
 
 ```html
 <span class="heading-anchor" role="button" tabindex="0" aria-label="复制链接">
   <span class="anchor-label"><span>H</span><span>2</span></span>
-  <span class="anchor-check"><img src="data:image/svg+xml;base64,…" alt=""></span>
+  <span class="anchor-check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>
 </span>
 ```
 
-交互：
+注意对勾是**内联 `<svg>`**，不是原文档写的 base64 `<img>`。交互（源码逐行核对）：
 
-1. 点击标题文字 → 锚点展开（宽度 3px → 12px，显示 `H2` 字样）。
-1. 再点锚点 → 复制 `location.origin + location.pathname + '#' + id`，`history.pushState` 更新地址，平滑滚动到标题，图标变绿色对勾 1.2 秒。
-1. 键盘 `Enter` / `Space` 直接复制（不要求先展开）。
-1. 点击页面其他位置 → 所有展开的锚点收起。
-1. 标题 `text-align` 为 `center/right/end` 时，标题自动变 `inline-block`，避免锚点跑到行首。
+1. 点击标题文字区域（不在 `.heading-anchor` 也不在 `<a>` 内、且点击坐标落在文字行矩形内）→ 调 `i()` **展开锚点**（显示 `H2` 字样；`i()` 会先收起同容器内其它已展开的锚点）。
+1. 点击 `.heading-anchor` 按钮本身：若**尚未展开** → 执行 `i()` **只展开**；若**已经展开**（且不是双击 `detail===2`）→ 执行 `o()` 复制 `location.origin + location.pathname + '#' + id`，`history.pushState` 更新地址，平滑滚动到标题，切换对勾状态约 1.2 秒。
+1. 键盘在锚点上按 `Enter` / `Space`：调用的是同一个 `o()`——**未展开时同样只是展开，已展开后才复制**（原文档"直接复制不要求先展开"不对；要直接键盘复制需要先展开一次再按一次）。
+1. 点击页面其他位置（非锚点也非 `h1–h6`）→ 所有展开的锚点收起。
+1. 标题 `text-align` 为 `center` / `right` / `end` 时，标题自动设 `display:inline-block;max-width:100%;vertical-align:top`，避免锚点跑到行首。
 
-锚点颜色由标题的 `data-hd` 标记决定（见[标记字符](./syntax-basic.md)）。`anchor:false` 时整个初始化直接返回，连锚点都不会插入。
+锚点颜色由标题的 `data-hd` 标记决定（见[标记字符](./syntax-basic.md)）。`anchor:false` 的生效机制是：锚点初始化开头检查 `window.__upkramCfg && window.__upkramCfg.anchor === false` 时直接返回（`window.__upkramCfg` 由最近一次 `renderMarkdown` 写入）。所以 `mountMarkdown(el, md, {anchor:false})` 会正常阻止按钮插入；若用 `renderMarkdown` 预渲染 HTML 再调 `hydrateMarkdown(el)`，请确保浏览器端最近一次 `renderMarkdown` 的配置（或直接手动设置的 `window.__upkramCfg`）也是 `{anchor:false}`，避免被同页其它渲染留下的全局值串扰。
 
 ### 目录
 
@@ -353,7 +357,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 `hljs:false` 时 wrapper 带 `data-nohl="1"`，高亮直接跳过，但复制/折叠/换行仍然可用。
 
-无交互版没有这套组件：它输出 `<pre data-meta><code class="language-x">`，只有出现 `[!code …]` 行标记时才升级成带语言标签和复制按钮的 wrapper。所以"代码块一定是 `.code-block-wrapper`"这个说法只对完整版成立。
+无交互版没有这套默认组件：它默认输出 `<pre><code class="language-x">`（无语言为 `language-text`；有不触发升级的 meta 时加 `data-meta`），只有出现 `[!code …]` 行标记、`hl=` 或 `{1,3}` 高亮时才升级成带语言标签和复制按钮的简化 wrapper（`diff` 语言另有带行号/行数统计的 wrapper 分支，`codewidget:false` 则统一优先输出裸 `<pre>`）。所以"代码块一定是 `.code-block-wrapper`"这个说法只对完整版默认配置成立。
 
 如果 `hljs` 没有加载 diff 语法，`initDiffFallback()` 会按行首字符补 `.md-diff-add` / `.md-diff-del` / `.md-diff-hunk`，保证 `++` / `--` 标记仍然有颜色。
 
@@ -361,13 +365,14 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 **加载态**
 
-- `zoom:true` 时图片包在 `.img-placeholder` 里，带 `.img-loading` 指示器。这个包装只由完整版的渲染器生成——无交互版永远是裸 `<img>`，所以没有加载指示器，也没有灯箱入口。
+- `zoom:true` **且 `imgwidget:true`** 且**没有显式尺寸（`=WxH`）**时，图片包在 `.img-placeholder` 里，带 `.img-loading` 指示器。这个包装只由完整版的渲染器生成——无交互版永远**没有 `.img-placeholder` 包装**（带尺寸时也只是 `<img class="img-inline">` 本身），所以没有加载指示器壳，也没有灯箱交互。
+- 有尺寸（`=WxH`）时输出 `<img class="img-inline" … style="…">`（实测即便传 `zoom:false` 也**仍然输出带尺寸的 `.img-inline`**，不会被去 class）；`zoom:false` 只影响**无尺寸**图片变成不带 class 的 `<img loading="lazy">`；`imgwidget:false` 最狠——连尺寸 style 和 `flip` 也一起丢掉，输出纯裸 `<img>`。
 - `load` 或 `error` 都会给 wrapper 加 `.loaded` 并隐藏指示器（裂图不会一直转圈）。
 - 图片加载成功后会尝试用 canvas 导出 `data:image/png` 存到 `data-data-url`，供灯箱使用；跨域图片会抛异常，静默跳过。
 
 **灯箱**
 
-- 点击 `.img-placeholder img` 或 `.img-inline` 打开；被 `<a>` 包住的图片不绑定（尊重原链接）。
+- 点击 `.img-placeholder img` 或 `.img-inline` 打开（灯箱初始化选择器正是 `.img-placeholder img, .img-inline`，源码已核实）；被 `<a>` 包住的图片不绑定（`if(!e.closest("a"))`）。**反直觉点**：带尺寸的图片是 `.img-inline`，因此即使传了 `zoom:false`，只要有尺寸，它照样会被绑上灯箱！真正不绑灯箱的是无 class 裸 `<img>`（无尺寸 + `zoom:false`，或任意尺寸 + `imgwidget:false`）以及被 `<a>` 包裹的图片。
 - 打开时锁 `body.overflow`，显示计数器、alt 文本、上一张/下一张、播放按钮；带 `role="dialog"` / `aria-modal="true"`。
 - 键盘：`Esc` 关闭，`←` / `→` / `PageUp` / `PageDown` 切换（播放中禁用），`Home` / `End` 跳到首/末张，`+` / `-` 缩放、`0` 还原初始，`Q` / `E` 左右旋转 90°，`Space` 播放/暂停（焦点在按钮/输入控件上时不拦截），`F` 切换全屏。`Tab` / `Shift+Tab` 的焦点被限制在灯箱控件内循环。
 - **变换模型**采用 PhotoSwipe 风格：`transform: translate3d(tx,ty,0) scale(sc) rotate(rot)`。`tx` / `ty` 是屏幕像素、不随缩放放大，拖动为 1:1 跟手；缩放锚点固定在手势位置——滚轮、双击、双指张开都以指针/两指中点为不动点，双指同时可平移。缩放范围 1–6 倍，位移按图片可视尺寸钳制，松手回弹；双击在 1× / 2.6× 间切换。
@@ -388,13 +393,14 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 
 **数学**
 
-- 渲染时如果全局有 `katex`，直接 `renderToString`；没有则输出 `<span class="math-inline" data-tex="…">` 占位。
+- 渲染时如果全局有 `katex`，直接 `renderToString`（行内 `displayMode:false`、块级 `displayMode:true`，`throwOnError:false`）；没有则行内输出 `<span class="math-inline" data-tex="…">$…$</span>`、块级输出 `<div class="math-block" data-tex="…">$$…$$</div>` 占位。块公式原文若含换行且不含反斜杠 `\`，传给 KaTeX 前会把 `
+` 自动改写成 `\` 加换行（LaTeX 换行命令），但 `data-tex` 里保留原始文本供客户端补渲染。
 - `initMath()` 只处理带 `data-tex` 且未 `data-rendered` 的节点，所以后加载 KaTeX 也能补渲染。
 - `math:false` 不解析公式；`katex:false` 解析但输出 `.math-raw` 原文。
 
 **Mermaid**
 
-- 渲染输出 `<div class="mermaid" data-src="…" data-md="…">源码</div>`。
+- 完整版渲染输出 `<div class="mermaid" data-src="…" data-md="…">源码</div>`（`data-md` 含围栏标记原文）；**ni 的占位 `<div>` 只写 `data-src` 和源码文本，不写 `data-md`**（`mermaid:false` 时两版都退回 `<pre><code class="language-mermaid">`）。
 - 客户端在进入视口前 200px 时调用 `mermaid.run({nodes})`；如果节点宽度为 0（隐藏容器），每 300ms 重试，最多 100 次。
 - 渲染完成 250ms 后加工具条：复制源码、放大。点击图表本身也会打开缩放层。
 - 缩放层支持滚轮、双指、拖拽、`+/-/fit` 按钮、`Esc` 关闭、点背景关闭。
@@ -403,7 +409,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 ### 表格
 
 - **导出**：每个 `.table-wrapper` 生成右上角 CSV 按钮；内容加 UTF-8 BOM，含逗号/引号/换行的单元格用双引号包裹并转义；文件名来自 i18n `table.filename`。`tableexport:false` 或 `data-no-export` 时跳过。  
-- **排序**：只有 caption 带 `{sort}` 的表格才有 `data-sortable="1"`。第一次点击升序，第二次降序；整列都能解析为数字时按数值，否则 `localeCompare`。表头可聚焦（`tabindex="0"`），`Enter` / `Space` 等价于点击；排序后同步 `aria-sort="ascending|descending"`，并清除其他列的 `aria-sort`。
+- **排序**：caption 匹配 `/\{sort\}/i`（**不区分大小写、出现位置不限**）的表格才有 `data-sortable="1"`（注意 `{sort}` 不在末尾时会留在 `<caption>` 文本里，详见 `syntax-basic.md`）。第一次点击升序，第二次降序；整列都能解析为数字时按数值，否则 `localeCompare`。表头可聚焦（`tabindex="0"`），`Enter` / `Space` 等价于点击；排序后同步 `aria-sort="ascending|descending"`，并清除其他列的 `aria-sort`。
 - **横向滚动**：容器溢出时根据 `scrollLeft` 加 `.scroll-left` / `.scroll-right`，配合 CSS 做两端渐隐。
 
 ### 折叠块、标签页与树
@@ -430,10 +436,10 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 | `::hei`              | 点击显示；点其他位置或另一个 `hei` 时收回                 |
 | `:::blur`            | 点击揭示；点别处收回；同一时间只显示一个                     |
 | `:::scr`             | canvas 刮开；按网格统计，整体清除比例与单元格清除比例同时达标后才整体揭示 |
-| `::cursor`           | 进入视口后逐字打印，80ms/字；点击重播                    |
-| `::shake`            | 进入视口后按参数抖动；`times=0` 时无限循环               |
-| `:::chat` 的 `poke`   | 点击或进入视口时触发抖动                             |
-| `::ref` / `::date`   | 引用跳转；日期每秒刷新相对时间                          |
+| `::cursor`（渲染为 `.md-typewriter`） | 进入视口（`IntersectionObserver` 阈值 `0.3`）后逐字打印，每字 `setTimeout` **80ms**，带 `.md-typewriter-caret` 光标节点；点击重播（已核对源码） |
+| `::shake`            | 进入视口后按参数抖动；参数解析出 `times=0` 时无限循环（源码 `0 === t.times`） |
+| `:::chat` 的 `poke`   | 点击或进入视口时触发抖动（对应 `chat-sys-effect-shake`） |
+| `::ref` / `::date`   | `fig:/tbl:/eq:` 引用是原生 `<a href="#fig-N">` 锚点跳转；普通 `::ref[目标]` 是 `.md-ref` 点击委托平滑滚动并 `history.replaceState` 更新 hash；`date` **只有不带 `data-fixed` 的相对时间/before-after 模式**才每秒刷新，固定文本模式不每秒重刷 |
 | `:::ghr`             | 进入视口 200px 时请求 GitHub API，带两级缓存          |
 
 ### 键盘与无障碍
@@ -447,7 +453,8 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 已知缺口：
 
 - 折叠状态不持久化，刷新后回到文档声明的初始状态。
-- 灯箱打开时焦点被限制在遮罩内，但背景页面本身未做 `inert` 处理（屏幕阅读器的虚拟光标仍可能读到背景内容）。
+
+（原文档第二条"灯箱背景未做 `inert`、Tab 会跑出去"已过时删除——当前源码灯箱打开时会对 `document.body` 的其余子节点加 `inert` 并在关闭时移除，且有完整的 `Tab`/`Shift+Tab` 焦点循环陷阱，上文「无障碍」条目描述的是准确的当前实现。）
 
 ## 样式与主题
 
@@ -496,7 +503,7 @@ CSS 不读取 `prefers-color-scheme`，只认 class：
 
 - 正文：`Inter`，回退到系统 sans-serif。
 - 代码：`JetBrains Mono`，回退到 `SF Mono / Consolas / monospace`。
-- 图标：Font Awesome 6。组件里大量使用 `<i class="fas fa-…">`，不加载图标字体时这些 `<i>` 是空的，布局仍然正常。
+- 图标：Font Awesome 6。组件里大量使用 `<i class="fas fa-…">`，也混有 **`fa-regular`（如 `::date` 的 `fa-clock`、`term` 的 `fa-circle-question`、Critic 批注的 `fa-comment-dots`）和 `fab` 品牌图标（语言标签如 `fab fa-js`）**；所以只加载 solid 字重子集时这些 `regular` 图标会缺，最稳妥是加载完整 FA6 或配套的图标 CSS 三件套。不加载图标字体时这些 `<i>` 是空的，布局仍然正常（少数图标如锚点按钮对勾、任务/填空按钮使用内联 SVG 不受影响）。
 - 代码块固定深色背景（`#0D1117`），在浅色主题下也是深色，这是刻意设计。
 
 ### 自定义
@@ -512,9 +519,11 @@ CSS 不读取 `prefers-color-scheme`，只认 class：
 
 ## 国际化
 
-内置界面语言：
+内置界面语言共 **10 种**：
 
 `zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`
+
+`lang` 解析器 `ue()` 只在这 10 个键上做**不区分大小写的精确匹配**（**不做 `en-US` → `en` 这类前缀匹配**）：`lang: 'JA'`、`lang: 'PT-br'` 都有效，但 `lang: 'en-US'`、`lang: 'fr-CA'`、`lang: 'zh'`（`le` 键名是 `zh-CN`/`zh-TW`）都不在表里，会静默回退到 `zh-CN`（所以 `lang: 'zh'` 看着像生效，其实只是碰巧回落到了简中，`ctx.langKey` 是 `'zh-CN'`）。
 
 ```js
 renderMarkdown(md, { lang: 'ja' });
@@ -534,18 +543,22 @@ renderMarkdown(md, { i18n: { 'code.copy': 'COPY' } });
 语言选择优先级（实测）：
 
 1. `lang` 参数，大小写不敏感；未知值静默回退。
-1. `i18n` 传字符串时也当语言用（`i18n: 'en'` 等价于 `lang: 'en'`）。
+2. `i18n` 传字符串时也参与选语言（当 `lang` 没解析出有效内置语言时取 `ue(i18n字符串)`）。**注意它只切词条字典、不改 `ctx.langKey`**：`ctx.langKey` 只由 `ue(lang) || 'zh-CN'` 计算——所以只传 `{ i18n: 'en' }` 时，目录会显示英文 `Contents`、单选题显示英文 `Single`，但 `ctx.langKey` 仍是 `'zh-CN'`，开 `langattr: true` 时元素上的 `data-lang` 也仍是 `'zh-CN'`（已实测）。同理 `{ lang: 'xx', i18n: 'en' }`（`lang` 无效但 `i18n` 字符串有效）也是英文字典配 `langKey: 'zh-CN'`。需要 `data-lang` 与界面语言一致时请直接传 `lang`。
 1. `i18n` 传对象时按 key 覆盖，覆盖发生在选完语言之后。
 1. `:::cfg` 里的 `lang`（只影响它之后的块）。
 1. 以上都没有时回退 `zh-CN`。
 
 ```js
 renderMarkdown(md, { lang: 'JA' });              // => 目次
-renderMarkdown(md, { i18n: 'en' });              // => Contents
+renderMarkdown(md, { i18n: 'en' });              // => 界面词条变英文 Contents，但 ctx.langKey 仍为 'zh-CN'
 renderMarkdown(md, { i18n: { 'toc.title': 'CONTENTS' } });
 renderMarkdown(md, { lang: 'xx' });              // 未知语言 => 目录
 ```
 
 输出里的 `data-lang` 只是给 CSS/客户端用的标记，**不参与**语言选择——不要指望给它设个值就切换语言。
 
-文档里出现多个 `:::cfg lang=…` 时，`langattr` 会自动开启，给顶层元素补 `lang` 属性，方便浏览器断词与屏幕阅读器切换语音。
+`langattr` 与多语言 `:::cfg` 的真实关系（原文档这里语法、属性名、作用范围三处都写错了，以此为准）：
+
+- `:::cfg` 里切语言的写法是 **`lang: en`（冒号，支持全角 `：`），不是 `lang=en`**；写在 `lang=en` 会被 `ie()` 因找不到冒号而忽略。
+- **自动开启条件**：宿主调用时**没有显式传 `langattr`**（`r.langattr === undefined`）且 Markdown 原文里存在**带闭合 `:::` 的** `:::cfg` 块，块内某行匹配 `^[ \t]*lang[ \t]*[:：][ \t]*(\S+)`（不区分大小写），其值经 `ue()` 解析为合法内置语言码，且**与文档初始 `langKey` 不同**（如果 `:::cfg` 里写的语言和初始语言一样，不会触发自动开启）。
+- 开启后注入的属性名是 **`data-lang`**（不是 `lang`），值取渲染每个节点时**当前的 `ctx.langKey`**（随 `:::cfg` 切语言之后的节点会变成新 `langKey`，之前的是旧值）；注入位置是 `St` 处理过的**每一个输出首标签尚未含 `data-lang=` 的节点**（不只顶层元素，嵌套的 `<p>`、`<strong>` 等也会有，详见 `api.md`）。自动开启只在渲染前判定一次，块体解析中途的 `lang` 切换是否触发自动开启取决于它之前是否已闭合——最稳妥的多语言标注方式仍是显式传 `{ langattr: true }`。

@@ -91,6 +91,7 @@ title: 哪个解析器双规范字节 100%？
 - **确定性 ID**：不传 `seed` 时按文档内容做 FNV-1a 哈希，同一输入永远得到同一份 HTML，SSR 与客户端不会错位。
 - **文章级配置**：`:::cfg` 可以在文档内部改配置，`locked` 可以禁止文章改宿主关心的键。
 - **图片灯箱**：`upkram-all.js` 自动为图片绑定灯箱，支持以手势位置为锚点的缩放与平移、±90° 旋转、缩略图导航栏、全屏、下载/复制地址/新标签页打开、加载与失败重试、焦点陷阱与背景 `inert`、10 语言工具栏；`lightboxdelay` / `lightboxthumbs` / `lightboxdownload` 可配置。
+- **柱状图千分位与罗马列表**：`chartbar` 普通与堆叠模式均支持 `1,000` 等千分位分隔符；有序列表支持 `i.` / `IV.` 罗马数字编号（`type="i" / "I"`）。
 - **多语言界面**：`zh-CN / en / zh-TW / ja / ko / de / fr / es / pt-BR / ru`，界面文案支持复数规则与逐条覆盖。
 - **可校验**：`validate()` 返回未闭合容器、宏递归、引用缺失、校验和长度等结构化警告；`validateSecurity()` 额外检查不安全 URL、图片地址与二维码隐私风险。
 - **结构化 API**：`parseToAst()` / `tokenizeInline()` 输出递归冻结的只读 AST / Token 树，节点带源码位置；`lintMarkdown()` 基于它做写作质量检查，`usePlugin()` 允许覆盖渲染器。

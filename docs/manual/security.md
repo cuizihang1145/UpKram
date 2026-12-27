@@ -29,20 +29,23 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 
 页面上会看到 `<script>alert(1)</script>` 这行字，但不会执行。
 
-同时：
+**重要前提：下面这几条链接/媒体 URL 过滤在渲染器里始终生效，与 `html:false` 无关**（默认 `html:true` 时它们也照样拦截 Markdown 链接和图片的协议；`html:false` 额外多做的是转义原始 HTML 标签，不是这些协议规则的开关）：
 
-- `javascript:` / `vbscript:` 链接不生成 `<a>`，只保留链接文字。
-- `javascript:` / `data:text/html` 图片 `src` 被置空。  
-- `data:image/png|jpeg|gif|webp|avif|bmp` 内嵌图片仍然允许。
-- 其他非 `http/https/ftp` 协议的图片 `src` 置空。
+- **Markdown 普通链接 `[文字](href)` 走 `p()` 白名单**：`javascript:`、`vbscript:` 以及**白名单以外的所有 scheme**（包括 `data:`、`file:` 和自定义 `foo:`）都不生成 `<a>`，只保留链接文字。
+- **图片 `<img>` 的 `src` 走 `ve()` 白名单**：
+  - 允许：不带 scheme 的相对路径（含 `/`、`./`、`../`、`#`、`?` 开头）、`http:` / `https:` / `ftp:` / `ftps:`；
+  - 允许内嵌位图：`data:image/png;` / `jpeg;` / **`jpg;`** / `gif;` / `webp;` / `avif;` / `bmp;`（原文档漏了 `jpg` 这个别名形式）；
+  - 其余一律把 `src` 置为**空字符串 `""`**（属性仍在，不是删掉标签）：包括 `javascript:`、`vbscript:`、`data:text/html`、**`data:image/svg+xml`（SVG 内嵌图也不允许）**，以及任何其它带 scheme 的地址（`mailto:` 图片地址都会被置空）。引用式图片同样走 `ve()`。
+- **回退 `<video>` 的 `src` 走另一套更宽的 `m()`**：只拒绝 `javascript:`、`vbscript:`、`file:` 和 `data:text/html`，其它 scheme（含相对路径、`ftp:` 等）保留——它和图片的 `ve()` 不是同一个严格级别。
+- **尖括号自动链接 `<scheme:…>` 与裸 `http/https` 链接是例外路径**：它们生成的节点标了 `autolink:true`，`At.link` 对这类节点走**黑名单**（只拒 `javascript:`/`vbscript:`/`data:`/`file:`），所以 `<foo:bar>` 会成链；而 `www.` 裸链节点内部 `autolink:false`、href 补 `http://`，走普通 `p()` 白名单分支。
 
 ### 链接协议白名单
 
-`isSafeHref()`（**内部函数，未导出**）允许：
+`isSafeHref()`（**内部函数，未导出**）与上面的 `p()` 白名单一致，允许：
 
 `http / https / ftp / ftps / mailto / tel / sms / irc / ircs / git / ssh / news / nntp`
 
-相对路径、`#anchor`、`?query` 始终允许。协议判断不区分大小写，但会先 `trim()`。
+相对路径、`#anchor`、`?query` 始终允许。协议判断不区分大小写，但会先 `trim()`。`:::link`、`:::game`、围栏链接卡 `:::btnimg` 的链接地址、`tree` 文件链接、`link` 引用定义等渲染 `<a>` 的入口也都走这道 `p()` 白名单（外链不安全时分别退化为文字、`href="#"` 或纯文本，见各容器小节）。
 
 ### 网络与隐私
 
@@ -50,7 +53,7 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 
 | 能力                       | 目标                         | 说明                      |
 | ------------------------ | -------------------------- | ----------------------- |
-| `::qr`                   | `api.qrserver.com`         | URL 会出现在第三方日志里；含 token/api_key/secret 等参数时产生 `qr-sensitive-url` 警告 |
+| `::qr`                   | `api.qrserver.com`         | 二维码内容以 URL 编码参数 `data=…` 发给第三方（**编码不是加密**），会出现在第三方日志里。含 `token`/`api_key`/`secret`/`password`/`session`/`auth`/`signature` 等敏感词时，`validate()` 和 `validateSecurity()` 都会报 `qr-sensitive-url`；纯内网 IP / `localhost` 不触发该警告，但仍会把内网地址发给公网服务 |
 | `:::ghr`                 | `api.github.com`           | 只发送仓库名；受 GitHub 速率限制    |
 | `:::link` / `:::game` 封面 | 图片原地址                      | 普通的 `<img>` 请求          |
 | 视频                       | YouTube / Bilibili / Vimeo | iframe 会加载对方的脚本与 Cookie |
@@ -68,7 +71,7 @@ renderMarkdown('<script>alert(1)</script>', { html: false });
 
 代码块、聊天消息、公式块需要唯一 ID。ID 来源于 `ctx.stamp`：
 
-- 默认：文档内容的 FNV-1a 哈希（32 位，转 base36）。
+- 默认：文档内容（经过去 BOM/front matter、换行归一化后的文本 `r`）的 FNV-1a 32 位哈希变体——**只把前 1024 个 UTF-16 码元混进哈希，最后再与总长度 `r.length >>> 0` 异或一次，再转 base36**（`me()` 源码行为）。所以两篇**前 1024 字符相同且总长度也相同**的文档，即便 1024 字符之后的内容不同，`stamp` 也会相同（组件 ID 前缀撞车），要避免时请显式传不同的 `seed`。
 - 指定 `seed`：`String(seed)` 直接作为前缀。
 
 ```js
@@ -85,7 +88,7 @@ renderMarkdown(md, { seed: 'my-page' });
 注意：
 
 - 哈希只覆盖**渲染前**的 Markdown 文本（front matter 已删除、换行已归一化）。
-- 相同内容 + 相同配置（**含 `seed`**）= 相同 HTML；`seed` 不同则 ID 前缀不同，`headnum` 等配置会改变标题编号与 ID 序号。
+- 相同内容 + 相同配置（**含 `seed`**）= 相同 HTML；`seed` 不同则组件 ID 前缀不同；`headnum` 只改变标题内部的编号 `<span class="md-h-num">` 与计数器，**不改变标题 `id`**（`id` 来自文本 slug，与编号无关）。
 - `seed` 只影响 ID 前缀，不影响解析结果。
 - `upkram-ni.js` 里带 `[!code …]` 行标记的代码块与其他代码块一样使用 `seed` / 内容哈希生成稳定 id，同一输入连续渲染结果一致；无需事后重写 `id`/`data-copy`。
 
@@ -113,8 +116,11 @@ renderMarkdown(md, { seed: 'my-page' });
 | 10 万条引用定义 | — | 约 0.4 s |
 
 完整跑分与逐例数据见 [UpKram_Benchmark_Report.html](https://github.com/cuizihang1145/UpKram/blob/main/UpKram_Benchmark_Report.html)；复跑用 `node bench/spec-test.js`、`node bench/gfm-test.js`、`node bench/differential.js`、`node bench/determinism.js`。这些数字不构成性能承诺。
-- 嵌套很深的容器会线性增加递归深度；宏展开有 8 层上限，容器没有硬上限。
-- 5000 个未闭合 `**` 会退化为字面文本，但解析时间仍随输入长度增长。
+
+补充两条解析资源边界（放在这里比漂在实测表格后面更合适，原文档两条孤立的 `-` 列表项位置错乱且"容器没有硬上限"是错的）：
+
+- **块级与行内递归都有硬上限**（源码实测行号 9140 / 8720）：块级解析 `it()` 递归深度计数 `__blockDepth` **超过 100** 时不再继续递归块结构，直接把剩余文本包成普通段落（走 `Xe` 行内解析）返回；行内解析 `Xe()` 的 `__cmDepth` **超过 32** 时直接退化为单个纯文本 `text` 节点返回（不再做强调/链接/指令匹配）。所以超深嵌套不会无限爆栈，代价是超深部分的结构退化为文本/段落。
+- 宏展开有 **8 层**上限（`__macroDepth >= 8` 拒绝展开并推 `macro-depth` 警告）。5000 个未闭合 `**` 会退化为字面文本，但解析时间仍随输入长度增长。
 
 ## 已知限制
 
@@ -131,11 +137,12 @@ renderMarkdown(md, { seed: 'my-page' });
 1. **数学、代码高亮、Mermaid、emoji、图标依赖外部库**，缺失时降级（`$…$` 显示原文、代码不着色、Mermaid 显示源码），降级不报错。依赖清单见[可选依赖](../../README.md#可选依赖)。
 1. **`:::ghr` 的仓库信息要联网**：请求 `api.github.com`，失败时退化为静态卡片，只有仓库名可点。
 1. **折叠状态不持久化**：刷新后回到文档里 `{fold}` / `{nofold}` 声明的初始状态；UpKram 不提供存取接口，需要自己记住。
-1. **没有 `{fold}` 的标题没有键盘折叠入口**：只有带折叠标记的标题才会被包成可聚焦控件，其余标题只能用鼠标双击（原因见[浏览器交互](./rendering.md#浏览器交互)）。
-1. **灯箱没有焦点陷阱**：打开后按 Tab 仍可能跑到背后的页面元素上。
+1. **没有 `{fold}` 的标题没有键盘折叠入口**：只有带折叠标记的标题才会被补 `tabindex="0"` / `role="button"`，其余标题只能用鼠标双击折叠（原因见[浏览器交互](./rendering.md#浏览器交互)）。
+
+（原文档这一组里"灯箱没有焦点陷阱"一条已过时删除：当前完整版灯箱有 `Tab` 焦点陷阱，并对背景 `body` 子节点加 `inert`。）
 1. **无交互版没有交互层**：复制按钮、排序、灯箱、目录收起都需要 `upkram-all.js`；只引 `upkram-ni.js` 时这些控件是死的。
 
 ### 解析边界
 
 1. **超长单行会拖慢行内解析**：几十万字符不带换行的段落，正则要反复尝试，见[性能](#性能)。
-1. **容器嵌套没有硬上限**，递归深度随嵌套线性增长；宏展开有 8 层保护，容器没有。
+1. **容器/块级嵌套深度上限为 100 层（降级而非报错）**：`__blockDepth > 100` 后不再构建嵌套块节点，直接把该层剩余内容按段落 + 行内解析（见[性能](#性能)补充说明）；行内递归深度上限为 32 层（超限退化为纯文本）；宏展开有 8 层保护（超限时行内输出原样文本、块级输出空）。

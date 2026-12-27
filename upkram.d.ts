@@ -139,7 +139,7 @@ export interface MetaResult {
   meta: Record<string, unknown>;
 }
 
-/** Engine version, e.g. `"1.0.14"`. Mirrors `package.json` `version`. */
+/** Engine version, e.g. `"1.0.15"`. Mirrors `package.json` `version`. */
 export const VERSION: string;
 
 /** Render Markdown to HTML (SSR / no-interaction build). */
@@ -173,7 +173,7 @@ export function clearPluginErrors(): void;
 /**
  * Register a custom lint rule. `check` receives the parsed AST, the normalised
  * source and a `report(position, data, extra)` callback. Returns a disposer.
- * @throws TypeError when `id` or `check` is invalid.
+ * @throws TypeError when `id` or `check` is invalid, or when `id` collides with a built-in rule.
  */
 export function registerLintRule(
   id: string,

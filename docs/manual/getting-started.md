@@ -69,7 +69,7 @@ const { renderMarkdown } = require('./upkram-ni.js');
 const html = renderMarkdown(md, { html: false });
 ```
 
-它不注册交互、不产出包装层，适合塞进 RSS、邮件正文或搜索索引。不要把它当作 SSR 的省资源版。
+它不注册任何浏览器交互、默认不产出代码/图片/表格的增强包装壳（注意 `diff` 代码块或带 `[!code]`/`hl=` 的代码块仍会生成 wrapper，容器类组件如 callout/chat/mcq 的正常结构也照常生成），适合塞进 RSS、邮件正文或搜索索引。不要把它当作 SSR 的省资源版。
 
 ### 静态站点
 
@@ -94,7 +94,9 @@ const html = renderMarkdown(md, { html: false });
 | `validate`                                       |        ✓        |        ✓       |
 | `validateSecurity`                               |        ✓        |        ✓       |
 | `lintMarkdown` / `lintRules`                     |        ✓        |        ✓       |
+| `listLintRules` / `registerLintRule` / `unregisterLintRule` | ✓ |        ✓       |
 | `usePlugin` / `listPlugins`                      |        ✓        |        ✓       |
+| `pluginErrors` / `clearPluginErrors`             |        ✓        |        ✓       |
 | `countWords`                                     |        ✓        |        ✓       |
 | `markdownToPlainText`                            |        ✓        |        ✓       |
 | `VERSION`                                        |        ✓        |        ✓       |
@@ -107,9 +109,9 @@ const html = renderMarkdown(md, { html: false });
 
 浏览器全局：
 
-- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象；两版共有的键是 `renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`usePlugin`、`listPlugins`、`markdownToPlainText`、`countWords`、`initScrollFade`、`VERSION`。
+- 两版都挂 `window.KSMarkdown`，指向当前构建的 API 对象。实测两版 **CJS/全局 API 对象共有的键共 19 个**：`VERSION`、`renderMarkdown`、`renderMarkdownWithMeta`、`parseToAst`、`tokenizeInline`、`validate`、`validateSecurity`、`lintMarkdown`、`lintRules`、`listLintRules`、`registerLintRule`、`unregisterLintRule`、`usePlugin`、`listPlugins`、`pluginErrors`、`clearPluginErrors`、`markdownToPlainText`、`countWords`、`initScrollFade`。（原文档列的清单漏了 `listLintRules`/`registerLintRule`/`unregisterLintRule`/`pluginErrors`/`clearPluginErrors` 这 5 个两版都有的键。）
 - 只有无交互版额外挂一个裸的 `window.renderMarkdown`，它就是 `window.KSMarkdown.renderMarkdown` 本身。完整版不设这个全局，所以同一段调用代码在完整版里要写成 `window.KSMarkdown.renderMarkdown`。
-- 完整版的 `window.KSMarkdown` 另有 `mountMarkdown`、`hydrateMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这些在无交互版里不存在。
+- 完整版的 `window.KSMarkdown` 比无交互版多出恰好 **9 个**浏览器端函数：`mountMarkdown`、`hydrateMarkdown`、`openLightbox`、`initImageLazyLoad`、`initVideoLazyLoad`、`initCodeHighlight`、`initMath`、`initMermaid`、`simpleHtmlToMarkdown`；这 9 个在无交互版里**都不存在**（无交互版导出的键一个不多、正好是 19 个共有键，若不算它额外挂的裸 `window.renderMarkdown` 快捷全局）。
 
 
 ### 两版输出差异
@@ -118,11 +120,11 @@ const html = renderMarkdown(md, { html: false });
 
 | 输出                                                    | `upkram-all.js`                                          | `upkram-ni.js`                                                                         |
 | ----------------------------------------------------- | -------------------------------------------------------- | -------------------------------------------------------------------------------------- |
-| 代码块                                                   | `.code-block-wrapper` + 头部（统计、三按钮）+ 行号                   | `<pre data-meta>` + `<code class="language-x">`；带 `[!code …]` 标记或 `hl=` 时升级成简化 wrapper |
+| 代码块                                                   | `.code-block-wrapper` + 头部（统计、三按钮）+ 行号（`codewidget:false` 时裸 `<pre><code>`） | 默认是裸 `<pre><code class="language-x">`（无语言时 `language-text`，`<code>` 末尾不带换行；**无 `meta` 时不写 `data-meta`**，有 `title=…` 等 meta 时才写）；带 `[!code …]` 行标记、`hl=` 或 `{1,3}` 高亮时升级为简化 wrapper（只有语言标签和复制按钮、无统计列），语言为 `diff` 时默认输出带行号、行数统计（1 项）和复制按钮的 wrapper（`codewidget:false` 优先全部压回裸 `<pre>`）；`mermaid` 走占位 `<div>`（ni 的占位 `<div>` 只有 `data-src`，比完整版少 `data-md`） |
 | 图片                                                    | `<span class="img-placeholder has-alt">` + 加载指示 + alt 文本 | 裸 `<img loading="lazy">`                                                               |
-| 表格                                                    | `<div class="table-wrapper">` + `<table>`                | 裸 `<table>`                                                                            |
+| 表格                                                    | `<div class="table-wrapper">` + `<table>`（`tablewidget:false` 时也是裸 `<table>`） | 裸 `<table>`（单元格 `style="text-align:…"` 两版一致）                              |
 | `:::ghr`                                              | 加载占位（`ghr-loading`）                                      | 静态卡片 `<a class="md-ghr md-ghr-static">`                                                |
-| `!video`                                              | `<video … alt="标题">`                                     | `<video …>`（无 `alt`）                                                                   |
+| `!video`                                              | 回退 `<video … alt="标题">` + `.video-alt-text`（alt 走行内解析） | 回退 `<video …>`（标签上无 `alt` 属性）+ 同样输出 `.video-alt-text` 节点 |
 | 标题 / 目录 / callout / tabs / mcq / kanban / tree / 公式占位 | 一致                                                       | 一致                                                                                     |
 
 以上差异同样只针对**默认配置**。走 `preset`（`commonmark` / `gfm` / `gfm-core`）时，完整版会把 `codewidget`、`imgwidget`、`tablewidget`、`taskwidget` 一并关掉，两版输出都回到标准 HTML。

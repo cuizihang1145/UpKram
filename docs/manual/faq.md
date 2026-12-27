@@ -8,7 +8,7 @@
 
 ## 为什么引号变成了弯引号？
 
-默认 `smartypants:true`。关闭后引号会被转义成 `&quot;`，这是 `esc()` 的正常行为。
+默认 `smartypants:true`。**英文双引号字符关闭弯引号后会被 HTML 转义为 `&quot;`**，而英文单引号 `'` 实测保持原样（例如源码写 `"a" 'b'`，`smartypants:false` 输出 `<p>&quot;a&quot; 'b'</p>`）——这是文本节点 `At.text` 最后统一走 `i()`（`esc()`）转义的正常行为，不是弯引号功能本身的额外规则。
 
 ## 为什么代码块不是 `<pre><code>`？
 
@@ -16,7 +16,7 @@
 
 - `preset: 'commonmark'` / `'gfm'`：预设会关闭 `codewidget`，完整版也输出标准 `<pre><code class="language-x">`。
 - `{ codewidget: false }`：只想关这一项时用。
-- 换 `upkram-ni.js`：它默认输出 `<pre data-meta><code class="language-x">`，只有 `[!code …]` 行标记或 `hl=` 才会升级成简化 wrapper。
+- 换 `upkram-ni.js`：它默认输出裸 `<pre><code class="language-x">`（无语言时 `class="language-text"`，`<code>` 文本末尾不带换行；无 meta 时不带 `data-meta`，有 `title=…` 等 meta 才加 `data-meta`）；带 `[!code …]` 行标记、`hl=` 或 `{1,3}` 花括号高亮时升级成简化 wrapper（无统计列），`diff` 语言默认直接输出带行号、行数统计（`code-stats` 仅行数一项）和复制按钮的 wrapper。`codewidget:false` 优先级最高，上述语法都强制输出裸 `<pre><code>`。
 
 ## 如何关闭原始 HTML？
 
@@ -57,15 +57,51 @@ const unclosed = warnings.filter(w => w.type === 'unclosed');
 
 ## 为什么刷新后折叠状态恢复了？
 
-折叠状态不持久化，只认 `{fold}` 的初始值。UpKram 不提供存取接口：需要在 `mountMarkdown()` 之后自己遍历 `.md-fold` 元素，把 `data-fold-key` 与展开状态存进 localStorage，下次挂载后按 key 恢复 class。`__setFold` 之类是内部实现，不保证跨版本稳定，不要依赖。
+折叠状态不持久化，重新挂载后只认 `{fold}` / `{nofold}` 的初始值。原文档给的自救方案有两个**源码级硬伤**，照做会失效：
+
+1. **`.md-fold` 这个 class 根本不存在**（已在 CSS/JS 源码中全文确认无匹配）。真实的类名是：标题上的 `md-h-has-fold`（已绑定折叠的标题）与 `md-h-collapsed`（当前折叠态），被隐藏的后续兄弟节点上是 `md-h-hidden`。
+2. **`data-fold-key` 每次初始化都是随机新生成的**（格式 `"upkram-fold-" + Math.random().toString(36).slice(2,10)`），跨刷新根本不固定，**不能当 localStorage 的持久化键**！每次重新挂载后所有 `data-fold-key` 都会变成全新的随机串，按它查永远查不到上次存的记录。
+
+如果你一定要持久化折叠状态，请**用标题自身的稳定 `id`（或层级序号路径）做键**存状态，在每次 `mountMarkdown()` 完成后恢复：
+
+```js
+const root = document.getElementById('doc');
+const saved = JSON.parse(localStorage.getItem('my-fold') || '{}');
+KSMarkdown.mountMarkdown(root, md);
+
+// 每个绑定了折叠的标题元素上内部挂了 __setFold(是否折叠)，这是内部接口、不保证跨版本稳定
+const map = {};
+root.querySelectorAll('h1.md-h-has-fold, h2.md-h-has-fold, h3.md-h-has-fold, h4.md-h-has-fold, h5.md-h-has-fold, h6.md-h-has-fold')
+  .forEach(h => {
+    if (h.id && typeof h.__setFold === 'function') {
+      if (h.id in saved) h.__setFold(!!saved[h.id]);   // true = 折叠，false = 展开
+      map[h.id] = () => h.__setFold(!h.classList.contains('md-h-collapsed'));
+    }
+  });
+// 监听标题点击后用稳定 id 存下最新折叠状态（供下次刷新恢复）
+root.addEventListener('click', () => setTimeout(() => {
+  const next = {};
+  root.querySelectorAll('[data-fold-key].md-h-has-fold').forEach(h => { if (h.id) next[h.id] = h.classList.contains('md-h-collapsed'); });
+  localStorage.setItem('my-fold', JSON.stringify(next));
+}, 0));
+```
+
+这里用 `id` 做键解决了 `data-fold-key` 随机漂移的问题；`__setFold` 仍是源码内部方法，升级大版本时建议回归验证一下折叠恢复行为。
 
 ## 为什么锚点按钮不出现？
 
-三种可能：没有调用 `mountMarkdown()`；渲染时传了 `anchor:false`；或者容器没有 `.markdown-body` 之外的初始化上下文。先检查渲染时是否传了 `anchor:false`（`preset` 下默认就是关的）。
+按源码与实际浏览器验证，常见原因有四类：
+
+1. **没有调用 `mountMarkdown()` 或 `hydrateMarkdown()`**：`renderMarkdown()` 生成的静态 HTML 里本来就不含 `.heading-anchor` 按钮，按钮完全由客户端这两步注入。
+2. **用的是 `upkram-ni.js`（无交互版）**：它根本不注册任何标题交互，只引它按钮永远不会出现。
+3. **本次配置传了 `anchor:false`**：`mountMarkdown(el, md, {anchor:false})` 会先写全局配置再绑定，`window.__upkramCfg.anchor` 为 `false` 时初始化直接跳过（`preset` 下 `anchor` 默认也是 `false`）。
+4. **被同页"上一次渲染"的全局配置串扰**：锚点初始化检查的是全局 `window.__upkramCfg.anchor` 而不是各容器自己的配置——如果你用 `renderMarkdown` 静态生成 HTML 再调 `hydrateMarkdown`，而页面上最近一次 `renderMarkdown`/`mountMarkdown` 恰好传了 `anchor:false`，即使本次没传也会没按钮（已用无头浏览器实测复现）。把 `window.__upkramCfg.anchor` 恢复或统一各文档 `anchor` 配置即可。
+
+另外锚点注入**不要求标题有 `id`**，`headingid:false` 时按钮照样出现（只是复制链接得到末尾 `#` 为空）。
 
 ## 为什么图标都是空白？
 
-没有加载 Font Awesome。UpKram 只输出 `<i class="fas fa-…">`，不内置图标字体。
+没有加载 Font Awesome，或加载的图标字体**缺字重**。UpKram 主要输出 `<i class="fas fa-…">`，但也有 `fa-regular`（如 `fa-clock`、`fa-circle-question`）和 `fab` 品牌图标（如 `fa-js`）；只加载了 FA 的 solid 子集时这些图标照样是空白。另外部分图标（如标题锚点对勾）是内联 SVG，不受字体影响，可用这一点快速判断是不是字体没加载。
 
 ## 公式为什么不渲染？
 

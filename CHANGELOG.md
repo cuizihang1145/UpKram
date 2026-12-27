@@ -4,6 +4,20 @@
 `scripts/version.js` 负责把版本打进两个构建文件的版本标记、类型声明与文档示例，
 `npm prepack` 会自动校验一致性。
 
+## 1.0.15（2026-12-27）
+
+- **柱状图千分位分隔符（双版同步）**：`chartbar` 普通模式与 `stack=yes` 堆叠模式均支持去掉数值中两侧紧邻数字的逗号（`/(\d),(?=\d)/g`），可与货币符号、小数、单位后缀叠加（如 `$1,234,567.5k`、`¥1,200.5万`、`前端=1,200`），并加入常驻回归断言。
+- **罗马数字有序列表恢复（双版同步）**：块解析器与渲染器原有罗马列表逻辑被 `__cmFastStart` 段落快速通道截胡，现放行合法罗马标记行；`i.` / `iv)` 输出 `<ol type="i">`、全大写 `III.` 输出 `<ol type="I">`，不写 `start`，同一列表内 `.` 与 `)` 混写合并、大小写切换拆分。
+- **引擎修复（双版同步，除非注明）**：
+  - `upkram-all.js` 的 `validate()` 补齐 `__warnings:[]` 并对 `ref-missing` / `let-override` 加兜底初始化，消除双版漏报差异。
+  - `:::cfg` 的 `gfm` 联动增加自身 `locked` 总闸，`locked: ['gfm']` 不再连带改写 `table` / `tasklist` / `strike` / `autolink`。
+  - `upkram-all.js` Node/SSR 加载期间临时借用的 `global.window` / `global.document` / `global.KSMarkdown` 桩对象在导出前按原状恢复，不再污染宿主全局 SSR 环境判断；`initScrollFade` 补齐非浏览器 no-op 与缺省 `document`，与 `ni` 一致。
+  - `lintMarkdown()` 的 `trailingSpace` 诊断补齐精确字符偏移（此前 `start/end.offset` 写死为 `0`）。
+  - `registerLintRule()` 禁止覆盖内置规则 id（抛 `TypeError`），自定义同名注册改为按存活栈恢复，任意顺序调用 disposer 均不会破坏内置元数据或复活已卸载规则；`upkram.d.ts` 注释同步。
+  - `upkram-ni.js` 的 `hl=5-3` 倒序区间补齐交换逻辑，与完整版一致高亮 3–5 行。
+- **文档全面按源码校准**：7 个手册文件（`syntax-basic.md`、`syntax-blocks.md`、`api.md`、`rendering.md`、`security.md`、`faq.md`、`getting-started.md`）与源码逐项核对，补齐标题标记字符 `^ ! ~ ? *` 的目录/样式/点击效果、属性块与编号规则、容器开关与闭合栈、聊天 `users/msg/sys` 与部件闭合、行内指令、`date`/`ref`/`use`/`let`、代码围栏 meta 与双版差异、lint 元数据与自定义规则、国际化 `lang` 与 `i18n` 的 `langKey` 分叉、任务列表默认 HTML、`countWords` / `markdownToPlainText` 真实规则等，并修正示例与断锚。
+- **验证**：`npm test` 17/17 PASS；CommonMark 652/652、GFM 677/677 字节 100%，差分护栏 1245/1245，Issue 回归 39/39，文档 9/9 渲染且 68 个链接 0 失效，版本一致性与 tsc 类型检查通过；手册 76 个 markdown 示例围栏在双版下 0 警告、0 未闭合。
+
 ## 1.0.14（2026-12-16）
 
 - **图片灯箱增强（`upkram-all.js`）**：按 PhotoSwipe 风格重做变换坐标系（`translate3d(tx,ty,0) scale(sc) rotate(rot)`，位移是屏幕像素、不随缩放放大）；滚轮、双击、双指共用按手势位置为锚点的缩放（双指同时可平移），缩放范围 1–6 倍，位移按可视范围钳制并支持回弹。新增连续 ±90° 旋转（左转 −90°、右转 +90°，可连点累计）与一键还原初始。
