@@ -480,6 +480,67 @@ const issueRegressions = (() => {
     const h = lib.renderMarkdown('```js hl=5-3\na\nb\nc\nd\ne\n```', {});
     return (h.match(/data-hl="1"/g) || []).length === 3;
   });
+  check['REG-带文字分隔线顶格识别（all/ni 一致，且不影响标准主题分隔线）'] = [UpKram, UpKramNi].every((lib) => {
+    const a = lib.renderMarkdown('--- 文字 ---', {}), b = lib.renderMarkdown('*** 文字 ***', {});
+    const c = lib.renderMarkdown('--- **粗体** --- {lt=double}', {});
+    return a.includes('md-hr-text md-hr-solid') && b.includes('md-hr-text md-hr-dashed') &&
+      c.includes('--lt:double;') && c.includes('<strong>粗体</strong>') &&
+      lib.renderMarkdown('---', {}).trim() === '<hr />';
+  });
+  check['REG-智能标点默认关闭、显式 smartypants:true 才启用（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const md = '"a" -- b --- c ...';
+    const off = lib.renderMarkdown(md, {});
+    const on = lib.renderMarkdown(md, { smartypants: true });
+    return off.trim() === '<p>&quot;a&quot; -- b --- c ...</p>' &&
+      on.includes('“a”') && on.includes('—') && on.includes('–') && on.includes('…');
+  });
+  check['REG-无前导竖线的 GFM 表格顶格可识别（含标题/对齐，all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const h = lib.renderMarkdown('A | B\n--- | ---\n1 | 2', {});
+    const h2 = lib.renderMarkdown('Table: 标题 {sort}\nA | B\n:-- | --:\n1 | 2', {});
+    return h.includes('<table') && h.includes('>A</th>') && h.includes('>1</td>') &&
+      h2.includes('<caption>标题</caption>') && h2.includes('data-sortable="1"') &&
+      lib.renderMarkdown('A | B\nnot sep\n1 | 2', {}).includes('<p>');
+  });
+  check['REG-缩写定义顶格/缩进均可收集、正文纯文本段落也替换、不破坏强调（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const def0 = '*[HTML]: 超文本标记语言\n\nUse HTML now';
+    const def1 = ' *[HTML]: 超文本标记语言\n\nUse HTML now';
+    const em = '*[HTML]: 超文本\n\n**HTML** and *HTML*';
+    const off = '*[HTML]: 超文本\n\nUse HTML';
+    return lib.renderMarkdown(def0, {}).includes('Use <span class="md-term" data-tip="超文本标记语言">HTML</span> now') &&
+      lib.renderMarkdown(def1, {}).includes('Use <span class="md-term"') &&
+      !lib.renderMarkdown(def1, {}).includes('*[HTML]') &&
+      lib.renderMarkdown(em, {}).includes('<strong><span class="md-term" data-tip="超文本">HTML</span></strong>') &&
+      lib.renderMarkdown(em, {}).includes('<em><span class="md-term" data-tip="超文本">HTML</span></em>') &&
+      lib.renderMarkdown(off, { abbr: false }).includes('<p>*[HTML]: 超文本</p>');
+  });
+  check['REG-单行块级公式/脚注定义/表格标题允许 0-3 个前导空格（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const m = lib.renderMarkdown(' $$x+1$$', {});
+    const f = lib.renderMarkdown(' [^1]: 脚注\n\n正文[^1]', {});
+    const c = lib.renderMarkdown(' Table: 标题\n| A |\n| --- |\n| 1 |', {});
+    return m.includes('class="math-block"') && m.includes('data-tex="x+1"') &&
+      f.includes('<div class="footnotes">') && f.includes('脚注</div>') &&
+      c.includes('<caption>标题</caption>');
+  });
+  check['REG-缩写定义写在容器/引用块/列表里也能收集并生效（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const a = lib.renderMarkdown(':::tip\n*[HTML]: 超文本\n:::\n\nUse HTML now', {});
+    const b = lib.renderMarkdown('> *[CSS]: 层叠样式表\n\n用 CSS 排版', {});
+    return a.includes('Use <span class="md-term" data-tip="超文本">HTML</span> now') &&
+      b.includes('<span class="md-term" data-tip="层叠样式表">CSS</span>');
+  });
+  check['REG-交叉引用区间写反自动交换（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const md = ':::fig A\nx\n:::\n\n:::fig B\nx\n:::\n\n:::fig C\nx\n:::\n\n::ref[fig:3-1]::';
+    const h = lib.renderMarkdown(md, {});
+    return h.includes('href="#fig-1"') && h.includes('href="#fig-2"') && h.includes('href="#fig-3"') &&
+      lib.validate(md, {}).length === 0;
+  });
+  check['REG-颜色参数不能注入额外 CSS 声明（all/ni 一致）'] = [UpKram, UpKramNi].every((lib) => {
+    const c = lib.renderMarkdown('::color[red;background:red] x::', {});
+    const b = lib.renderMarkdown('::badge[t](red;background:red)::', {});
+    const k = lib.renderMarkdown(':::kanban\n:::col T color=red;background:red\n- a\n:::\n:::', {});
+    return !c.includes(';background') && !b.includes(';background') && !k.includes(';background') &&
+      c.includes('style="color:redbackground:red"') &&
+      lib.renderMarkdown('::color[tomato] x::', {}).includes('style="color:tomato"');
+  });
   return check;
 })();
 

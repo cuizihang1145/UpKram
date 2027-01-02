@@ -280,7 +280,7 @@ KSMarkdown.mountMarkdown(root, markdown, config);
 | 单击**已展开**标题的文字         | 只启动一个 400ms 计时器，**不折叠** |
 | 在 400ms 内**再次单击**同一标题  | 折叠，并清除文本选区              |
 | 单击已折叠标题的锚点圆点           | 展开（锚点自己的处理器）            |
-| 单击已展开标题的锚点             | 复制该标题的链接（见下节）           |
+| 单击已展开标题的锚点             | 复制该标题的链接（详见[标题锚点](#标题锚点)） |
 
 也就是说：**展开是单击，折叠是双击**。单击展开后的标题不会发生任何事，这是为了避免"想选文字却把章节折起来"。双击折叠时会调用 `getSelection().removeAllRanges()`，避免选中标题文字。
 
@@ -503,7 +503,8 @@ CSS 不读取 `prefers-color-scheme`，只认 class：
 
 - 正文：`Inter`，回退到系统 sans-serif。
 - 代码：`JetBrains Mono`，回退到 `SF Mono / Consolas / monospace`。
-- 图标：Font Awesome 6。组件里大量使用 `<i class="fas fa-…">`，也混有 **`fa-regular`（如 `::date` 的 `fa-clock`、`term` 的 `fa-circle-question`、Critic 批注的 `fa-comment-dots`）和 `fab` 品牌图标（语言标签如 `fab fa-js`）**；所以只加载 solid 字重子集时这些 `regular` 图标会缺，最稳妥是加载完整 FA6 或配套的图标 CSS 三件套。不加载图标字体时这些 `<i>` 是空的，布局仍然正常（少数图标如锚点按钮对勾、任务/填空按钮使用内联 SVG 不受影响）。
+- 图标：`upkram-all.css` 已内嵌一套**私有字体族**的 Font Awesome 6 裁剪图标（引擎自己的 solid、regular、brands 图标都齐），组件里大量使用 `<i class="fas fa-…">`，也混有 `fa-regular`（如 `::date` 的 `fa-clock`、`term` 的 `fa-circle-question`、Critic 批注的 `fa-comment-dots`）和 `fab` 品牌图标（语言标签如 `fab fa-js`）。私有字体只在引擎内容与浮层内优先使用，**不占用宿主的 Font Awesome 字体名、也不覆盖宿主的图标规则**：宿主页面自己加载了完整 FA（任意版本）时，宿主图标照常显示；宿主在引擎内容里插入的、私有子集里没有的图标会自动回退到宿主的字体。
+- 若改用 `upkram-nofa.css`（不含图标字体），则需宿主自行提供完整的 Font Awesome 6（solid + regular + brands），否则上述 `<i>` 为空；布局仍正常（少数图标如锚点按钮对勾、任务/填空按钮使用内联 SVG 不受影响）。
 - 代码块固定深色背景（`#0D1117`），在浅色主题下也是深色，这是刻意设计。
 
 ### 自定义

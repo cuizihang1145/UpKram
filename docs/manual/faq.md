@@ -6,9 +6,9 @@
 
 默认 `breaks:true`。要标准行为，设 `breaks:false` 或 `preset:'commonmark'`。
 
-## 为什么引号变成了弯引号？
+## 为什么引号没有变成弯引号？
 
-默认 `smartypants:true`。**英文双引号字符关闭弯引号后会被 HTML 转义为 `&quot;`**，而英文单引号 `'` 实测保持原样（例如源码写 `"a" 'b'`，`smartypants:false` 输出 `<p>&quot;a&quot; 'b'</p>`）——这是文本节点 `At.text` 最后统一走 `i()`（`esc()`）转义的正常行为，不是弯引号功能本身的额外规则。
+智能标点默认关闭（`smartypants:false`）：直引号保持原样、`--`/`---`/`...` 也不转换；**英文双引号字符会被 HTML 转义为 `&quot;`**，而英文单引号 `'` 实测保持原样（例如源码写 `"a" 'b'`，默认输出 `<p>&quot;a&quot; 'b'</p>`）——这是文本节点 `At.text` 最后统一走 `i()`（`esc()`）转义的正常行为。想要弯引号与 `–`/`—`/`…` 替换，传 `{ smartypants: true }`。
 
 ## 为什么代码块不是 `<pre><code>`？
 
@@ -101,7 +101,7 @@ root.addEventListener('click', () => setTimeout(() => {
 
 ## 为什么图标都是空白？
 
-没有加载 Font Awesome，或加载的图标字体**缺字重**。UpKram 主要输出 `<i class="fas fa-…">`，但也有 `fa-regular`（如 `fa-clock`、`fa-circle-question`）和 `fab` 品牌图标（如 `fa-js`）；只加载了 FA 的 solid 子集时这些图标照样是空白。另外部分图标（如标题锚点对勾）是内联 SVG，不受字体影响，可用这一点快速判断是不是字体没加载。
+用的是 `upkram-nofa.css`（不含图标字体），却没在宿主页面加载完整的 Font Awesome，或加载的字体**缺字重/图标族**。UpKram 主要输出 `<i class="fas fa-…">`，但也有 `fa-regular`（如 `fa-clock`、`fa-circle-question`）和 `fab` 品牌图标（如 `fa-js`）；只加载 solid 子集时这些图标照样是空白。用 `upkram-all.css` 时内置了私有字体族的图标子集，引擎自己的图标不依赖宿主字体、也不会和宿主的 FA 冲突；若要连宿主未包含的图标也显示，仍需宿主自己的 FA。另外部分图标（如标题锚点对勾）是内联 SVG，不受字体影响，可用这一点快速判断是不是字体没加载。
 
 ## 公式为什么不渲染？
 

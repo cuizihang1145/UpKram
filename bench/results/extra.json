@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T07:11:03.753Z",
+  "generatedAt": "2027-01-02T06:37:36.733Z",
   "features": [
     {
       "key": "GFM 表格",
@@ -662,7 +662,7 @@
   },
   "sizes": {
     "UpKram": {
-      "installedKB": 977.6,
+      "installedKB": 983.3,
       "deps": 0,
       "note": "all.js + ni.js + css（三文件合计）"
     },
@@ -808,7 +808,15 @@
     "REG-lint 禁止覆盖内置规则元数据且自定义同名栈按任意顺序卸载正确（all/ni 一致）": true,
     "REG-SSR 完整版加载后不污染 Node 全局 window/document/KSMarkdown 且 initScrollFade 安全 no-op": true,
     "REG-罗马数字有序列表不被段落快速通道截胡（all/ni 一致）": true,
-    "REG-hl 倒序区间 hl=5-3 在 all 与 ni 下都交换并高亮 3 行": true
+    "REG-hl 倒序区间 hl=5-3 在 all 与 ni 下都交换并高亮 3 行": true,
+    "REG-带文字分隔线顶格识别（all/ni 一致，且不影响标准主题分隔线）": true,
+    "REG-智能标点默认关闭、显式 smartypants:true 才启用（all/ni 一致）": true,
+    "REG-无前导竖线的 GFM 表格顶格可识别（含标题/对齐，all/ni 一致）": true,
+    "REG-缩写定义顶格/缩进均可收集、正文纯文本段落也替换、不破坏强调（all/ni 一致）": true,
+    "REG-单行块级公式/脚注定义/表格标题允许 0-3 个前导空格（all/ni 一致）": true,
+    "REG-缩写定义写在容器/引用块/列表里也能收集并生效（all/ni 一致）": true,
+    "REG-交叉引用区间写反自动交换（all/ni 一致）": true,
+    "REG-颜色参数不能注入额外 CSS 声明（all/ni 一致）": true
   },
   "errors": {
     "UpKram": [],

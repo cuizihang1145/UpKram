@@ -7,8 +7,8 @@
 ### `VERSION`
 
 ```js
-import { VERSION } from 'upkram';   // '1.0.15'
-window.KSMarkdown.VERSION;          // '1.0.15'
+import { VERSION } from 'upkram';   // '1.0.16'
+window.KSMarkdown.VERSION;          // '1.0.16'
 ```
 
 引擎版本号，与 `package.json` 的 `version` 保持一致。CJS 导出、ESM 命名导出、浏览器全局 `window.KSMarkdown` 以及 `upkram.d.ts` 的 `export const VERSION: string` 里都能取到；两版构建同值。
@@ -69,7 +69,7 @@ const ast = parseToAst('# Hi\n\n**bold** [x](/u)');
 // ast.children[0] => { type: 'heading', depth: 1, id: 'hi', children: [{ type: 'text', value: 'Hi' }] }
 ```
 
-节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内扩展等 UpKram 语法也会出现在树里。常规语法节点还带一个 `position: { start, end }`，其中 `start` / `end` 都是 `{ line, column, offset }`（行号与列号从 1 起、offset 从 0 起）；块/行内主节点区间覆盖完整语法标记（标题含 `#`、强调含 `**`、引用含 `>`、围栏代码块含首尾围栏），其内部文字子节点的 `position` 则从正文开始（如 `column: 3, offset: 2`），`root` 从 `1:1 / offset 0` 到文末。注意个别内部合成属性（如 `codeBlock.marks` 里每个标记对象的 `position`）是**代码块起始位置的占位值**，不对应标记所在行（详见「代码行标记」）。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
+节点带 `type` 与对应属性（例如 `heading.depth` / `heading.id`、`link.href` / `link.title` / `link.autolink`），`children` 是子节点数组；`:::` 容器、行内扩展等 UpKram 语法也会出现在树里。常规语法节点还带一个 `position: { start, end }`，其中 `start` / `end` 都是 `{ line, column, offset }`（行号与列号从 1 起、offset 从 0 起）；块/行内主节点区间覆盖完整语法标记（标题含 `#`、强调含 `**`、引用含 `>`、围栏代码块含首尾围栏），其内部文字子节点的 `position` 则从正文开始（如 `column: 3, offset: 2`），`root` 从 `1:1 / offset 0` 到文末。注意个别内部合成属性（如 `codeBlock.marks` 里每个标记对象的 `position`）是**代码块起始位置的占位值**，不对应标记所在行（详见 [代码行标记](./syntax-basic.md#代码行标记)）。整棵树递归冻结，不能修改；解析异常时返回带 `error.message` 的空 `root`，不抛出。
 
 ```js
 parseToAst('# Hi').children[0].position
@@ -351,7 +351,7 @@ renderMarkdown(md, {
 | `breaks`           | `true`  | 普通换行输出 `<br />`                                                                                 |
 | `lazycontinuation` | `false` | 引用/列表的惰性续行是否并入上一块                                                                               |
 | `tableexport`      | `true`  | 表格 CSV 导出按钮                                                                                     |
-| `smartypants`      | `true`  | 直引号转弯引号，`--`/`---`/`...` 转 `–`/`—`/`…`；`false` 时不做这些替换，随后双引号经 `esc()` 输出为 `&quot;`、单引号保持 `'` |
+| `smartypants`      | `false` | 智能标点，**默认关闭**：直引号、`--`/`---`/`...` 原样不转换（双引号经 `esc()` 输出为 `&quot;`、单引号保持 `'`）；传 `true` 时把直引号转成弯引号，`--`/`---`/`...` 转 `–`/`—`/`…` |
 | `headnum`          | `false` | H2–H6 自动编号（H1 不编号）                                                                              |
 | `headnumsep`       | `'.'`   | 编号分隔符                                                                                           |
 | `headnumsuffix`    | `' '`   | 编号与标题文本之间的后缀                                                                                    |
